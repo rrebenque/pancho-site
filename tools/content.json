@@ -1,0 +1,75 @@
+{
+ "sets": {
+  "pasko": {
+   "title": "Pasko 2026 Cards",
+   "footer": "Maligayang Pasko!",
+   "zip": "pancho-pasko-2026-cards.zip",
+   "dir": "pasko-2026",
+   "lead": "Mga Christmas card ni Pancho na may konting kilig at maraming tawa. Lagyan ng pangalan, i-download, tapos ipadala sa Messenger o i-print.",
+   "desc": "Libreng nakakatawang Pasko card mula kay Pancho Pandesal: para kay Nanay, Tatay, kaibigan, mahal, inaanak, katrabaho, Lolo at Lola, nasa malayo at sa sarili. May pangalan pa.",
+   "bgs": ["#F6D7D2", "#D9EBD9", "#F9E3B8", "#DCE4F5"],
+   "cards": [
+    {"id": "nanay", "label": "Para kay Nanay", "scene": "xmas_gift", "verse": "Ngayong Pasko, ikaw muna\nang uupo at kakain.\nAko na ang maghuhugas.\nSiguro. Pagkatapos ng dessert."},
+    {"id": "tatay", "label": "Para kay Tatay", "scene": "xmas_lights", "verse": "Salamat sa lahat, Tay.\nLalo na sa pagpapaalala\nna patayin ang ilaw.\nKahit Christmas lights."},
+    {"id": "kaibigan", "label": "Para sa kaibigan", "scene": "xmas_gift", "verse": "Wala akong regalo,\npero may plano ako:\nikaw sa ham, ako sa queso.\nPatas, 'di ba?"},
+    {"id": "mahal", "label": "Para sa mahal ko", "scene": "xmas_lights", "verse": "Hindi ko kailangan ng regalo.\nSapat nang ikaw ang kasama ko.\nPero kung may regalo ka,\nhindi rin ako tatanggi."},
+    {"id": "inaanak", "label": "Para sa inaanak", "scene": "xmas_gift", "verse": "Maligayang Pasko, anak!\nNandito si Ninong.\nNagtatago lang\nsa likod ng ref."},
+    {"id": "katrabaho", "label": "Para sa katrabaho", "scene": "xmas_lights", "verse": "Salamat sa buong taon\nng pagsalo sa akin\nsa mga meeting.\nIkaw ang tunay na bonus."},
+    {"id": "lolo-lola", "label": "Para kina Lolo at Lola", "scene": "xmas_gift", "verse": "Kayo ang dahilan\nkung bakit busog kami\ntuwing Pasko.\nAt kung bakit may pamasko pa."},
+    {"id": "malayo", "label": "Para sa nasa malayo", "scene": "xmas_lights", "verse": "Malayo ka man ngayong Pasko,\nitinabi kita ng ulam.\nHindi ko pa kinakain.\nVideo call ka bago mapanis."},
+    {"id": "sarili", "label": "Para sa sarili", "scene": "xmas_gift", "verse": "Ang galing mo ngayong taon.\nNakaraos ka, kahit pagod.\nRegalo mo sa sarili:\nmahabang, mahabang tulog."}
+   ]
+  },
+  "kaarawan": {
+   "title": "Birthday Cards",
+   "footer": "Happy birthday!",
+   "zip": "pancho-birthday-cards.zip",
+   "dir": "kaarawan",
+   "lead": "Birthday card ni Pancho para sa may birthday na gusto mong patawanin. Lagyan ng pangalan, i-download o i-share.",
+   "desc": "Libreng nakakatawang birthday card mula kay Pancho Pandesal: para kay Mama, Papa, kaibigan, mahal, kapatid at katrabaho. May pangalan pa.",
+   "bgs": ["#F9E3B8", "#E6DBF5", "#D9EBD9", "#F6D7D2"],
+   "cards": [
+    {"id": "kahit-sino", "label": "Para sa may birthday", "scene": "celebrate", "verse": "Isang taon kang tumanda.\nPero sa mata ko,\nfresh from the oven\nka pa rin."},
+    {"id": "nanay", "label": "Para kay Nanay", "scene": "heart_kilig", "verse": "Happy birthday, Ma!\nSalamat sa pagpapalaki sa akin.\nAlam kong hindi madali.\nUmaalsa kasi ako."},
+    {"id": "tatay", "label": "Para kay Tatay", "scene": "celebrate", "verse": "Happy birthday, Pa!\nHindi ka tumatanda.\nNag-a-upgrade lang\nang mga kwento mo."},
+    {"id": "kaibigan", "label": "Para sa kaibigan", "scene": "money_happy", "verse": "Happy birthday, bes!\nSana matupad lahat\nng wish mo ngayong taon.\nLalo na 'yung manlilibre ka."},
+    {"id": "mahal", "label": "Para sa mahal ko", "scene": "heart_kilig", "verse": "Happy birthday, mahal.\nIkaw ang palaman\nng pandesal kong buhay.\nAt ang kape ng umaga ko."},
+    {"id": "kapatid", "label": "Para sa kapatid", "scene": "celebrate", "verse": "Happy birthday, kapatid!\nIkaw pa rin ang paborito ko.\nHuwag mo lang sabihin\nsa iba nating kapatid."},
+    {"id": "katrabaho", "label": "Para sa katrabaho", "scene": "laptop_work", "verse": "Happy birthday!\nSana ngayong taon,\nmas tumaas ang sweldo mo\nkaysa sa stress mo."}
+   ]
+  }
+ },
+ "calendar": [
+  ["Enero", "bagong taon, bagong ako.|simula sa lunes.", "smile"],
+  ["Pebrero", "maikli ang buwan.|mas maikli ang pasensya ko.", "kilig"],
+  ["Marso", "ang init na.|pati ako, umaalsa.", "tired"],
+  ["Abril", "summer na.|ang beach ko: electric fan.", "deadpan"],
+  ["Mayo", "fiesta season.|nagbakasyon ang diet ko.", "laughing"],
+  ["Hunyo", "pasukan na.|ubos agad ang baon.", "shocked"],
+  ["Hulyo", "tag-ulan.|perfect na dahilan para humiga.", "sleeping"],
+  ["Agosto", "ang bilis ng taon.|ang bagal ng ipon ko.", "awkward"],
+  ["Setyembre", "ber months na.|legal na ang christmas songs.", "smirk"],
+  ["Oktubre", "konting tiis pa.|malapit na ang 13th month.", "side_eye"],
+  ["Nobyembre", "sale dito, sale doon.|ang wallet ko, nagtatago.", "inis"],
+  ["Disyembre", "pasko na.|handa na ang tiyan ko.", "laughing"]
+ ],
+ "wallart": ["PP-0012", "PP-0015", "PP-0016", "PP-0024", "PP-0028", "PP-0042", "PP-0048", "PP-0065", "PP-0074", "PP-0098", "PP-0109", "PP-0186"],
+ "wallart_bgs": ["#F9E3B8", "#F6D7D2", "#D9EBD9", "#DCE4F5", "#E6DBF5", "#FBE9D3"],
+ "covers": [
+  ["Tahimik na pandesal.|Totoong saloobin.", "smile", "#FBF3E6"],
+  ["hindi ako tamad.|naka-energy saving mode lang ako.", "sleepy", "#DCE4F5"],
+  ["kape lang ang nakakaintindi|sa akin tuwing umaga.", "coffee_scared", "#F9E3B8"],
+  ["hindi ako tumataba.|umaalsa lang ako.", "rice_bowl", "#F6D7D2"],
+  ["single ako. pero committed|naman ako sa ulam.", "heart_kilig", "#E6DBF5"],
+  ["salamat sa araw na 'to.|kahit pagod, nakaraos.", "wave_hi", "#D9EBD9"],
+  ["Pasko na.|Handa na ang tiyan ko.", "xmas_lights", "#F6D7D2"],
+  ["Bagong taon, bagong ako.|Simula sa lunes.", "celebrate", "#F9E3B8"]
+ ],
+ "wallpaper_groups": [
+  ["Umaga at Trabaho", "Para sa kape, commute, at sa trabahong hindi pa tapos.", ["morning", "work", "commute", "coffee", "afternoon", "uwian", "thursday", "procrastination", "work/food"]],
+  ["Pagkain", "Kanin, ulam, at ang tiyan na laging may space.", ["food", "dinner", "shopping"]],
+  ["Weekend at Pahinga", "Biyernes, Sabado, Linggo, at ang sining ng paghiga.", ["weekend", "friday", "sunday", "rest", "nap", "chores", "health", "warm"]],
+  ["Gabi at Tulog", "Para sa mga gising pa kahit dapat tulog na.", ["bedtime"]],
+  ["Barkada at Pamilya", "Para sa tropa, kay Mama, at sa buong bahay.", ["barkada", "family"]]
+ ]
+}

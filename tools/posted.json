@@ -1,0 +1,2846 @@
+{
+ "moods": [
+  {
+   "id": "PM-0011",
+   "text": "kape lang ang nakakaintindi sa akin\ntuwing umaga",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0012",
+   "text": "ang weekend ko, parang trailer lang.\nang lunes, full movie",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0013",
+   "text": "lima ang alarm ko.\nang nagising sa akin, si mama",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0014",
+   "text": "petsa de peligro.\nang ulam ko ngayon: pag-asa",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0015",
+   "text": "hindi ako gutom.\nnabobored lang ang bibig ko",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0016",
+   "text": "akala ko huwebes na.\nmiyerkules pa lang pala",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0017",
+   "text": "isang buwan na lang, pasko na.\nparang kahapon lang, september pa",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0018",
+   "text": "lumamig na ang umaga.\nmas lalong ayaw ko nang bumangon",
+   "theme": "weather"
+  },
+  {
+   "id": "PM-0019",
+   "text": "biyernes na.\nwala akong plano, at excited ako dun",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0020",
+   "text": "sabado. walang alarm.\npero gising pa rin ako ng alas sais",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0021",
+   "text": "walang pasok bukas.\nang sarap matulog nang walang kaba",
+   "theme": "holiday"
+  },
+  {
+   "id": "PM-0022",
+   "text": "sweldo na ulit.\nhello bills, matagal ko kayong hinintay",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0023",
+   "text": "martes ngayon.\npero ang pakiramdam ko, lunes pa rin",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0024",
+   "text": "legal na raw ang christmas songs.\nmatagal na akong lumalabag",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0025",
+   "text": "hindi ako tumataba.\numaalsa lang ako",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0026",
+   "text": "ang dami kong gustong gawin.\nang dami ko ring ayaw simulan",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0027",
+   "text": "pagod ako.\nhindi sa trabaho. sa kakaisip",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0028",
+   "text": "december traffic.\nmas matagal pa ang biyahe kaysa sa pahinga ko",
+   "theme": "commute"
+  },
+  {
+   "id": "PM-0029",
+   "text": "nag-ayos ako ng kwarto.\nnakahanap ako ng pera sa lumang pantalon",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0030",
+   "text": "lalabas sana ako ngayong gabi.\nnag-ayos ako, tapos humiga ulit",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0031",
+   "text": "linggo ng umaga.\nkape, kumot, at walang kausap. perfect",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0032",
+   "text": "may christmas party kami ngayong linggo.\nang outfit ko, problema pa rin",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0033",
+   "text": "alas siete pa lang,\nubos na ako. pandesal problems",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0034",
+   "text": "ang hirap mag-ipon.\nang dali namang mag-add to cart",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0035",
+   "text": "regalo ko sa sarili ngayong pasko:\nwalang notifications",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0036",
+   "text": "exchange gift na naman.\nang hirap bumili para sa hindi ko close",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0037",
+   "text": "nag-reply ako ng \"okay\".\npero ang ibig sabihin, hindi okay",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0038",
+   "text": "malambot ako sa labas.\nmas malambot pa sa loob",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0039",
+   "text": "may deadline ako bukas.\nkaya naglinis muna ako ng buong bahay",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0040",
+   "text": "christmas party namin mamaya.\nang pinunta ko talaga: raffle",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0041",
+   "text": "may sale na naman.\nang wallet ko, nagtatago na",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0042",
+   "text": "natulog ako ng hapon.\npaggising ko, ibang dimensyon na",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0043",
+   "text": "bukas lunes na ulit.\nsana may christmas break din ang lunes",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0044",
+   "text": "hindi ako late.\nmaaga lang dumating ang lahat",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0045",
+   "text": "13th month pay.\nang tagal kitang hinintay, ang bilis mong umalis",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0046",
+   "text": "maaga akong natulog para gumising nang maaga.\nnag-cellphone ako hanggang alas dos",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0047",
+   "text": "ang plano ko: mag-exercise bago pumasok.\nang ginawa ko: mag-snooze",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0048",
+   "text": "ang daming handaan.\nang diet ko, next year na lang",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0049",
+   "text": "ang liwanag ng christmas lights.\nsana ganyan din ang future ko",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0050",
+   "text": "friday afternoon.\nnasa opisina ang katawan ko,\nnasa bahay na ang isip",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0051",
+   "text": "pandesal ako buong taon.\nsa pasko, gusto ko ring maging ensaymada",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0052",
+   "text": "christmas rush.\nisang oras sa pila, limang minutong pamimili",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0053",
+   "text": "may regalo na ako para sa lahat.\nmaliban sa sarili ko",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0054",
+   "text": "lunes ng umaga.\nkaya ko 'to. siguro",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0055",
+   "text": "family reunion. wala pang kain,\nmay \"kailan ka\nmag-aasawa\" na agad",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0056",
+   "text": "hindi pa ako ready.\npero darating pa rin ang pasko",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0057",
+   "text": "may handaan mamaya.\nhindi muna ako kakain para may space",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0058",
+   "text": "simple lang ang ulam namin.\npero kumpleto kami sa hapag, sapat na",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0059",
+   "text": "busog. antok. masaya.\nyan ang linggo ko",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0060",
+   "text": "ang ulam ngayon, tira-tira kahapon.\nang energy ko, ganun din",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0001",
+   "text": "sunday night pa lang,\nnagluluksa na ako para sa lunes",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0002",
+   "text": "sweldo day.\nsandaling mayaman, mahabang pagtitipid",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0003",
+   "text": "lunes ngayon kaya\nhuwag niyo muna akong kausapin hanggang tanghali",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0004",
+   "text": "may gana naman ako.\nnaiwan ko lang sa kama",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0005",
+   "text": "kalahati na ng linggo.\nkalahati na rin ng pasensya ko",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0006",
+   "text": "huwebes na.\nkapit lang, malapit na ang biyernes",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0007",
+   "text": "biyernes na.\nhindi ako masaya, relieved lang talaga",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0008",
+   "text": "gusto ko lang ng mahabang tulog.\nmga tatlong buwan",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0009",
+   "text": "december na next month.\nang ipon ko, hindi pa rin nag-uumpisa",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0010",
+   "text": "mainit pa ako kaninang umaga.\nngayon, malamig na rin ang pakikitungo ko sa mundo",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0101",
+   "text": "\"otw na ako.\"\nkakaligo ko pa lang",
+   "theme": "friends"
+  },
+  {
+   "id": "PM-0102",
+   "text": "bayad po, sabi ko.\nlimang kamay ang dinaanan bago nakarating",
+   "theme": "commute"
+  },
+  {
+   "id": "PM-0103",
+   "text": "naiwan ko ang payong.\nsiyempre, umulan",
+   "theme": "weather"
+  },
+  {
+   "id": "PM-0104",
+   "text": "dumating ang bill ng kuryente.\nbiglang uminit ang ulo ko",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0105",
+   "text": "may ipis.\nlahat kami biglang naging atleta",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0106",
+   "text": "ang karaoke ng kapitbahay.\nmas malakas pa sa mga problema ko",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0107",
+   "text": "brownout.\nbiglang bumagal ang buhay. ang sarap pala",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0108",
+   "text": "may kasama akong keso ngayon.\nkaya medyo kumpleto na ako",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0109",
+   "text": "ang laman ng gcash ko,\nparang signal sa probinsya. mahina",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0110",
+   "text": "naubos ang data ko.\nbumalik ako sa panahon ng mga ninuno",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0111",
+   "text": "nag-ukay ako ng isang daan.\nmukhang isang libo. yan ang talent",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0112",
+   "text": "nakatiklop na ang labada.\nnasa upuan pa rin, isang linggo na",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0113",
+   "text": "lumang kanta lang.\npero bumalik lahat ng alaala ko",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0114",
+   "text": "kanin na lamig.\nsinangag bukas. walang sayang",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0115",
+   "text": "pagod galing trabaho.\nang tanging kakampi ko: pancit canton",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0116",
+   "text": "panganay ako.\nang sagot ko sa lahat: \"ako na lang\"",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0117",
+   "text": "ako ang pinakamalapit sa pinto.\nkaya ako ang laging inuutusan",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0118",
+   "text": "single ako.\npero committed naman ako sa ulam",
+   "theme": "love"
+  },
+  {
+   "id": "PM-0119",
+   "text": "may crush ako.\nhanggang heart react lang ang lakas ng loob ko",
+   "theme": "love"
+  },
+  {
+   "id": "PM-0120",
+   "text": "\"ingat ka.\"\nsimple lang, pero ang laking bagay",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0121",
+   "text": "sinabihan akong matigas daw ako.\nkahapon pa kasi ako dito",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0122",
+   "text": "nag-message ang dati kong kaibigan.\nnanghihingi lang pala ng like",
+   "theme": "friends"
+  },
+  {
+   "id": "PM-0123",
+   "text": "nag-apply ako sa sampung trabaho.\nang sumagot lang, mga scammer",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0124",
+   "text": "work from home daw.\npero naging opisina na rin ang bahay ko",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0125",
+   "text": "overtime na naman.\nang sahod, hindi nag-overtime",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0126",
+   "text": "group project.\nako ang leader, ako rin ang miyembro",
+   "theme": "school"
+  },
+  {
+   "id": "PM-0127",
+   "text": "nag-review ako buong gabi.\nang lumabas sa exam, yung hindi ko binasa",
+   "theme": "school"
+  },
+  {
+   "id": "PM-0128",
+   "text": "nagpagupit ako.\nang hiningi ko: konti lang.\nang nakuha ko: bagong buhay",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0129",
+   "text": "nag-gym ako ng isang araw.\nisang linggo akong hindi makaupo nang maayos",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0130",
+   "text": "nag-selfie ako ng limampung beses.\nyung una pa rin ang pinost ko",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0131",
+   "text": "linggo ng gabi.\nang uniform ko, hindi pa naplantsa",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0132",
+   "text": "hindi lang ako tinapay.\nako ang sikreto ng kape mo",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0133",
+   "text": "may tumawag.\nhinintay kong tumigil bago ko tinext kung bakit",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0134",
+   "text": "nag-sorry ako sa upuan.\nnabangga ko lang naman",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0135",
+   "text": "inilagay nila ako sa toaster.\nngayon, mas confident na ako",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0136",
+   "text": "pahinga lang ako saglit.\nhindi ako sumusuko, nagpapalakas lang",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0137",
+   "text": "parol sa bintana.\nkahit maliit, ramdam na ang pasko sa bahay",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0138",
+   "text": "dumating ang balikbayan box.\nang amoy pa lang, pasko na",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0139",
+   "text": "nag-ipon ako para sa regalo.\nang nabili ko, para sa sarili ko",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0140",
+   "text": "maaga pa.\npero tapos na ako sa araw na 'to",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0061",
+   "text": "sabi ko isang episode lang.\nalas tres na ng madaling-araw",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0062",
+   "text": "plano ng barkada.\nlimang buwan na, \"next week\" pa rin",
+   "theme": "friends"
+  },
+  {
+   "id": "PM-0063",
+   "text": "na-seen lang ako.\nsanay naman akong maiwan sa mesa",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0064",
+   "text": "umuulan.\nperfect na dahilan para hindi lumabas ng bahay",
+   "theme": "weather"
+  },
+  {
+   "id": "PM-0065",
+   "text": "ang init.\npati pasensya ko,\nnag-e-evaporate",
+   "theme": "weather"
+  },
+  {
+   "id": "PM-0066",
+   "text": "nag-grocery ako ng isang libo.\nisang eco bag lang ang naiuwi ko",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0067",
+   "text": "naglaba ako kanina.\nngayon, umuulan na",
+   "theme": "weather"
+  },
+  {
+   "id": "PM-0068",
+   "text": "300 messages sa group chat.\nbinasa ko lahat, wala pa ring sense",
+   "theme": "friends"
+  },
+  {
+   "id": "PM-0069",
+   "text": "adulting:\nmasaya na ako kapag walang bayarin ngayong linggo",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0070",
+   "text": "ayoko ng drama.\npero ang daming episode ng buhay ko",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0071",
+   "text": "huwag kang mag-alala.\nokay lang ako. medyo lang hindi",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0072",
+   "text": "may meeting na pwede namang email.\nisang oras ko 'yon",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0073",
+   "text": "inaantok ako sa trabaho.\npagdating sa bahay, gising na gising",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0074",
+   "text": "gusto ko lang ng init.\nyakap man o toaster, okay na",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0075",
+   "text": "1% na lang ang battery ko.\npati ako",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0076",
+   "text": "nag-commute ako.\nnaligo ako bago umalis, naligo ulit sa pawis",
+   "theme": "commute"
+  },
+  {
+   "id": "PM-0077",
+   "text": "kanina ko pa hinahanap ang cellphone ko.\nhawak ko pala",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0078",
+   "text": "nagluto ako para sa sarili.\nnaghugas ako ng pinggan para sa sampu",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0079",
+   "text": "may mga araw na ang achievement ko lang:\nbumangon",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0080",
+   "text": "introvert ako.\nang paborito kong plano:\nna-cancel",
+   "theme": "friends"
+  },
+  {
+   "id": "PM-0081",
+   "text": "maliit lang ako.\npero kaya kong buuin ang umaga mo",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0082",
+   "text": "huwebes.\nhindi na lunes, hindi pa biyernes. nakabitin lang ako",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0083",
+   "text": "gusto kong mag-ipon.\npero gusto ko rin ng milk tea",
+   "theme": "money"
+  },
+  {
+   "id": "PM-0084",
+   "text": "kapag buong pangalan ko na ang tawag ni mama,\nalam ko na",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0085",
+   "text": "nawalan ng wifi ng limang minuto.\nnakausap ko ulit ang pamilya ko",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0086",
+   "text": "araw-araw na tanong:\nano ang ulam?",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0087",
+   "text": "nag-stretch lang ako.\nnagka-tunog ang buong katawan ko",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0088",
+   "text": "sabado ng umaga.\nang tanging deadline ko: almusal",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0089",
+   "text": "last na 'to, sabi ko sa kanin.\nnagpa-extra rice pa ako",
+   "theme": "food"
+  },
+  {
+   "id": "PM-0090",
+   "text": "pandesal lang ako.\npero dumaan din ako sa init ng buhay",
+   "theme": "pancho lore"
+  },
+  {
+   "id": "PM-0091",
+   "text": "may bago akong hobby:\nmagplano ng mga gagawin, tapos matulog",
+   "theme": "daily life"
+  },
+  {
+   "id": "PM-0092",
+   "text": "nagpapanggap akong busy.\npara hindi ako mautusan",
+   "theme": "family"
+  },
+  {
+   "id": "PM-0093",
+   "text": "biyernes ng gabi.\nang party ko: ako, electric fan, at kama",
+   "theme": "weekend"
+  },
+  {
+   "id": "PM-0094",
+   "text": "nag-reply si boss ng \"k\".\nbuong gabi ko 'yon iniisip",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0095",
+   "text": "lunes.\nang ngiti ko, naka-loading pa",
+   "theme": "work"
+  },
+  {
+   "id": "PM-0096",
+   "text": "ang daming \"kain tayo\" ngayong december.\nang tiyan ko, overtime na",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0097",
+   "text": "christmas lights sa bahay.\nkalahati gumagana, kalahati nagtatampo",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0098",
+   "text": "ninong na ako.\nkaya ngayong pasko, ako na ang nagtatago",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0099",
+   "text": "malamig na ang hangin.\nramdam na ramdam ko na ang pasko",
+   "theme": "december"
+  },
+  {
+   "id": "PM-0100",
+   "text": "salamat sa araw na 'to.\nkahit pagod, nakaraos",
+   "theme": "feelings"
+  },
+  {
+   "id": "PM-0144",
+   "text": "alas singko na. pero ang utak ko,\nnaka-out na since alas dos",
+   "theme": "work",
+   "art": "2026-11-21-mood-2-1.jpg",
+   "band": [
+    405,
+    825
+   ]
+  },
+  {
+   "id": "PM-0145",
+   "text": "sabi ko, light dinner lang.\ntatlong kanin pala ang light",
+   "theme": "food",
+   "art": "2026-11-21-mood-2-2.jpg",
+   "band": [
+    350,
+    825
+   ]
+  },
+  {
+   "id": "PM-0146",
+   "text": "nakahiga na ako. biglang naalala\nko yung kahihiyan ko noong grade 3",
+   "theme": "bedtime",
+   "art": "2026-11-21-mood-2-3.jpg",
+   "band": [
+    495,
+    875
+   ]
+  },
+  {
+   "id": "PM-0147",
+   "text": "naubos ang kape. kanselado na\nang lahat ng plano ko sa buhay",
+   "theme": "coffee",
+   "art": "2026-11-21-mood-3-1.jpg",
+   "band": [
+    415,
+    895
+   ]
+  },
+  {
+   "id": "PM-0148",
+   "text": "hindi ako tamad.\nnaka-energy saving mode lang ako",
+   "theme": "work",
+   "art": "2026-11-21-mood-3-2.jpg",
+   "band": [
+    335,
+    820
+   ]
+  },
+  {
+   "id": "PM-0149",
+   "text": "biyernes na. natapos ko na\nlahat ng trabaho ko. sa isip ko",
+   "theme": "work",
+   "art": "2026-11-21-mood-3-3.jpg",
+   "band": [
+    475,
+    775
+   ]
+  },
+  {
+   "id": "PM-0150",
+   "text": "uwian na. ngayon lang ako\nnaging ganito kabilis buong linggo",
+   "theme": "friday",
+   "art": "2026-11-21-mood-3-4.jpg",
+   "band": [
+    405,
+    875
+   ]
+  },
+  {
+   "id": "PM-0151",
+   "text": "may plano ako ngayong weekend:\nmagpahinga mula sa pagpapahinga",
+   "theme": "weekend",
+   "art": "2026-11-21-mood-3-5.jpg",
+   "band": [
+    480,
+    830
+   ]
+  },
+  {
+   "id": "PM-0152",
+   "text": "pahinga ka na.\nbukas, bagong luto ulit tayo",
+   "theme": "bedtime",
+   "art": "2026-11-21-mood-3-6.jpg",
+   "band": [
+    290,
+    855
+   ]
+  },
+  {
+   "id": "PM-0141",
+   "text": "nakatayo ako sa MRT.\npero nakatulog pa rin ako",
+   "theme": "commute",
+   "art": "2026-11-21-mood-1.jpg",
+   "band": [
+    435,
+    800
+   ]
+  },
+  {
+   "id": "PM-0142",
+   "text": "alas onse na. ang trabaho ko ngayon:\nhintayin ang lunch break",
+   "theme": "work/food",
+   "art": "2026-11-21-mood-2.jpg",
+   "band": [
+    390,
+    840
+   ]
+  },
+  {
+   "id": "PM-0143",
+   "text": "kumain ako ng kanin.\nngayon, kinakain na ako ng antok",
+   "theme": "work/food",
+   "art": "2026-11-21-mood-3.jpg",
+   "band": [
+    435,
+    820
+   ]
+  },
+  {
+   "id": "PM-0159",
+   "text": "nagsimba ako. ang dasal ko:\nsana hindi pa lunes bukas",
+   "theme": "sunday",
+   "art": "2026-11-22-mood-2-1.jpg",
+   "band": [
+    330,
+    835
+   ]
+  },
+  {
+   "id": "PM-0160",
+   "text": "sunday lunch kina lola.\ntatlong ulam, apat na \"kain ka pa\"",
+   "theme": "sunday",
+   "art": "2026-11-22-mood-2-2.jpg",
+   "band": [
+    450,
+    845
+   ]
+  },
+  {
+   "id": "PM-0161",
+   "text": "may laundry, may deadline, may hugasin.\nkaya nanood ako ng isang season",
+   "theme": "procrastination",
+   "art": "2026-11-22-mood-2-3.jpg",
+   "band": [
+    385,
+    885
+   ]
+  },
+  {
+   "id": "PM-0162",
+   "text": "linggo ng hapon.\nang huling oras ng kalayaan ko,\nginamit kong mag-scroll",
+   "theme": "sunday",
+   "art": "2026-11-22-mood-2-4.jpg",
+   "band": [
+    340,
+    870
+   ]
+  },
+  {
+   "id": "PM-0163",
+   "text": "dalawang bagay na hindi ko kayang tanggihan:\nkanin at libre",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-5.jpg",
+   "band": [
+    375,
+    865
+   ]
+  },
+  {
+   "id": "PM-0164",
+   "text": "pahinga na tayo.\nhindi natin kailangang ayusin\nlahat ngayong gabi",
+   "theme": "rest",
+   "art": "2026-11-22-mood-2-6.jpg",
+   "band": [
+    315,
+    865
+   ]
+  },
+  {
+   "id": "PM-0165",
+   "text": "mainit daw ang pandesal sa umaga.\nako, mainit ang ulo",
+   "theme": "morning",
+   "art": "2026-11-22-mood-2-7.jpg",
+   "band": [
+    350,
+    810
+   ]
+  },
+  {
+   "id": "PM-0166",
+   "text": "hindi pa ako gutom.\npero kung may libre, gutom na ako",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-8.jpg",
+   "band": [
+    395,
+    860
+   ]
+  },
+  {
+   "id": "PM-0167",
+   "text": "busog na ako. pero may dessert pala.\nmay separate na tiyan 'yan",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-9.jpg",
+   "band": [
+    425,
+    855
+   ]
+  },
+  {
+   "id": "PM-0168",
+   "text": "nag-exercise ako ngayon.\nnilakad ko papunta sa ref. ilang beses",
+   "theme": "health",
+   "art": "2026-11-22-mood-2-10.jpg",
+   "band": [
+    410,
+    895
+   ]
+  },
+  {
+   "id": "PM-0169",
+   "text": "naghugas ako ng pinggan.\nngayon, may karapatan na akong\nmagreklamo buong gabi",
+   "theme": "chores",
+   "art": "2026-11-22-mood-2-11.jpg",
+   "band": [
+    375,
+    855
+   ]
+  },
+  {
+   "id": "PM-0170",
+   "text": "nakapatay na ang ilaw.\nang utak ko, nagbukas ng bagong tab",
+   "theme": "bedtime",
+   "art": "2026-11-22-mood-2-12.jpg",
+   "band": [
+    455,
+    890
+   ]
+  },
+  {
+   "id": "PM-0171",
+   "text": "naligo ako ng malamig na tubig.\ngising na ako. at galit",
+   "theme": "morning",
+   "art": "2026-11-22-mood-2-13.jpg",
+   "band": [
+    435,
+    870
+   ]
+  },
+  {
+   "id": "PM-0172",
+   "text": "alas onse pa lang, ubos na ang baon.\nfuture me, sorry",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-14.jpg",
+   "band": [
+    425,
+    845
+   ]
+  },
+  {
+   "id": "PM-0173",
+   "text": "hindi ako inaantok.\nnagpapahinga lang ang mga mata ko.\nnang matagal",
+   "theme": "afternoon",
+   "art": "2026-11-22-mood-2-15.jpg",
+   "band": [
+    430,
+    910
+   ]
+  },
+  {
+   "id": "PM-0174",
+   "text": "alas singko. hindi na ako empleyado.\ntinapay na lang ulit ako",
+   "theme": "uwian",
+   "art": "2026-11-22-mood-2-16.jpg",
+   "band": [
+    370,
+    855
+   ]
+  },
+  {
+   "id": "PM-0175",
+   "text": "hapunan. ang plano ko, healthy.\nang kinain ko, masaya",
+   "theme": "dinner",
+   "art": "2026-11-22-mood-2-17.jpg",
+   "band": [
+    380,
+    850
+   ]
+  },
+  {
+   "id": "PM-0176",
+   "text": "hatinggabi na.\nnanonood pa ako ng taong\nnaglilinis ng carpet",
+   "theme": "bedtime",
+   "art": "2026-11-22-mood-2-18.jpg",
+   "band": [
+    445,
+    835
+   ]
+  },
+  {
+   "id": "PM-0177",
+   "text": "nagkape ako. tapos nag-isip kung bakit pa.\ntapos nagkape ulit",
+   "theme": "morning",
+   "art": "2026-11-22-mood-2-19.jpg",
+   "band": [
+    405,
+    835
+   ]
+  },
+  {
+   "id": "PM-0178",
+   "text": "may baon ako.\npero naaamoy ko ang sinigang ng katabi ko",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-20.jpg",
+   "band": [
+    475,
+    840
+   ]
+  },
+  {
+   "id": "PM-0179",
+   "text": "konting pahinga lang.\nhindi kailangang mabilis\npara makarating",
+   "theme": "warm",
+   "art": "2026-11-22-mood-2-21.jpg",
+   "band": [
+    335,
+    885
+   ]
+  },
+  {
+   "id": "PM-0180",
+   "text": "nagmamadali akong umuwi.\npagdating ko, humiga lang naman ako",
+   "theme": "uwian",
+   "art": "2026-11-22-mood-2-22.jpg",
+   "band": [
+    415,
+    895
+   ]
+  },
+  {
+   "id": "PM-0181",
+   "text": "\"kahit ano\" ang sagot ko sa ulam.\nayoko pala lahat",
+   "theme": "dinner",
+   "art": "2026-11-22-mood-2-23.jpg",
+   "band": [
+    360,
+    870
+   ]
+  },
+  {
+   "id": "PM-0182",
+   "text": "nakatulog na ako. tapos may lamok.\nngayon, giyera na",
+   "theme": "bedtime",
+   "art": "2026-11-22-mood-2-24.jpg",
+   "band": [
+    250,
+    825
+   ]
+  },
+  {
+   "id": "PM-0183",
+   "text": "huwebes na. konting tiis na lang.\n'yan din sinabi ko noong lunes",
+   "theme": "thursday",
+   "art": "2026-11-22-mood-2-25.jpg",
+   "band": [
+    400,
+    845
+   ]
+  },
+  {
+   "id": "PM-0184",
+   "text": "kakatapos ko lang mag-almusal.\nnag-iisip na ako ng lunch",
+   "theme": "food",
+   "art": "2026-11-22-mood-2-26.jpg",
+   "band": [
+    515,
+    895
+   ]
+  },
+  {
+   "id": "PM-0185",
+   "text": "nagkape ako para magising.\nang nagising, ang kaba ko",
+   "theme": "afternoon",
+   "art": "2026-11-22-mood-2-27.jpg",
+   "band": [
+    410,
+    890
+   ]
+  },
+  {
+   "id": "PM-0186",
+   "text": "titingin lang daw ako sa mall.\ntatlong supot ang uwi ko",
+   "theme": "shopping",
+   "art": "2026-11-22-mood-2-28.jpg",
+   "band": [
+    335,
+    840
+   ]
+  },
+  {
+   "id": "PM-0187",
+   "text": "ang ulam ngayon, itlog.\nang ulam kahapon, itlog.\nloyal kami",
+   "theme": "dinner",
+   "art": "2026-11-22-mood-2-29.jpg",
+   "band": [
+    340,
+    805
+   ]
+  },
+  {
+   "id": "PM-0188",
+   "text": "puyat ako kagabi.\nngayong gabi, magpupuyat ulit.\nconsistency lang",
+   "theme": "bedtime",
+   "art": "2026-11-22-mood-2-30.jpg",
+   "band": [
+    370,
+    840
+   ]
+  },
+  {
+   "id": "PM-0189",
+   "text": "biyernes na.\nkusang ngumiti ako\nkahit wala pang kape",
+   "theme": "friday",
+   "art": "2026-11-22-mood-2-31.jpg",
+   "band": [
+    390,
+    895
+   ]
+  },
+  {
+   "id": "PM-0190",
+   "text": "deadline ngayong biyernes.\nkaya ngayon lang ako\nnaging sobrang galing",
+   "theme": "work",
+   "art": "2026-11-22-mood-2-32.jpg",
+   "band": [
+    415,
+    860
+   ]
+  },
+  {
+   "id": "PM-0191",
+   "text": "kung pagod ka na, huminto ka muna.\nkahit tinapay, napapagod din",
+   "theme": "warm",
+   "art": "2026-11-22-mood-2-33.jpg",
+   "band": [
+    330,
+    845
+   ]
+  },
+  {
+   "id": "PM-0192",
+   "text": "inaya ako ng barkada. sabi ko pagod ako.\nako ang huling umuwi",
+   "theme": "barkada",
+   "art": "2026-11-22-mood-2-34.jpg",
+   "band": [
+    430,
+    875
+   ]
+  },
+  {
+   "id": "PM-0193",
+   "text": "biyernes ng gabi. full energy ako.\nmaliban sa gawaing bahay",
+   "theme": "friday",
+   "art": "2026-11-22-mood-2-35.jpg",
+   "band": [
+    430,
+    890
+   ]
+  },
+  {
+   "id": "PM-0194",
+   "text": "walang alarm bukas.\nkaya magpupuyat muna ako.\nreward 'yan",
+   "theme": "bedtime",
+   "art": "2026-11-22-mood-2-36.jpg",
+   "band": [
+    425,
+    840
+   ]
+  },
+  {
+   "id": "PM-0195",
+   "text": "sabado. gising na ang lahat ng pandesal.\nmaliban sa akin",
+   "theme": "weekend",
+   "art": "2026-11-22-mood-2-37.jpg",
+   "band": [
+    435,
+    880
+   ]
+  },
+  {
+   "id": "PM-0196",
+   "text": "maglilinis daw kami ng bahay ngayong sabado.\nnauna na akong magtago",
+   "theme": "weekend",
+   "art": "2026-11-22-mood-2-38.jpg",
+   "band": [
+    425,
+    830
+   ]
+  },
+  {
+   "id": "PM-0197",
+   "text": "naglinis ako ng kwarto.\nang natapos ko,\nnostalgia trip sa lumang litrato",
+   "theme": "weekend",
+   "art": "2026-11-22-mood-2-39.jpg",
+   "band": [
+    380,
+    850
+   ]
+  },
+  {
+   "id": "PM-0198",
+   "text": "nag-mall ako para magpalamig.\numuwi akong may resibo",
+   "theme": "shopping",
+   "art": "2026-11-22-mood-2-40.jpg",
+   "band": [
+    330,
+    850
+   ]
+  },
+  {
+   "id": "PM-0199",
+   "text": "\"kumusta ang buhay mo?\"\nsagot ko: pakiabot nga ng kanin",
+   "theme": "family",
+   "art": "2026-11-22-mood-2-41.jpg",
+   "band": [
+    470,
+    910
+   ]
+  },
+  {
+   "id": "PM-0200",
+   "text": "salamat sa linggong 'to.\npandesal pa rin ako,\nbuo pa rin",
+   "theme": "warm",
+   "art": "2026-11-22-mood-2-42.jpg",
+   "band": [
+    320,
+    880
+   ]
+  },
+  {
+   "id": "PM-0153",
+   "text": "plano ko ngayong sabado: maglinis.\ntatlong oras na akong nag-aalmusal",
+   "theme": "weekend",
+   "art": "2026-11-22-mood-1.jpg",
+   "band": [
+    395,
+    860
+   ]
+  },
+  {
+   "id": "PM-0154",
+   "text": "hindi ako late gumising.\nbrunch person lang talaga ako",
+   "theme": "weekend",
+   "art": "2026-11-22-mood-2.jpg",
+   "band": [
+    340,
+    865
+   ]
+  },
+  {
+   "id": "PM-0155",
+   "text": "sabi ko power nap lang.\npaggising ko, gabi na\nat may bagong uso",
+   "theme": "nap",
+   "art": "2026-11-22-mood-3.jpg",
+   "band": [
+    415,
+    875
+   ]
+  },
+  {
+   "id": "PM-0156",
+   "text": "nag-reply ako ng \"g ako\".\nngayon, naghahanap na ako ng palusot",
+   "theme": "barkada",
+   "art": "2026-11-22-mood-4.jpg",
+   "band": [
+    430,
+    905
+   ]
+  },
+  {
+   "id": "PM-0157",
+   "text": "sabado ng gabi. sosyal ang plano ko:\npancit canton na may itlog",
+   "theme": "dinner",
+   "art": "2026-11-22-mood-5.jpg",
+   "band": [
+    445,
+    890
+   ]
+  },
+  {
+   "id": "PM-0158",
+   "text": "salamat, sabado.\nikaw lang ang hindi nag-utos\nsa akin ngayong linggo",
+   "theme": "rest",
+   "art": "2026-11-22-mood-6.jpg",
+   "band": [
+    350,
+    910
+   ]
+  }
+ ],
+ "jokes": [
+  {
+   "id": "PP-0011",
+   "text": "sabi nila, \"pag may tiyaga, may nilaga.\"\ntiyaga lang ang meron ako.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0012",
+   "text": "tuwing sweldo, mayaman ako.\nmga dalawang oras.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0013",
+   "text": "sa nagsabing \"kapag may isinuksok, may madudukot\":\nnadukot na po ng bills.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0014",
+   "text": "hindi ako kuripot. practical lang.\nlalo na pag ako ang magbabayad.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0015",
+   "text": "hindi ako bitter.\nmapait lang talaga ang kape ko.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0016",
+   "text": "sabi nila, \"darating din ang para sa'yo.\"\nsana may tracking number.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0017",
+   "text": "may forever pala.\n'yung pag-seen mo sa chat ko.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0018",
+   "text": "hindi ako umaasa.\nnaghihintay lang ng reply. since 2022.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0019",
+   "text": "sabi ni mama, \"magtapos ka para hindi ka maghirap.\"\nnagtapos ako. may diploma na ang paghihirap ko.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0020",
+   "text": "tanong ni tita, \"may jowa ka na?\"\nmeron po. hindi pa lang niya alam.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0021",
+   "text": "sabi ni lola, \"kumain ka pa, ang payat mo.\"\nsabi ng doktor, hindi.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0022",
+   "text": "tanong ni mama, \"kanino ka ba nagmana?\"\nsa inyo po. ayaw niyo lang aminin.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0023",
+   "text": "sabi ng boss ko, \"konting tiis na lang.\"\nlimang taon na 'yang \"konti.\"",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0024",
+   "text": "hindi ako late.\nmasyado lang maaga ang pasok.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0025",
+   "text": "sabi ng HR, \"may increase ka ngayong taon.\"\noo nga. sa stress.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0026",
+   "text": "umalis ako nang maaga para iwas traffic.\nlahat pala kami may ganyang plano.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0027",
+   "text": "sabi ng waze, 30 minutes lang.\nsabi ng EDSA, \"hahaha.\"",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0028",
+   "text": "sabi nila, \"you are what you eat.\"\nkaya pala pandesal ako.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0029",
+   "text": "ang mga pinsan kong buong taong nang-go-ghost,\nsa undas ko lang nakikita.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0030",
+   "text": "sabi nila, \"ang pasko ay para sa mga bata.\"\nkaya pala ako ang nagbabayad.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0031",
+   "text": "nag-diet ako.\ntumagal hanggang may nag-alok ng lechon.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0032",
+   "text": "hindi ako matakaw.\nayaw ko lang masayang ang pagkain. lahat.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0033",
+   "text": "sabi ng teacher ko, \"ang pag-aaral ay puhunan.\"\nnasaan na po ang tubo?",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0034",
+   "text": "nag-aral ako nang mabuti para sa exam.\nlumabas lahat ng hindi ko inaral.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0035",
+   "text": "matutulog na sana ako nang maaga.\nkaso may nagsabing \"isang episode na lang.\" ako.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0036",
+   "text": "kung sino man ang nagsabing \"bukas na lang,\"\nikaw ang idol ko.",
+   "theme": "daily life",
+   "pov": "general",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0037",
+   "text": "may plano ako sa buhay.\nang buhay, may ibang plano.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0038",
+   "text": "kung sino man ang nagsabing \"mag-save ka ng pera,\"\nsana sinabi mo rin kung saan kukunin.",
+   "theme": "money",
+   "pov": "general",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0039",
+   "text": "sabi ng 13th month pay ko, \"see you soon.\"\nsabi ng mga inaanak ko, \"see you sooner.\"",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0040",
+   "text": "sa nagsabing \"malapit lang 'yan\":\nlakarin mo nga.",
+   "theme": "commute",
+   "pov": "general",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0001",
+   "text": "sabi ni mama, \"kung tumalon lahat ng kaibigan mo sa bangin, tatalon ka rin?\"\nopo. sila kasi may sasakyan.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0002",
+   "text": "sabi ni mama, \"'wag kang aalis nang hindi kumakain.\"\nkaya hindi na ako umaalis.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0003",
+   "text": "kung sino man ang nagsabing \"magbaon para makatipid,\" hindi pa niya nakikita ang presyo ng itlog.",
+   "theme": "money",
+   "pov": "general",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0004",
+   "text": "hindi ako tumataba.\nlumalaki lang ang pagmamahal ko sa kanin.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0005",
+   "text": "sa tita kong nagtanong, \"bakit ka tumaba?\"\nkayo po kasi ang nagluluto.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0006",
+   "text": "sabi ng jowa ko, \"ikaw lang ang mundo ko.\"\nkaya pala sa iba siya umiikot.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0007",
+   "text": "sabi ng GCash ko, \"insufficient balance.\"\nsabi ko, \"pareho tayo.\"",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0008",
+   "text": "kung sino man ang nagsabing \"masaya ang ber months,\" hindi pa niya nakikita ang listahan ng inaanak ko.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0009",
+   "text": "sa nagsabing \"walang imposible\":\nsubukan mong pumayat tuwing pasko.",
+   "theme": "seasonal",
+   "pov": "general",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0010",
+   "text": "sabi ng boss ko, \"walang 'I' sa team.\"\nkaya pala walang increase.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0041",
+   "text": "sa 11.11 sale, nakatipid ako ng ₱500.\ngumastos lang naman ako ng ₱5,000.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0042",
+   "text": "hindi ako shopaholic.\nsinusuportahan ko lang ang ekonomiya.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0043",
+   "text": "sabi ng kalendaryo, malapit na ang pasko.\nsabi ng wallet ko, \"ikaw na lang.\"",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0044",
+   "text": "exchange gift sa opisina, ₱300 ang budget.\nang natanggap ko: towel. ulit.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0045",
+   "text": "binigay ko ang pinakamagandang regalo sa monito-monita.\nang natanggap ko: 'yung regalo ko noong isang taon.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0046",
+   "text": "noong bata ako, pag may bagyo, walang pasok.\nngayon, pag may bagyo, late lang.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0047",
+   "text": "hindi ako nag-o-overthink.\nnag-iisip lang ako tungkol sa iisang bagay. buong gabi.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0048",
+   "text": "sabi nila, \"sleep is for the weak.\"\nokay lang. weak ako. tulog na ako.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0049",
+   "text": "naglinis ako ng kwarto.\nlahat ng nawala, nakita ko. lahat ng kailangan ko, nawala.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0050",
+   "text": "sa nagsabing \"be yourself\":\nsinubukan ko. ayaw rin nila.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0051",
+   "text": "sabi ng crush ko, \"ang bait mo.\"\nkaya pala hanggang bait lang ako.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0052",
+   "text": "hindi ako torpe.\nnag-iipon lang ng lakas ng loob. pang-sampung taon na.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0053",
+   "text": "nag-\"uy\" siya sa chat.\ntatlong oras kong pinag-isipan ang sagot ko: \"uy.\"",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0054",
+   "text": "sabi ni papa, \"noong panahon namin...\"\nalam ko na po. piso lang ang pamasahe.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0055",
+   "text": "may plastik sa loob ng plastik sa loob ng drawer namin.\npamana raw 'yan.",
+   "theme": "family",
+   "pov": "general",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0056",
+   "text": "ang remote ng aircon sa bahay,\nmas binabantayan ni papa kaysa sa amin.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0057",
+   "text": "sabi ng doktor, iwasan ko raw ang matatamis.\nkaya iniwasan ko na ang ex ko.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0058",
+   "text": "nag-leave ako ng isang araw.\npagbalik ko, lahat pala urgent.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0059",
+   "text": "\"quick meeting\" daw sabi ni boss.\nquick lang pala 'yung pagkasabi.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0060",
+   "text": "pagod na ako.\nhindi pa nga ako nagsisimula.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0061",
+   "text": "sabi ng barker, \"isa na lang!\"\npang-sampu na ako.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0062",
+   "text": "sabi ng teacher, \"walang assignment ngayon.\"\npinakamagandang sinabi ng tao sa akin.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0063",
+   "text": "group project.\nang gumawa: ako. ang nagpasa: kami.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0064",
+   "text": "sabi ng weather forecast, maaraw.\nkaya nagdala ako ng payong.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0065",
+   "text": "hindi ako mainit ang ulo.\nbagong luto lang talaga ako.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0066",
+   "text": "sabi nila, \"money is the root of all evil.\"\nwala nga akong pera, hindi pa rin ako santo.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0067",
+   "text": "hindi ako nagrereklamo sa init.\nsinasabi ko lang. mga 50 beses kada araw.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0068",
+   "text": "hindi ako nag-aaksaya ng oras.\nmay schedule lang talaga ang pag-aaksaya ko.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0069",
+   "text": "walang signal sa probinsya.\nkaya ayun, nakilala ko ulit ang pamilya ko.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0070",
+   "text": "nag-set ako ng goal ngayong taon.\nnaabot ko na: nag-set ng goal.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0071",
+   "text": "sa sari-sari store, may karatulang \"bawal ang utang.\"\nsa ilalim nito, pangalan ko.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0072",
+   "text": "ang chismis sa barangay namin,\nmas mabilis pa sa internet namin.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0073",
+   "text": "sabi ng kapitbahay, \"hindi ako chismosa.\"\npero alam niya ang ulam namin kahapon.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0074",
+   "text": "full charge ang cellphone ko.\nako, 5% na lang.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0075",
+   "text": "may 47 tabs na nakabukas sa browser ko.\nlahat, \"babasahin ko mamaya.\"",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0076",
+   "text": "ber months na, lumalamig na raw.\nsa kwarto ko, hindi pa dumarating ang balita.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0077",
+   "text": "hindi na namin tinanggal ang christmas tree last year.\nadvance lang kami mag-isip.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0078",
+   "text": "sa videoke, sabay-sabay kaming kumakanta ng iisang kanta.\niba-iba lang ang tono.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0079",
+   "text": "sa liga ng barangay, ako ang pinakamahalagang player.\nako kasi ang may-ari ng bola.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0080",
+   "text": "nag-online selling ako.\nang pinakamalaki kong customer: ako.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0081",
+   "text": "sa group chat, lahat \"g.\"\nsa mismong araw, lahat may sakit.",
+   "theme": "daily life",
+   "pov": "general",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0082",
+   "text": "kapag sinabi ng nanay mong \"bahala ka,\"\nhindi ibig sabihin na bahala ka.",
+   "theme": "family",
+   "pov": "general",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0083",
+   "text": "sabi ni mama, \"nasa ref 'yan.\"\ntatlong beses ko nang hinanap. isang tingin lang niya, nakita.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0084",
+   "text": "sa family group chat, tatlo lang ang klase ng message:\ngood morning, God bless, at \"nasaan ka na?\"",
+   "theme": "family",
+   "pov": "general",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0085",
+   "text": "hindi ako single.\navailable lang. kaso walang nag-a-avail.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0086",
+   "text": "sana all may jowa.\nako, may wifi lang. pero at least, connected.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0087",
+   "text": "kailangan daw ng 5 years experience para sa entry level.\nsaan po ako mag-e-entry?",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0088",
+   "text": "friday na! ang plano ko: matulog nang matagal.\nang plano ng katawan ko: gumising nang 5 am.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0089",
+   "text": "work from home daw.\nkaya hindi na ako umaalis ng kama. opisina ko na 'to.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0090",
+   "text": "bumili ako ng halaman para may kasama ako sa bahay.\nnamatay. ngayon, guilt ang kasama ko.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0091",
+   "text": "ang pusa namin, hindi kami pinapansin.\npero sa amin pa rin kumakain. parang kapatid ko.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0092",
+   "text": "₱180 ang kape sa coffee shop. ₱7 sa bahay.\npero sa coffee shop, mukha akong may pera.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0093",
+   "text": "ang kinatatakutan ko?\nkape. lalo na pag isinasawsaw.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0094",
+   "text": "bawal na raw ang plastic, kaya bumili ako ng eco bag.\nngayon, 23 na ang eco bag ko.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0095",
+   "text": "bumili ako ng water bottle para uminom ng maraming tubig.\nngayon, maganda na ang water bottle ko. 'yun lang.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0096",
+   "text": "nag-download ako ng meditation app para ma-relax.\nna-stress ako sa subscription.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0097",
+   "text": "ang sweldo ko, parang ex ko.\ndumaan lang, hindi nagtagal.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0098",
+   "text": "ang ipon ko, parang multo.\nsabi nila meron, pero wala pang nakakita.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0099",
+   "text": "nagre-restart ang laptop ko para mag-update.\nsana ako rin, pwede.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0100",
+   "text": "sabi nila, \"health is wealth.\"\nkaya pala mahirap ako. puro puyat.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0151",
+   "text": "ang pinakamahabang linggo sa buhay ko:\n'yung linggo bago mag-sweldo.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0152",
+   "text": "nag-reply siya ng \"haha.\"\nisang oras ko nang tinititigan, baka may ibig sabihin.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0153",
+   "text": "gumising ako nang maaga para mag-exercise.\nang na-exercise lang: daliri ko sa snooze.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "sleeping"
+  },
+  {
+   "id": "PP-0154",
+   "text": "sabi ng boss ko, \"umuwi ka na, gabi na.\"\npagdating ko sa bahay, may email na siya.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0155",
+   "text": "pag umuulan, ang plano ko: lugaw.\nang plano ng boss ko: pumasok pa rin ako.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0156",
+   "text": "limang beses ko nang binuksan ang ref.\nwala pa ring nagbago. pero malay mo.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0157",
+   "text": "sabi nila, mas masarap ako pag sinasawsaw sa kape.\nhindi ko alam kung compliment 'yon o banta.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0158",
+   "text": "inaya ako ng tropa, \"kain lang tayo saglit.\"\nnakauwi ako kinabukasan na.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0159",
+   "text": "sabi ni mama, \"huwag kang magpuyat.\"\nkaya ngayon, nagpupuyat ako nang tahimik.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0160",
+   "text": "may bagong jowa na ang ex ko.\nako, may bagong charger. pareho naman kaming may bago.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0161",
+   "text": "nag-impake ako para sa trip.\ndalawang araw lang, apat na bag.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0162",
+   "text": "konting ambon lang,\nlahat na nag-aabang ng \"walang pasok.\"",
+   "theme": "daily life",
+   "pov": "general",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0163",
+   "text": "ang christmas party sa opisina,\nmay theme, may dress code, wala pang bonus.",
+   "theme": "seasonal",
+   "pov": "general",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0164",
+   "text": "sabi ng prof, \"madali lang ang exam.\"\nmadali nga. madaling bumagsak.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0165",
+   "text": "nakatulog ako sa bus.\npaggising ko, tatlong bayan na ang nalampasan ko.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0166",
+   "text": "sabi ng recipe, \"30 minutes lang.\"\ninabot ako ng dalawang oras, plus delivery.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0167",
+   "text": "natapos ko lahat ng nasa to-do list ko ngayon.\nisa lang naman ang nakalista: gumising.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0168",
+   "text": "nag-budget ako ng ₱500 para sa buong linggo.\nlunes pa lang, ₱80 na lang.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0169",
+   "text": "sabi ng crush ko, \"ingat ka.\"\ntatlong araw akong nag-ingat. sa lahat.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0170",
+   "text": "sa mga nagsasabing \"relax ka lang\":\nnakaka-stress kayo.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "inis"
+  },
+  {
+   "id": "PP-0101",
+   "text": "sabi ng 11.11 sale, \"last chance!\"\npang-limang \"last chance\" na niya ngayong araw.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0102",
+   "text": "dumating ang parcel ko.\nhindi ko maalala kung ano 'yon. pero excited ako.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0103",
+   "text": "ang pinakamabilis kong takbo sa buhay:\nnung sinabi ng rider, \"nasa gate na po ako.\"",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0104",
+   "text": "bumili lang ako ng sabon sa grocery.\nang resibo ko, mas mahaba pa sa resume ko.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0105",
+   "text": "ang presyo ng bilihin, parang crush ko.\npataas nang pataas, hindi ko maabot.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0106",
+   "text": "hindi ako takot mag-check ng bank account.\nayaw ko lang manood ng horror.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0107",
+   "text": "sabi ng kaibigan ko, \"bayaran kita bukas.\"\ndalawang birthday ko na ang lumipas.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0108",
+   "text": "sabi ko sa barbero, \"konti lang po.\"\nhinahanap ko pa kung saan napunta ang buhok ko.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0109",
+   "text": "buong umaga kong hinanap ang salamin ko.\nsuot ko pala.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0110",
+   "text": "ang tunay kong password:\n\"forgot password.\"",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0111",
+   "text": "128GB ang phone ko.\n120GB doon, screenshot na hindi ko na binabalikan.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0112",
+   "text": "nag-selfie ako nang 50 beses.\nang pinost ko: picture ng pagkain.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0113",
+   "text": "pinatay ko ang notifications para makapag-focus.\nngayon, every 5 minutes ko na lang chine-check.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0114",
+   "text": "\"5 minutes\" lang daw akong mag-i-scroll.\nsumikat na ang araw.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0115",
+   "text": "sa gabi, sobrang productive ng isip ko.\nsa umaga, tulog pa siya.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0116",
+   "text": "nagpa-cute ako sa crush ko.\ntinanong niya kung okay lang ako.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0117",
+   "text": "sabi ng ex ko, \"sana maging masaya ka.\"\nnaging masaya nga ako. pag-alis niya.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0118",
+   "text": "may jowa na ang crush ko.\nokay lang. hindi rin naman niya alam na crush ko siya.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0119",
+   "text": "nag-propose ako sa kanya ng \"kain tayo?\"\npumayag naman.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0120",
+   "text": "sabi ni tita, \"ang laki mo na!\"\ntita, 30 na po ako. dapat lang.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0121",
+   "text": "si papa, ayaw magpatingin sa doktor.\npero kumpleto na ang diagnosis niya sa sarili.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0122",
+   "text": "sabi ni mama, \"nagtitipid tayo.\"\nsabay bili ng tatlong tupperware.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0123",
+   "text": "pag nawala ang tupperware ni mama, hahanapin niya.\npag ako ang nawala, \"uuwi rin 'yan.\"",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0124",
+   "text": "napagalitan si bunso.\nako ang pinagalitan, kasi hindi ko siya pinigilan.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0125",
+   "text": "sabi ng boss ko, \"my door is always open.\"\nkaya pala lagi siyang wala sa loob.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0126",
+   "text": "flexible hours daw ang trabaho ko.\nflexible nga. lumalaki.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0127",
+   "text": "nag-training kami tungkol sa work-life balance.\nnatapos nang alas-nuwebe ng gabi.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0128",
+   "text": "sa meeting, \"any questions?\" tahimik kaming lahat.\nsa group chat pagkatapos, 47 messages.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0129",
+   "text": "sa payslip ko,\nang pinakamalaking numero ay ang deductions.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0130",
+   "text": "sumakay ako sa bus na \"aircon.\"\naircon nga. 'yung bintana.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0131",
+   "text": "nag-grab ako para hindi ma-late.\nna-late pa rin ako. pero mas mahal.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0132",
+   "text": "sa jeep, ako ang taga-abot ng bayad.\nhindi ko alam kung bakit. pero ako na 'yon.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0133",
+   "text": "umulan nang konti.\nbaha na agad sa kanto namin.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0134",
+   "text": "pumunta ako sa handaan.\numuwi akong may tatlong plastic ng ulam. sayang daw, sabi ni tita.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0135",
+   "text": "sabi nila, \"breakfast is the most important meal.\"\nkaya tatlong beses akong nag-breakfast.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0136",
+   "text": "sa buffet, ang plano ko: walang kanin.\npangatlong plato na ng kanin.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0137",
+   "text": "ang pinakamasakit na narinig ko:\n\"luma na 'yan, i-toast na lang.\"",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0138",
+   "text": "\"open notes\" ang exam.\nmas mahirap pala. wala akong notes.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0139",
+   "text": "kumpleto ang school supplies ko.\nang kulang lang: pag-aaral.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0140",
+   "text": "nakakuha ako ng 10,000 steps.\nhinahanap ko lang ang sasakyan ko sa parking.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0141",
+   "text": "nag-jogging ako ng dalawang ikot.\ntapos kumain ng sampung isaw. balance lang.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0142",
+   "text": "sa raffle ng christmas party, may napanalunan ako:\n\"better luck next year.\"",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0143",
+   "text": "dumating na ang christmas bonus.\nkasabay ng listahan ng utang.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0144",
+   "text": "sa noche buena, may hamon, keso de bola,\nat tanong na \"kailan ka mag-aasawa?\"",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0145",
+   "text": "buhay pa ang christmas lights namin.\n'yung kalahati.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0146",
+   "text": "kumanta kami nang buong puso sa caroling.\nang binigay sa amin: \"patawad.\"",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0147",
+   "text": "sa umaga, ako ang pinakahinahanap.\nsa hapon, wala nang pumapansin.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0148",
+   "text": "bumili ako ng vitamins para lumakas.\nang lumakas: gastos ko.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0149",
+   "text": "mag-iipon na talaga ako, simula sa susunod na sweldo.\nsabi ko rin 'yan noong isang sweldo.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0150",
+   "text": "sabi nila, \"treat yourself.\"\nngayon, may utang na ako sa sarili ko.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0171",
+   "text": "binenta ako kasama ng siyam na iba.\nbente pesos lang daw kaming lahat.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0172",
+   "text": "dumating ang bill ng kuryente.\nmukhang ako pala ang nagpapailaw sa buong barangay.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0173",
+   "text": "sa opisina, mahal ko ang trabaho.\nhindi dahil sa trabaho. dahil sa aircon.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0174",
+   "text": "may naka-seen sa story ko.\nhindi 'yung inaasahan ko. si tita pala.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0175",
+   "text": "may balikbayan box si tito galing abroad.\nkalahati, sabon. ang kalahati, mas maraming sabon.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0176",
+   "text": "binayaran ko lahat ng bills ngayong kinsenas.\nang natira sa akin: pasasalamat.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0177",
+   "text": "recitation sa klase.\nbiglang naging interesting ang sahig.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0178",
+   "text": "lunes na naman.\nparang kahapon lang, biyernes.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0179",
+   "text": "sabi niya, \"friends na lang tayo.\"\nkinabukasan, na-unfriend ako.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0180",
+   "text": "sa video call, naka-polo ako.\nsa ilalim ng camera, naka-shorts at tsinelas.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0181",
+   "text": "sabi ng bangko, \"maintaining balance: ₱2,000.\"\nako nga, hindi ko ma-maintain ang sarili ko.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0182",
+   "text": "ang lugaw sa kanto, ₱25. sa mall, ₱250.\npareho namang lugaw. may aircon lang.",
+   "theme": "food",
+   "pov": "general",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0183",
+   "text": "pag may bisita, may \"pang-bisita\" kaming baso.\nkami, sa garapon ng mayonnaise.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0184",
+   "text": "nag-aral ako ng tatlong oras.\n2 oras at 50 minuto doon, pagpili ng background music.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0185",
+   "text": "may extra akong ₱100.\nnagplano ako ng limang paraan para gastusin. lahat pagkain.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0186",
+   "text": "ang pinakamalakas na alarm clock sa bahay:\nboses ni mama, alas-sais ng umaga.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0187",
+   "text": "binigyan ako ng crush ko ng chocolate.\nhindi ko kinain. naka-display pa rin. expired na.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "kilig"
+  },
+  {
+   "id": "PP-0188",
+   "text": "nakatulog ako pagkatapos kumain.\nang problema, nasa trabaho ako.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "sleeping"
+  },
+  {
+   "id": "PP-0189",
+   "text": "si papa, sa kahit anong sira sa bahay:\n\"ako na bahala.\" tatlong taon na 'yung gripo.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0190",
+   "text": "pinindot ko ang elevator nang limang beses.\nparang bumilis naman.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0191",
+   "text": "pinapila nila ako nang alas-singko ng umaga.\nhindi para bumili. para mabili.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0192",
+   "text": "kinsenas bukas. ang listahan ko:\nkuryente, tubig, load, utang, at konting iyak.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0193",
+   "text": "ang \"sagutin mo na lang mamaya\" ng boss ko,\nlaging alas-onse ng gabi ang mamaya.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "inis"
+  },
+  {
+   "id": "PP-0194",
+   "text": "kasal na ang mga kaklase ko.\nako, kasal pa rin sa trabaho.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "deadpan"
+  },
+  {
+   "id": "PP-0195",
+   "text": "naglakad ako sa ulan para maging romantic.\nnagkasipon lang ako.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0196",
+   "text": "sa reunion, tinanong ni tito ang sweldo ko.\npara malaman niya kung magkano ang uutangin.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0197",
+   "text": "nag-order ako ng \"family size\" na pizza.\nako lang ang family.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0198",
+   "text": "₱50 ang tricycle kasi \"special\" daw.\nhindi ko naramdaman ang special.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "inis"
+  },
+  {
+   "id": "PP-0199",
+   "text": "sabi ng teacher, \"bukas na ang deadline.\"\nngayon ko lang nalaman na may project pala.",
+   "theme": "school",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0200",
+   "text": "nag-delete ako ng apps para magka-space.\ntapos nag-download ako ng app na panglinis ng phone.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0201",
+   "text": "nakita ko ang sarili ko sa front camera nang hindi handa.\ntatlong araw akong hindi nakarecover.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0202",
+   "text": "sabi ng crush ko, \"ang galing mo mag-joke.\"\nhindi pa ako nagjo-joke noon. seryoso ako.",
+   "theme": "love",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0203",
+   "text": "naglaba ako ng puting damit.\nngayon, pink na. salamat sa isang pulang medyas.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0204",
+   "text": "may new year's resolution ako noong enero.\nnobyembre na, inaalala ko pa kung ano 'yon.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "side_eye"
+  },
+  {
+   "id": "PP-0205",
+   "text": "kailangan daw ng walong oras na tulog.\nsabi ng buhay ko, \"apat lang, kaya mo 'yan.\"",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0206",
+   "text": "may tumawag. hindi ko sinagot.\nnag-text ako ng \"sorry, busy.\" nakahiga lang ako.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0207",
+   "text": "nagising ako, akala ko lunes.\nsabado pala. pinakamagandang plot twist ng linggo.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0208",
+   "text": "nag-countdown na ako sa pasko.\nang wallet ko, nag-countdown din. pababa.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0209",
+   "text": "binuksan namin ang kahon ng christmas decor.\nlahat ng ilaw, isang malaking buhol.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0210",
+   "text": "₱500 ang budget sa exchange gift.\nang problema: ₱500 din ang buong budget ko.",
+   "theme": "seasonal",
+   "pov": "Pancho",
+   "face": "awkward"
+  },
+  {
+   "id": "PP-0211",
+   "text": "sabi ng pamangkin ko, \"tito, ang tanda mo na.\"\ntotoo naman. pero bakit kailangang sabihin.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "tired"
+  },
+  {
+   "id": "PP-0212",
+   "text": "tinanong ako kung anong palaman ang gusto ko.\nkahit ano, basta hindi kape.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0213",
+   "text": "nagbukas ako ng savings account.\nang laman: ₱100 at ang aking pag-asa.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smile"
+  },
+  {
+   "id": "PP-0214",
+   "text": "may nagtanong kung ano ang investment ko.\nsabi ko, tiwala sa sarili. libre pa.",
+   "theme": "money",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0215",
+   "text": "pinakamabilis na tao sa opisina:\n'yung nakarinig ng \"may pagkain sa pantry.\"",
+   "theme": "work",
+   "pov": "general",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0216",
+   "text": "nagpaalam ako mag-leave dahil may sakit.\ngumaling ako agad pagkapadala ng email.",
+   "theme": "work",
+   "pov": "Pancho",
+   "face": "smirk"
+  },
+  {
+   "id": "PP-0217",
+   "text": "naubos ko ang isang bilao ng pancit.\nbirthday ko naman. sa susunod na buwan.",
+   "theme": "food",
+   "pov": "Pancho",
+   "face": "laughing"
+  },
+  {
+   "id": "PP-0218",
+   "text": "kasya raw ang anim sa tricycle.\nkasya nga. pero hindi na ako makahinga.",
+   "theme": "commute",
+   "pov": "Pancho",
+   "face": "shocked"
+  },
+  {
+   "id": "PP-0219",
+   "text": "ang kapatid ko, nanghiram ng damit ko.\nngayon, damit na niya.",
+   "theme": "family",
+   "pov": "Pancho",
+   "face": "inis"
+  },
+  {
+   "id": "PP-0220",
+   "text": "nag-plano akong matulog nang 10 pm.\nalas-dos na, nanonood pa ako kung paano gumawa ng bangka.",
+   "theme": "daily life",
+   "pov": "Pancho",
+   "face": "tired"
+  }
+ ]
+}

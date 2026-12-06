@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pancho-site.pages.dev/sitemap.xml
+Sitemap: https://pancho-pandesal.pages.dev/sitemap.xml

@@ -8,7 +8,7 @@ from PIL import Image
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = R + "/_build/"
-SITE = "https://pancho-site.pages.dev"
+SITE = "https://pancho-pandesal.pages.dev"
 FB = "https://www.facebook.com/PanchoPandesalPH/"
 TODAY = date.today().isoformat()
 E = html.escape

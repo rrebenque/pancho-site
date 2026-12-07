@@ -9,6 +9,8 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = R + "/src/"; B = R + "/_build/"
 C = json.load(open(R + "/tools/content.json"))
 POSTED = json.load(open(R + "/tools/posted.json"))
+HOL = C.get("holidays_2027", {})
+def hol(m, d): return HOL.get(f"{m:02d}-{d:02d}")
 URL = "facebook.com/PanchoPandesalPH"
 CREAM = (251, 243, 230); INK = (58, 36, 22); BROWN = (154, 107, 63); ORANGE = (214, 122, 40); LINE = (232, 216, 194)
 
@@ -37,6 +39,12 @@ def confetti(d, box, seed, cols, n=40, r=(4, 9)):
         col = rnd.choice(cols)
         if rnd.random() < .5: d.ellipse((x - s, y - s, x + s, y + s), fill=col)
         else: d.rounded_rectangle((x - s, y - s // 2, x + s, y + s // 2), 2, fill=col)
+def hearts(d, box, seed, cols, n=20):
+    rnd = random.Random(seed); x0, y0, x1, y1 = box
+    for _ in range(n):
+        x, y, r = rnd.randint(x0, x1), rnd.randint(y0, y1), rnd.randint(7, 15); col = rnd.choice(cols)
+        d.ellipse((x - r, y - r, x, y), fill=col); d.ellipse((x, y - r, x + r, y), fill=col)
+        d.polygon([(x - r, y - r // 2), (x + r, y - r // 2), (x, y + r)], fill=col)
 def wrap(d, text, f, maxw):
     lines = []
     for para in text.split("\n"):
@@ -70,8 +78,11 @@ def card(setk, s, c, i):
     light = tuple(min(255, v + 18) for v in bg)
     for k in range(0, W + 120, 120):  # soft scallop where art meets paper
         d.ellipse((k - 70, TOP - 40, k + 70, TOP + 40), fill=CREAM)
-    confetti(d, (40, 40, W - 40, TOP - 90), hash(setk + c["id"]) & 0xffff,
-             [(255, 255, 255), light, (240, 190, 90), (225, 120, 100) if setk == "pasko" else (150, 190, 230)], 34)
+    seed = sum(map(ord, setk + c["id"]))
+    style = s.get("confetti", "dots")
+    if style == "hearts": hearts(d, (40, 40, W - 40, TOP - 90), seed, [(255, 255, 255), (232, 120, 130), (245, 170, 180)], 22)
+    else: confetti(d, (40, 40, W - 40, TOP - 90), seed,
+             [(255, 255, 255), light, (240, 190, 90), (225, 120, 100) if setk in ("pasko", "bagong-taon") else (150, 190, 230)], 34)
     art = fit(rgba(S + f"scenes/{c['scene']}.png"), 600, 600)
     paste(cv, art, (W - art.width) / 2, TOP - art.height + 30)
     d.text((96, LABEL_Y), c["label"].upper(), font=sans(26, "ExtraBold"), fill=BROWN, anchor="ls")
@@ -112,6 +123,23 @@ def wallpaper(m):
     d = ImageDraw.Draw(cv)
     d.text((W // 2, 2200), URL, font=sans(28, "SemiBold"), fill=BROWN, anchor="ma")
     return cv
+THEME_ART = {"work": ["laptop_work", "tired_slump", "coffee_scared"], "daily life": ["shrug", "thinking", "phone_scroll", "sleepy"], "december": ["xmas_lights", "xmas_gift"],
+    "holiday": ["xmas_gift"], "pancho lore": ["wave_hi", "thinking", "celebrate"], "money": ["broke_wallet", "money_happy", "receipt_shock"], "feelings": ["thinking", "heartbreak", "tired_slump"],
+    "food": ["rice_bowl"], "weekend": ["sleepy", "celebrate"], "family": ["heart_kilig", "wave_hi"], "weather": ["rain_umbrella"], "friends": ["celebrate", "phone_shock"],
+    "commute": ["tired_slump", "phone_scroll"], "love": ["heart_kilig", "heartbreak"], "school": ["study"]}
+THEME_BG = {"work": "#DCE4F5", "daily life": "#FBE9D3", "december": "#F6D7D2", "holiday": "#F6D7D2", "pancho lore": "#F9E3B8", "money": "#D9EBD9", "feelings": "#E6DBF5",
+    "food": "#F9E3B8", "weekend": "#D9EBD9", "family": "#FBE9D3", "weather": "#DCE4F5", "friends": "#E6DBF5", "commute": "#DCE4F5", "love": "#F6D7D2", "school": "#FBE9D3"}
+def wallpaper_v1(m):
+    W, H = 1080, 2400; n = int(m["id"][3:])
+    bg = hexc(THEME_BG.get(m["theme"], "#FBE9D3")); cv = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(cv)
+    confetti(d, (60, 800, W - 60, 1000), n, [(255, 255, 255)], 14, (4, 8))
+    f, ls, sz = fit_text(d, m["text"].replace("\n", " "), hand, 104, W - 180, 420, 1.2, 4, 56)
+    y = block(d, ls, f, sz, W / 2, 1040, INK, 1.2)
+    arts = THEME_ART.get(m["theme"], ["smile"]); sc = arts[n % len(arts)]
+    art = fit(rgba(S + f"scenes/{sc}.png"), 640, 640); paste(cv, art, (W - art.width) / 2, max(y + 40, 1480))
+    lg = logo(120); paste(cv, lg, W - lg.width - 60, 2130)
+    d.text((W // 2, 2200), URL, font=sans(28, "SemiBold"), fill=BROWN, anchor="ma")
+    return cv
 def month_page(year, mi, name, text, face):
     W, H = 1080, 2400
     cv = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(cv)
@@ -123,13 +151,22 @@ def month_page(year, mi, name, text, face):
         d.text((gx + cw * i + cw / 2, gy), wd, font=sans(28, "ExtraBold"), fill=ORANGE if i == 0 else BROWN, anchor="ma")
     for r, wk in enumerate(weeks):
         for c, day in enumerate(wk):
-            if day: d.text((gx + cw * c + cw / 2, gy + 74 + r * 92), str(day), font=sans(38, "SemiBold"), fill=ORANGE if c == 0 else INK, anchor="ma")
-    fc = fit(rgba(S + f"faces/{face}.png"), 300, 300); paste(cv, fc, (W - fc.width) / 2, 1790)
+            if not day: continue
+            cx, cy = gx + cw * c + cw / 2, gy + 74 + r * 92
+            if hol(mi, day): d.ellipse((cx - 32, cy - 10, cx + 32, cy + 54), fill=(246, 215, 190))
+            d.text((cx, cy), str(day), font=sans(38, "SemiBold"), fill=ORANGE if (c == 0 or hol(mi, day)) else INK, anchor="ma")
+    hs = [f"{dd} {HOL[k]}" for k in sorted(HOL) if int(k[:2]) == mi for dd in [int(k[3:])]]
+    if hs:
+        f = sans(24, "SemiBold"); y = gy + 74 + len(weeks) * 92 + 6
+        for t in hs[:4]: d.text((W // 2, y), t, font=f, fill=BROWN, anchor="ma"); y += 34
+    fc = fit(rgba(S + f"faces/{face}.png"), 260, 260); paste(cv, fc, (W - fc.width) / 2, 1860)
     d.text((W // 2, 2160), URL, font=sans(28, "SemiBold"), fill=BROWN, anchor="ma")
     return cv
 def do_phone():
     for m in moods_with_art():
         save_jpg(wallpaper(m), B + f"wallpapers/pancho-wallpaper-{m['id'].lower()}.jpg", 90)
+    for m in POSTED["moods"]:
+        if not m.get("art"): save_jpg(wallpaper_v1(m), B + f"wallpapers/pancho-wallpaper-{m['id'].lower()}.jpg", 88)
     for i, (name, text, face) in enumerate(C["calendar"], 1):
         save_png(month_page(2027, i, name, text, face), B + f"calendar/pancho-2027-{i:02d}-{name.lower()}.png")
     print("phone done")
@@ -189,7 +226,14 @@ def wall_month(i, name, text):
         for c, day in enumerate(weeks[r]):
             x0, y0 = gx + cw * c, gy + 60 + r * rh
             d.rectangle((x0, y0, x0 + cw, y0 + rh), outline=LINE, width=3)
-            if day: d.text((x0 + 18, y0 + 12), str(day), font=sans(40, "Bold"), fill=ORANGE if c == 0 else INK)
+            if day:
+                h = hol(i + 1, day)
+                if h: d.rectangle((x0 + 3, y0 + 3, x0 + cw - 3, y0 + rh - 3), fill=(252, 232, 210))
+                d.text((x0 + 18, y0 + 12), str(day), font=sans(40, "Bold"), fill=ORANGE if (c == 0 or h) else INK)
+                if h:
+                    fl = sans(19, "SemiBold"); ls = wrap(d, h, fl, cw - 24)
+                    for k, l in enumerate(ls[:3]): d.text((x0 + 14, y0 + rh - 22 - (len(ls[:3]) - k) * 24), l, font=fl, fill=BROWN)
+    d.text((90, H - 150), "May kulay: holiday at special non-working day (Proclamation No. 1427).", font=sans(24, "SemiBold"), fill=BROWN)
     foot(cv, d, W, H); return cv
 def wall_cover():
     W, H = A4; cv = Image.new("RGB", A4, CREAM); d = ImageDraw.Draw(cv)
@@ -242,6 +286,45 @@ def ulam():
     for k in range(13):
         yy = gy + 120 + k * 56; d.text((lx + 30, yy + 30), "☐", font=font("Nunito.ttf", 30), fill=BROWN); d.line((lx + 80, yy + 40, lx + 450, yy + 40), fill=LINE, width=3)
     foot(cv, d, W, H); return cv
+MOODS = {m["id"]: m for m in POSTED["moods"]}
+def bookmark_pages():
+    W, H = A4; ids = C["bookmarks"]; pages = []
+    bw, bh, gap = 340, 1500, 48; x0 = (W - 4 * bw - 3 * gap) // 2; y0 = 330
+    for p in range(0, len(ids), 4):
+        cv = Image.new("RGB", A4, (255, 255, 255)); d = ImageDraw.Draw(cv)
+        d.text((W / 2, 120), "Bookmarks ni Pancho", font=title(96), fill=INK, anchor="ma")
+        d.text((W / 2, 240), "i-print sa makapal na papel, gupitin sa guhit", font=hand(44), fill=BROWN, anchor="ma")
+        for k, mid in enumerate(ids[p:p + 4]):
+            m = MOODS[mid]; x = x0 + k * (bw + gap); bg = hexc(THEME_BG.get(m["theme"], "#FBE9D3"))
+            d.rounded_rectangle((x, y0, x + bw, y0 + bh), 30, fill=bg, outline=(200, 190, 175), width=2)
+            d.ellipse((x + bw / 2 - 18, y0 + 40, x + bw / 2 + 18, y0 + 76), outline=(170, 150, 130), width=3)
+            f, ls, sz = fit_text(d, m["text"].replace("\n", " "), hand, 62, bw - 60, 620, 1.2, 9, 36)
+            block(d, ls, f, sz, x + bw / 2, y0 + 140, INK, 1.2)
+            arts = THEME_ART.get(m["theme"], ["smile"]); sc = arts[int(mid[3:]) % len(arts)]
+            a = fit(rgba(S + f"scenes/{sc}.png"), bw - 40, bw - 40); paste(cv, a, x + (bw - a.width) / 2, y0 + bh - a.height - 150)
+            lg = logo(130); paste(cv, lg, x + (bw - lg.width) / 2, y0 + bh - lg.height - 70)
+            d.text((x + bw / 2, y0 + bh - 40), "fb.com/PanchoPandesalPH", font=sans(20, "SemiBold"), fill=BROWN, anchor="ma")
+        foot(cv, d, W, H); pages.append(cv)
+    return pages
+def sticker_pages():
+    W, H = A4; items = C["stickers"]; pages = []; cols, rows, cell = 3, 4, 470
+    gx = (W - cols * cell) // 2; gy = 300
+    for p in range(0, len(items), cols * rows):
+        cv = Image.new("RGB", A4, (255, 255, 255)); d = ImageDraw.Draw(cv)
+        d.text((W / 2, 110), "Stickers ni Pancho", font=title(96), fill=INK, anchor="ma")
+        d.text((W / 2, 220), "i-print sa sticker paper o bond paper, gupitin sa guhit", font=hand(44), fill=BROWN, anchor="ma")
+        for k, (label, art) in enumerate(items[p:p + cols * rows]):
+            cx, cy = gx + (k % cols) * cell + cell / 2, gy + (k // cols) * cell + cell / 2
+            r = cell / 2 - 18
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=hexc(["#F9E3B8", "#F6D7D2", "#D9EBD9", "#DCE4F5", "#E6DBF5", "#FBE9D3"][k % 6]), outline=(190, 180, 165), width=3)
+            src = S + f"scenes/{art}.png" if os.path.exists(S + f"scenes/{art}.png") else S + f"faces/{art}.png"
+            a = fit(rgba(src), int(r * 1.0), int(r * 1.0)); paste(cv, a, cx - a.width / 2, cy + r * .38 - a.height)
+            f = hand(48)
+            while d.textlength(label, font=f) > r * 1.7: f = hand(f.size - 2)
+            d.rounded_rectangle((cx - r * .9, cy + r * .42, cx + r * .9, cy + r * .78), 30, fill=(255, 255, 255))
+            d.text((cx, cy + r * .6), label, font=f, fill=INK, anchor="mm")
+        foot(cv, d, W, H); pages.append(cv)
+    return pages
 def thumb(page, p, w=480):
     im = page.convert("RGB"); im.thumbnail((w, w * 2)); return save_jpg(im, p, 88)
 def do_printables():
@@ -249,6 +332,8 @@ def do_printables():
     pdf(pages, B + "printables/pancho-2027-wall-calendar.pdf"); thumb(pages[1], B + "printables/thumbs/calendar.jpg")
     b = budget(); pdf([b], B + "printables/pancho-budget-planner.pdf"); thumb(b, B + "printables/thumbs/budget.jpg")
     u = ulam(); pdf([u], B + "printables/pancho-ulam-planner.pdf"); thumb(u, B + "printables/thumbs/ulam.jpg", 679)
+    bp = bookmark_pages(); pdf(bp, B + "printables/pancho-bookmarks.pdf"); thumb(bp[0], B + "printables/thumbs/bookmarks.jpg")
+    sp = sticker_pages(); pdf(sp, B + "printables/pancho-stickers.pdf"); thumb(sp[0], B + "printables/thumbs/stickers.jpg")
     print("printables done")
 
 # ---------------- Facebook covers (1640x624; text kept in the middle so phones don't crop it)

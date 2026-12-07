@@ -125,7 +125,7 @@ BANNER = f'''<a class="ad-banner" href="{FB}" rel="noopener">
 </a>'''
 
 ITEMS = []  # (key, url, img_rel, alt, title, desc, meta)
-NEW = {"cards", "pasko"}
+NEW = {"cards", "bagong-taon", "valentines", "salamat", "congrats", "printables"}
 
 # ---------------- mockups: photoreal composite if present (_build/mockups/photo/<k>.jpg), else the drawn one
 def mock_src(k):
@@ -203,6 +203,7 @@ zc = make_zip(cal_files, "downloads/pancho-kalendaryo-2027.zip")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>2027 Lock Screen Calendar</h1>
 <p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, kasama si Pancho at ang hugot niya para sa buwang iyon.</p>
+<p class="note">May bilog ang mga holiday at special non-working day ayon sa Proclamation No. 1427 (s. 2026). Hiwalay pang ipoproklama ang Eid'l Fitr at Eid'l Adha.</p>
 <p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang A4 wall calendar.</p>
 <p class="dlall"><a class="btn" href="{zc}" download>{DL}I-download lahat (12 buwan, ZIP)</a></p>
 </section>
@@ -210,7 +211,7 @@ body = f'''<section class="section" style="padding-bottom:16px">
 {HOWTO}'''
 write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar ni Pancho Pandesal: 12 buwan, may nakakatawang linya bawat buwan.", "/img/kalendaryo-2027/pancho-2027-01-enero.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
 
-moods = [m for m in POSTED["moods"] if m.get("art")]
+moods = POSTED["moods"]
 hub, nw = [], 0
 for g, lead, themes in C["wallpaper_groups"]:
     ms = [m for m in moods if m["theme"] in themes]
@@ -280,16 +281,18 @@ def cp_card(title, desc, thumb, btns):
     return f'<figure class="cp">{pic(prev, title)}<p class="label"><b>{E(title)}</b><br><span>{E(desc)}</span></p><div class="wsz">{links}</div></figure>'
 pc = [cp_card("2027 Wall Calendar", "13 pages, A4. Isang buwan bawat pahina, kasama si Pancho at ang hugot niya.", "calendar.jpg", [("I-download (PDF)", "pancho-2027-wall-calendar.pdf")]),
       cp_card("Budget Planner", "Hati sa kinsenas at katapusan, may linya para sa ipon. Isang pahina, A4.", "budget.jpg", [("I-download (PDF)", "pancho-budget-planner.pdf")]),
-      cp_card("Ulam Planner", "Almusal, tanghalian at hapunan sa buong linggo, may listahan para sa palengke. A4 landscape.", "ulam.jpg", [("I-download (PDF)", "pancho-ulam-planner.pdf")])]
+      cp_card("Ulam Planner", "Almusal, tanghalian at hapunan sa buong linggo, may listahan para sa palengke. A4 landscape.", "ulam.jpg", [("I-download (PDF)", "pancho-ulam-planner.pdf")]),
+      cp_card("Bookmarks", f"{len(C['bookmarks'])} bookmarks na may linya ni Pancho, 4 bawat pahina. I-print sa makapal na papel at gupitin.", "bookmarks.jpg", [("I-download (PDF)", "pancho-bookmarks.pdf")]),
+      cp_card("Sticker Sheets", f"{len(C['stickers'])} stickers ni Pancho: lunes na naman, sweldo, kape muna, at iba pa. I-print sa sticker paper.", "stickers.jpg", [("I-download (PDF)", "pancho-stickers.pdf")])]
 body = f'''<section class="section" style="padding-bottom:8px">
-<h1>Calendars at Planners</h1>
-<p class="lead">2027 wall calendar, budget planner at ulam planner ni Pancho. Libre lahat, PDF na handang i-print.</p>
+<h1>Calendars, Planners at Printables</h1>
+<p class="lead">2027 wall calendar (may holidays na), budget planner, ulam planner, bookmarks at sticker sheets ni Pancho. Libre lahat, PDF na handang i-print.</p>
 {MOCKHERO["printables"]}
 </section>
 <section class="cards">{"".join(pc)}</section>
 <p class="note">Gusto mo ng calendar sa phone? Nasa <a href="/wallpapers/kalendaryo-2027/">Phone Wallpapers</a> ang 2027 lock screen calendar.</p>'''
-write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar, budget planner (kinsenas at katapusan) at ulam planner mula kay Pancho Pandesal. PDF, A4.", "/img/printables/calendar.jpg", body))
-ITEMS.append(("printables", "/printables/", "", "Calendars at Planners ni Pancho", "Calendars at Planners", "2027 wall calendar, budget planner at ulam planner.", f"{len(pc)} downloads · PDF"))
+write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar na may PH holidays, budget planner (kinsenas at katapusan), ulam planner, bookmarks at sticker sheets mula kay Pancho Pandesal. PDF, A4.", "/img/printables/calendar.jpg", body))
+ITEMS.append(("printables", "/printables/", "", "Calendars, planners at printables ni Pancho", "Calendars at Printables", "2027 calendar, planners, bookmarks at stickers.", f"{len(pc)} downloads · PDF"))
 
 # ---------------- Facebook covers
 covers = sorted(glob.glob(B + "covers/*.png")); cf = []
@@ -311,8 +314,9 @@ write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "L
 ITEMS.append(("facebook-covers", "/facebook-covers/", "", "Facebook Cover Photos ni Pancho", "Facebook Covers", "Si Pancho sa cover photo mo.", f"{len(covers)} covers · PNG"))
 
 # ---------------- para kanino
-WHO = [("Nanay", ["nanay"]), ("Tatay", ["tatay"]), ("Asawa o mahal", ["mahal"]), ("Kaibigan", ["kaibigan"]), ("Kapatid", ["kapatid"]),
-       ("Lolo at Lola", ["lolo-lola"]), ("Inaanak", ["inaanak"]), ("Katrabaho", ["katrabaho"]), ("Nasa malayo", ["malayo"]), ("Sarili", ["sarili"]), ("Kahit sino", ["kahit-sino"])]
+WHO = [("Nanay", ["nanay"]), ("Tatay", ["tatay"]), ("Asawa o mahal", ["mahal", "asawa"]), ("Crush", ["crush"]), ("Kaibigan", ["kaibigan"]), ("Kapatid", ["kapatid"]),
+       ("Lolo at Lola", ["lolo-lola"]), ("Inaanak", ["inaanak"]), ("Katrabaho", ["katrabaho"]), ("Teacher", ["teacher"]), ("Graduate", ["graduate", "pumasa"]),
+       ("May bagong trabaho", ["bagong-trabaho", "promotion"]), ("Nasa malayo", ["malayo"]), ("Sarili", ["sarili"]), ("Kahit sino", ["kahit-sino", "bagong-bahay"])]
 groups, wchips = [], []
 for who, ids in WHO:
     hits = [(k, c) for k in sets for c in sets[k]["cards"] if c["id"] in ids]
@@ -341,8 +345,8 @@ body = f'''<section class="section" style="padding-bottom:8px">
 </section>
 <section class="section" aria-label="Mga okasyon"><div class="grid">{"".join(ctiles)}</div></section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
-write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng nakakatawang card ni Pancho Pandesal: Pasko at birthday. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
-ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Cards", "Pasko at birthday cards na may pangalan pa.", f"{len(CARD_SETS)} okasyon · {total} cards"))
+write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng nakakatawang card ni Pancho Pandesal: Pasko, Bagong Taon, Valentine's, birthday, thank you at congrats. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
+ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Cards", "Pasko, Bagong Taon, Valentine's, birthday, salamat at congrats.", f"{len(CARD_SETS)} okasyon · {total} cards"))
 
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
@@ -366,7 +370,7 @@ body = f'''<section class="hero">
 {pic(pb, "Si Pancho Pandesal", cls="pancho", lazy=False)}
 <p class="eyebrow">Libreng downloads</p>
 <h1>Konting tawa, para sa mga taong mahalaga sa’yo.</h1>
-<p class="lead">Cards, wallpapers, posters at planners ni Pancho Pandesal. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
+<p class="lead">Cards, wallpapers, posters, planners at stickers ni Pancho Pandesal. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
 <div class="feature">
 {pic(hero, "Pasko card ni Pancho para kay Nanay", lazy=False)}
@@ -377,6 +381,10 @@ body = f'''<section class="hero">
 <a class="btn light" href="/cards/pasko/" style="align-self:flex-start">Tingnan ang mga card</a>
 </div>
 </div>
+</section>
+<section class="section" aria-labelledby="okasyon" style="padding-bottom:0">
+<h2 id="okasyon">Cards para sa bawat okasyon</h2>
+<div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"].replace(" Cards", ""))}</a>' for k in sets)}</div>
 </section>
 <section class="section" aria-labelledby="kanino" style="padding-bottom:8px">
 <h2 id="kanino">Para kanino?</h2>
@@ -393,7 +401,7 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Pancho Pandesal", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Pancho Pandesal", "sameAs": [FB]}}
-write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang Pasko at birthday cards, phone wallpapers, wall art, 2027 calendar at planners mula kay Pancho Pandesal. May pangalan pa.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
+write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang Pasko, Bagong Taon, Valentine's at birthday cards, phone wallpapers, wall art, 2027 calendar, planners at stickers mula kay Pancho Pandesal. May pangalan pa.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol kay Pancho", "Si Pancho Pandesal ay isang maliit na tinapay na may malalaking saloobin, sa Facebook.", "/img/og-cover.jpg", f'''<section class="section prose">
@@ -423,7 +431,7 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-cover.jpg", '''<section class="section">
 <h1>Naku, wala dito ang page na ito.</h1>
 <p class="lead">Baka naubos na, parang pandesal sa umaga. Narito ang mga pinakabinibisita:</p>
-<div class="chips"><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/wall-art/">Wall Art</a><a class="chip" href="/printables/">Calendars at Planners</a></div>
+<div class="chips"><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/wall-art/">Wall Art</a><a class="chip" href="/printables/">Calendars at Printables</a></div>
 </section>''', crumbs=False)
 PAGES.remove("/404.html"); open(os.path.join(R, "404.html"), "w").write(nf)
 

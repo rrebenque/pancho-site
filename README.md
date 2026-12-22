@@ -15,3 +15,5 @@ Build:
     python3 tools/prune.py           # remove files no page links to
 
 Needs Python 3 with Pillow. Every downloadable file carries facebook.com/PanchoPandesalPH.
+
+Mockups: `pip install bpy` (Python 3.13), then `python tools/mockups3d.py` before build_site.py.

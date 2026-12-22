@@ -135,7 +135,10 @@ MOCKALT = {"cards": "Halimbawa: Pasko card ni Pancho Pandesal na naka-print, nak
            "wallpapers": "Halimbawa: phone wallpaper at lock screen calendar ni Pancho sa phone",
            "wall-art": "Halimbawa: wall art ni Pancho na naka-frame sa pader",
            "printables": "Halimbawa: 2027 wall calendar at budget planner ni Pancho",
-           "facebook-covers": "Halimbawa: Facebook cover ni Pancho sa laptop"}
+           "facebook-covers": "Halimbawa: Facebook cover ni Pancho sa laptop",
+           "ipon": "Halimbawa: Ipon Challenge tracker ni Pancho na may mga barya",
+           "pagbati": "Halimbawa: good morning at good night images ni Pancho",
+           "stickers": "Halimbawa: mga sticker ni Pancho"}
 MOCKHERO, MOCKTILE = {}, {}
 for k in MOCKALT:
     src = mock_src(k)
@@ -328,6 +331,7 @@ zi = make_zip(ifiles, "downloads/ipon/pancho-ipon-challenge-2027.zip")
 write("/ipon/", page("/ipon/", "2027 Ipon Challenge", "Libreng 2027 Ipon Challenge printables ni Pancho Pandesal: 52-week, ₱20 a day at pang-sweldo. PDF at lock screen.", "/img/ipon/52-linggo.jpg",
     f'''<section class="section" style="padding-bottom:8px"><h1>2027 Ipon Challenge</h1>
 <p class="lead">Pumili ng isa na kaya mo. I-print at idikit sa ref, o gawing lock screen para lagi mong nakikita.</p>
+{MOCKHERO["ipon"]}
 <a class="btn" href="{zi}" download style="align-self:flex-start">{DL}I-download lahat (ZIP)</a></section>
 <section class="cards">{"".join(ic)}</section>
 <section class="how"><h2>Paano gamitin?</h2><p>Kada naitabi mo ang halaga sa kahon, kulayan o ekisan ito. Kung may nalaktawan, ituloy lang sa susunod. Puwede mong simulan kahit anong buwan.</p></section>'''))
@@ -348,7 +352,7 @@ for key, head in [("morning", "Good morning"), ("night", "Good night")]:
     secs.append(f'<section class="section" id="{key}" style="padding-bottom:0"><h2>{head}</h2><a class="btn ghost" href="{z}" download style="align-self:flex-start">{DL}Buong linggo (ZIP)</a></section><section class="cards">{figs}</section>')
 pb_og = "/img/pagbati/" + os.path.basename(sorted(glob.glob(B + "pagbati/*morning-5*"))[0])[:-4]
 write("/pagbati/", page("/pagbati/", "Good Morning at Good Night", "Libreng good morning at good night images ni Pancho Pandesal, isa bawat araw. Ipadala sa family GC.", pb_og + ".jpg",
-    f'<section class="section" style="padding-bottom:0"><h1>Good Morning at Good Night</h1><p class="lead">Isa bawat araw ng linggo, para sa family GC. May marka ang para sa araw na ito.</p><div class="chips"><a class="chip" href="#morning">Good morning</a><a class="chip" href="#night">Good night</a></div></section>{"".join(secs)}'))
+    f'<section class="section" style="padding-bottom:0"><h1>Good Morning at Good Night</h1><p class="lead">Isa bawat araw ng linggo, para sa family GC. May marka ang para sa araw na ito.</p>{MOCKHERO["pagbati"]}<div class="chips"><a class="chip" href="#morning">Good morning</a><a class="chip" href="#night">Good night</a></div></section>{"".join(secs)}'))
 ITEMS.append(("pagbati", "/pagbati/", pb_og, "Good morning at good night ni Pancho", "Good Morning at Good Night", "Para sa family GC, isa bawat araw.", "14 images"))
 
 # ---------------- chat stickers
@@ -363,6 +367,7 @@ figs = "".join(stick(f, "stickers", "Pancho sticker: " + C["stickers"][i][0]) fo
 zs = make_zip(st, "downloads/pancho-chat-stickers.zip")
 write("/stickers/", page("/stickers/", "Chat Stickers", f"{len(st)} libreng Pancho Pandesal stickers (transparent PNG) para sa Messenger at Viber.", "/img/og-cover.jpg",
     f'''<section class="section" style="padding-bottom:8px"><h1>Chat Stickers</h1><p class="lead">{len(st)} stickers ni Pancho na transparent PNG. Ipadala bilang larawan sa Messenger o Viber.</p>
+{MOCKHERO["stickers"]}
 <a class="btn" href="{zs}" download style="align-self:flex-start">{DL}I-download lahat (ZIP)</a></section><section class="stks">{figs}</section>
 <section class="how"><h2>Paano gamitin?</h2><p>I-tap ang "Share" at piliin ang chat. Puwede ring i-download muna, tapos i-attach mula sa Gallery o Photos. Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Printables</a> ang sticker sheet.</p></section>'''))
 ITEMS.append(("stickers", "/stickers/", "/img/stickers/" + os.path.basename(st[1])[:-4], "Chat stickers ni Pancho", "Chat Stickers", "Para sa Messenger at Viber.", f"{len(st)} stickers · PNG"))

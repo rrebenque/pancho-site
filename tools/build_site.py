@@ -1,6 +1,6 @@
 """Builds the whole Pancho Pandesal downloads site into the repo (pages, previews, downloads, zips, sitemap).
 Adapted from the Hangad site's build_site.py. Inputs: tools/content.json, tools/posted.json, _build/ (from render.py + mockups.py).
-Usage: python3 tools/render.py all && python3 tools/mockups.py && python3 tools/build_site.py && python3 tools/prune.py
+Usage: python3 tools/render.py all && python3 tools/render_extra.py all && python3 tools/mockups.py && python3 tools/build_site.py && python3 tools/prune.py
 """
 import glob, html, json, os, random, re, shutil, sys, zipfile
 from datetime import date
@@ -52,7 +52,7 @@ def make_zip(files, rel):
 
 DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
 TOP_AD = f'<div class="ad-top">May bagong mood at joke si Pancho araw-araw. <a href="{FB}" rel="noopener">Bisitahin si Pancho sa Facebook</a></div>'
-NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/para-kanino/", "Para kanino?")]
+NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/pagbati/", "Good Morning"), ("/ipon/", "Ipon"), ("/buhay-pancho/", "Buhay Pancho"), ("/para-kanino/", "Para kanino?")]
 
 def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
@@ -125,7 +125,7 @@ BANNER = f'''<a class="ad-banner" href="{FB}" rel="noopener">
 </a>'''
 
 ITEMS = []  # (key, url, img_rel, alt, title, desc, meta)
-NEW = {"cards", "bagong-taon", "valentines", "salamat", "congrats", "printables"}
+NEW = {"cards", "ipon", "pagbati", "stickers", "buhay-pancho"}
 
 # ---------------- mockups: photoreal composite if present (_build/mockups/photo/<k>.jpg), else the drawn one
 def mock_src(k):
@@ -313,10 +313,88 @@ body = f'''<section class="section" style="padding-bottom:16px">
 write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos ni Pancho Pandesal.", f"/img/facebook-covers/{os.path.basename(covers[0])[:-4]}.jpg", body))
 ITEMS.append(("facebook-covers", "/facebook-covers/", "", "Facebook Cover Photos ni Pancho", "Facebook Covers", "Si Pancho sa cover photo mo.", f"{len(covers)} covers · PNG"))
 
+# ---------------- Ipon Challenge
+def dl(src, rel): return copy(src, "downloads/" + rel)
+ic, ifiles = [], []
+for key, name, desc in [("52-linggo", "52-Week Ipon Challenge", "Linggo 1 ₱10, pataas nang ₱10 kada linggo. ₱13,780 sa dulo ng taon."),
+                        ("20-araw-araw", "₱20 a Day Challenge", "Beinte lang araw-araw, kulayan kada buwan. ₱7,300 sa dulo ng taon."),
+                        ("pang-sweldo", "Ipon Pang-Sweldo", "₱500 kada kinsenas at katapusan. ₱12,000 sa dulo ng taon.")]:
+    pf = dl(B + f"ipon/pancho-ipon-2027-{key}.pdf", f"ipon/pancho-ipon-2027-{key}.pdf")
+    lk = dl(B + f"ipon/pancho-ipon-2027-{key}-lockscreen.png", f"ipon/pancho-ipon-2027-{key}-lockscreen.png")
+    ifiles += [R + pf, R + lk]
+    prev = preview(B + f"ipon/thumbs/{key}.jpg", f"img/ipon/{key}", (679, 960))
+    ic.append(f'''<figure class="cp">{pic(prev, name + " ni Pancho")}<p class="label"><b>{E(name)}</b><br><span>{E(desc)}</span></p><div class="wsz"><a class="btn" href="{pf}" download>I-print (PDF)</a><a class="btn ghost" href="{lk}" download>Lock screen</a></div></figure>''')
+zi = make_zip(ifiles, "downloads/ipon/pancho-ipon-challenge-2027.zip")
+write("/ipon/", page("/ipon/", "2027 Ipon Challenge", "Libreng 2027 Ipon Challenge printables ni Pancho Pandesal: 52-week, ₱20 a day at pang-sweldo. PDF at lock screen.", "/img/ipon/52-linggo.jpg",
+    f'''<section class="section" style="padding-bottom:8px"><h1>2027 Ipon Challenge</h1>
+<p class="lead">Pumili ng isa na kaya mo. I-print at idikit sa ref, o gawing lock screen para lagi mong nakikita.</p>
+<a class="btn" href="{zi}" download style="align-self:flex-start">{DL}I-download lahat (ZIP)</a></section>
+<section class="cards">{"".join(ic)}</section>
+<section class="how"><h2>Paano gamitin?</h2><p>Kada naitabi mo ang halaga sa kahon, kulayan o ekisan ito. Kung may nalaktawan, ituloy lang sa susunod. Puwede mong simulan kahit anong buwan.</p></section>'''))
+ITEMS.append(("ipon", "/ipon/", "/img/ipon/52-linggo", "2027 Ipon Challenge ni Pancho", "2027 Ipon Challenge", "52-week, ₱20 a day at pang-sweldo.", "3 trackers · PDF at lock screen"))
+
+# ---------------- good morning / good night
+def tile_fig(src, rel_dir, alt, label, size=(720, 900), attr="", cls="card"):
+    name = os.path.splitext(os.path.basename(src))[0]; ext = os.path.splitext(src)[1]
+    f = dl(src, f"{rel_dir}/{name}{ext}"); prev = preview(src, f"img/{rel_dir}/{name}", size)
+    lab = f'<p class="label">{E(label)}</p>' if label else ""
+    return f'<figure class="{cls}"{attr}>{lab}{pic(prev, alt)}<div class="row"><a class="btn" href="{f}" download>I-download</a><button class="btn ghost" type="button" data-share="{f}">Share</button></div></figure>'
+DAYN = ["Lunes", "Martes", "Miyerkules", "Huwebes", "Biyernes", "Sabado", "Linggo"]
+secs = []
+for key, head in [("morning", "Good morning"), ("night", "Good night")]:
+    fs = sorted(glob.glob(B + f"pagbati/pancho-good-{key}-*.jpg"), key=lambda p: int(p.split(f"-{key}-")[1].split("-")[0]))
+    figs = "".join(tile_fig(f, "pagbati", f"{head} mula kay Pancho, {DAYN[i]}", DAYN[i], attr=f' data-day="{(i + 1) % 7}"') for i, f in enumerate(fs))
+    z = make_zip(fs, f"downloads/pagbati/pancho-good-{key}.zip")
+    secs.append(f'<section class="section" id="{key}" style="padding-bottom:0"><h2>{head}</h2><a class="btn ghost" href="{z}" download style="align-self:flex-start">{DL}Buong linggo (ZIP)</a></section><section class="cards">{figs}</section>')
+pb_og = "/img/pagbati/" + os.path.basename(sorted(glob.glob(B + "pagbati/*morning-5*"))[0])[:-4]
+write("/pagbati/", page("/pagbati/", "Good Morning at Good Night", "Libreng good morning at good night images ni Pancho Pandesal, isa bawat araw. Ipadala sa family GC.", pb_og + ".jpg",
+    f'<section class="section" style="padding-bottom:0"><h1>Good Morning at Good Night</h1><p class="lead">Isa bawat araw ng linggo, para sa family GC. May marka ang para sa araw na ito.</p><div class="chips"><a class="chip" href="#morning">Good morning</a><a class="chip" href="#night">Good night</a></div></section>{"".join(secs)}'))
+ITEMS.append(("pagbati", "/pagbati/", pb_og, "Good morning at good night ni Pancho", "Good Morning at Good Night", "Para sa family GC, isa bawat araw.", "14 images"))
+
+# ---------------- chat stickers
+def stick(src, rel_dir, alt):
+    name = os.path.basename(src)[:-4]; f = dl(src, f"{rel_dir}/{name}.png")
+    base = os.path.join(R, f"img/{rel_dir}/{name}"); ensure(base)
+    im = Image.open(src).convert("RGBA"); bg = Image.new("RGBA", im.size, (245, 230, 208, 255)); bg.alpha_composite(im); bg = bg.convert("RGB"); bg.thumbnail((360, 360), Image.LANCZOS)
+    bg.save(base + ".jpg", quality=84, optimize=True); bg.save(base + ".webp", quality=80, method=5)
+    return f'<figure class="stk">{pic(f"/img/{rel_dir}/{name}", alt, 360, 360)}<div class="row"><a class="btn" href="{f}" download>I-download</a><button class="btn ghost" type="button" data-share="{f}">Share</button></div></figure>'
+st = sorted(glob.glob(B + "stickers/*.png"))
+figs = "".join(stick(f, "stickers", "Pancho sticker: " + C["stickers"][i][0]) for i, f in enumerate(st))
+zs = make_zip(st, "downloads/pancho-chat-stickers.zip")
+write("/stickers/", page("/stickers/", "Chat Stickers", f"{len(st)} libreng Pancho Pandesal stickers (transparent PNG) para sa Messenger at Viber.", "/img/og-cover.jpg",
+    f'''<section class="section" style="padding-bottom:8px"><h1>Chat Stickers</h1><p class="lead">{len(st)} stickers ni Pancho na transparent PNG. Ipadala bilang larawan sa Messenger o Viber.</p>
+<a class="btn" href="{zs}" download style="align-self:flex-start">{DL}I-download lahat (ZIP)</a></section><section class="stks">{figs}</section>
+<section class="how"><h2>Paano gamitin?</h2><p>I-tap ang "Share" at piliin ang chat. Puwede ring i-download muna, tapos i-attach mula sa Gallery o Photos. Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Printables</a> ang sticker sheet.</p></section>'''))
+ITEMS.append(("stickers", "/stickers/", "/img/stickers/" + os.path.basename(st[1])[:-4], "Chat stickers ni Pancho", "Chat Stickers", "Para sa Messenger at Viber.", f"{len(st)} stickers · PNG"))
+
+# ---------------- Buhay Pancho cast
+from render_extra import CAST
+REELS = FB + "reels/"
+secs, chips, allc = [], "", []
+for k, name, bio, *_ in CAST:
+    sts = sorted(glob.glob(B + f"cast/stickers/pancho-{k}-sticker-*.png")); wps = sorted(glob.glob(B + f"cast/wallpapers/pancho-buhay-{k}-*.jpg")); allc += sts + wps
+    ph = "".join(phone_fig(name, f"Phone wallpaper ni {name}", w, "buhay-pancho", os.path.basename(w)[:-4]) for w in wps)
+    sk = "".join(stick(f, "buhay-pancho/stickers", f"Sticker ni {name}") for f in sts)
+    chips += f'<a class="chip" href="#{k}">{E(name)}</a>'
+    secs.append(f'<section class="section" id="{k}" style="padding-bottom:0"><h2>{E(name)}</h2><p class="note">{E(bio)}</p></section><section class="stks">{sk}</section><section class="phones">{ph}</section>')
+gw = B + "cast/wallpapers/pancho-buhay-barkada.jpg"; cv_ = B + "cast/pancho-buhay-fb-cover.png"; allc += [gw, cv_]
+zb = make_zip(allc, "downloads/buhay-pancho/pancho-buhay-pancho-pack.zip")
+gph = phone_fig("Ang barkada", "Phone wallpaper ng barkada ni Pancho", gw, "buhay-pancho", "pancho-buhay-barkada")
+cov = dl(cv_, "buhay-pancho/pancho-buhay-fb-cover.png"); covp = preview(cv_, "img/buhay-pancho/cover", (820, 312))
+write("/buhay-pancho/", page("/buhay-pancho/", "Buhay Pancho", "Kilalanin ang barkada ni Pancho Pandesal: Mama Monay, Kape, Ensay at Sir Hopia. Libreng stickers at wallpapers.", covp + ".jpg",
+    f'''<section class="section" style="padding-bottom:8px"><h1>Buhay Pancho</h1><p class="lead">Ang 3D cartoon series ni Pancho sa Facebook, kasama ang barkada. Kilalanin sila at iuwi ang stickers at wallpapers.</p>
+{pic(covp, "Ang cast ng Buhay Pancho", 820, 312)}
+<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{REELS}" rel="noopener">Panoorin ang Buhay Pancho</a><a class="btn ghost" href="{zb}" download>{DL}Buong pack (ZIP)</a><a class="btn ghost" href="{cov}" download>FB cover</a></div>
+<div class="chips">{chips}</div></section>{"".join(secs)}
+<section class="section" style="padding-bottom:0"><h2>Buong barkada</h2></section><section class="phones">{gph}</section>'''))
+ITEMS.append(("buhay-pancho", "/buhay-pancho/", "/img/buhay-pancho/tile", "Buhay Pancho stickers at wallpapers", "Buhay Pancho", "Si Pancho at ang barkada, mula sa reels.", f"{len(CAST)} characters · stickers at wallpapers"))
+_t = Image.new("RGB", (720, 900), (249, 227, 184)); _c = Image.open(B + "cast/tiles/pancho.jpg").resize((720, 720), Image.LANCZOS); _t.paste(_c, (0, 130))
+os.makedirs(B + "cast/tiles", exist_ok=True); _t.save(B + "cast/tiles/home.jpg", quality=92); preview(B + "cast/tiles/home.jpg", "img/buhay-pancho/tile", (720, 900))
+
 # ---------------- para kanino
-WHO = [("Nanay", ["nanay"]), ("Tatay", ["tatay"]), ("Asawa o mahal", ["mahal", "asawa"]), ("Crush", ["crush"]), ("Kaibigan", ["kaibigan"]), ("Kapatid", ["kapatid"]),
-       ("Lolo at Lola", ["lolo-lola"]), ("Inaanak", ["inaanak"]), ("Katrabaho", ["katrabaho"]), ("Teacher", ["teacher"]), ("Graduate", ["graduate", "pumasa"]),
-       ("May bagong trabaho", ["bagong-trabaho", "promotion"]), ("Nasa malayo", ["malayo"]), ("Sarili", ["sarili"]), ("Kahit sino", ["kahit-sino", "bagong-bahay"])]
+WHO = [("Nanay", ["nanay", "solo-parent"]), ("Tatay", ["tatay", "tumatayong-ama"]), ("Asawa o mahal", ["mahal", "asawa", "ldr"]), ("Crush", ["crush"]), ("Kaibigan", ["kaibigan"]), ("Kapatid", ["kapatid"]),
+       ("Lolo at Lola", ["lolo-lola", "lolo", "lola"]), ("Inaanak", ["inaanak"]), ("Katrabaho", ["katrabaho"]), ("Teacher", ["teacher", "adviser", "prof", "retired", "nagtuturo"]), ("Graduate", ["graduate", "pumasa", "anak", "pamangkin"]),
+       ("May bagong trabaho", ["bagong-trabaho", "promotion"]), ("Nasa malayo", ["malayo"]), ("Sarili", ["sarili"]), ("Kahit sino", ["kahit-sino", "bagong-bahay", "tita", "ninong", "magulang"])]
 groups, wchips = [], []
 for who, ids in WHO:
     hits = [(k, c) for k in sets for c in sets[k]["cards"] if c["id"] in ids]
@@ -351,7 +429,7 @@ ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Card
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
 by = {i[0]: i for i in ITEMS}
-order = ["cards", "wallpapers", "wall-art", "printables", "facebook-covers"]
+order = ["cards", "ipon", "pagbati", "buhay-pancho", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers"]
 grid = []
 for k in order:
     _, url, img, alt, t, desc, meta = by[k]
@@ -365,6 +443,26 @@ pb = preview(B + "brand/pancho-hero.jpg", "img/pancho", (300, 300))
 hero_src = B + "cards/pasko/pancho-pasko-nanay.png"
 hero = preview(hero_src, "img/pasko/hero", (1080, 1350))
 who_chips = "".join(f'<a class="chip" href="/para-kanino/#{slug(w)}">{E(w)}</a>' for w, _ in WHO[:9])
+# Home feature follows the calendar: (from MM-DD, to MM-DD, tag, heading, text, button, url, image)
+def ci(k, c): return f"/img/{k}/{c}"
+FEATURES = [
+    ("11-01", "12-25", "Ngayong Disyembre", "Pasko 2026 Cards", f"{len(sets['pasko']['cards'])} nakakatawang card para kay Nanay, Tatay, sa mahal mo, inaanak, katrabaho, nasa malayo, at sa sarili mo.", "Tingnan ang mga card", "/cards/pasko/", hero),
+    ("12-26", "01-05", "Bagong Taon", "Salubungin ang 2027", "Bagong Taon cards na may pangalan, at 2027 Ipon Challenge para sa panibagong simula.", "Bagong Taon cards", "/cards/bagong-taon/", ci("bagong-taon", sets["bagong-taon"]["cards"][0]["id"])),
+    ("01-06", "01-19", "Ngayong Enero", "2027 Ipon Challenge", "52-week, ₱20 a day, o pang-sweldo. Pumili ng kaya mo at simulan na.", "Simulan ang ipon", "/ipon/", "/img/ipon/52-linggo"),
+    ("01-20", "02-14", "Ngayong Pebrero", "Valentine's Cards", "Para sa mahal mo, sa crush mo, o sa sarili mong matagal nang single.", "Tingnan ang mga card", "/cards/valentines/", ci("valentines", sets["valentines"]["cards"][0]["id"])),
+    ("03-01", "04-20", "Graduation season", "Graduation Cards", "Para sa nakaraos sa puyat, thesis at group project.", "Batiin ang graduate", "/cards/graduation/", ci("graduation", "anak")),
+    ("04-21", "05-10", "Ngayong Mayo", "Mother's Day Cards", "Para kay Nanay, Lola, Tita at sa lahat ng nagpapakananay.", "Batiin si Nanay", "/cards/mothers-day/", ci("mothers-day", "nanay")),
+    ("06-01", "06-21", "Ngayong Hunyo", "Father's Day Cards", "Para kay Tatay, Lolo at sa mga tumatayong ama.", "Batiin si Tatay", "/cards/fathers-day/", ci("fathers-day", "tatay")),
+    ("09-15", "10-06", "Ngayong Oktubre", "Teacher's Day Cards", "Pasasalamat para sa mga guro.", "Batiin si Teacher", "/cards/teachers-day/", ci("teachers-day", "teacher")),
+    ("", "", "Araw-araw", "Good Morning at Good Night", "Isang larawan bawat araw para sa family GC.", "Tingnan", "/pagbati/", pb_og),
+]
+def in_range(md, a, b): return bool(a) and ((a <= md <= b) if a <= b else (md >= a or md <= b))
+_md = TODAY[5:]
+_on = next((n for n, f in enumerate(FEATURES) if in_range(_md, f[0], f[1])), len(FEATURES) - 1)
+features = "".join(f'''<div class="feature" data-from="{a}" data-to="{b}"{"" if n == _on else " hidden"}>
+{pic(img, h, lazy=n != _on)}
+<div class="in"><span class="tag">{E(tg)}</span><h2>{E(h)}</h2><p>{E(tx)}</p><a class="btn light" href="{u}" style="align-self:flex-start">{E(bt)}</a></div>
+</div>''' for n, (a, b, tg, h, tx, bt, u, img) in enumerate(FEATURES))
 body = f'''<section class="hero">
 <div class="text">
 {pic(pb, "Si Pancho Pandesal", cls="pancho", lazy=False)}
@@ -372,15 +470,7 @@ body = f'''<section class="hero">
 <h1>Konting tawa, para sa mga taong mahalaga sa’yo.</h1>
 <p class="lead">Cards, wallpapers, posters, planners at stickers ni Pancho Pandesal. Libre lahat, walang sign-up. Puwede mo pang ilagay ang pangalan ng padadalhan mo.</p>
 </div>
-<div class="feature">
-{pic(hero, "Pasko card ni Pancho para kay Nanay", lazy=False)}
-<div class="in">
-<span class="tag">Ngayong Disyembre</span>
-<h2>Pasko 2026 Cards</h2>
-<p>{len(sets["pasko"]["cards"])} nakakatawang card para kay Nanay, Tatay, sa mahal mo, inaanak, katrabaho, nasa malayo, at sa sarili mo.</p>
-<a class="btn light" href="/cards/pasko/" style="align-self:flex-start">Tingnan ang mga card</a>
-</div>
-</div>
+{features}
 </section>
 <section class="section" aria-labelledby="okasyon" style="padding-bottom:0">
 <h2 id="okasyon">Cards para sa bawat okasyon</h2>
@@ -401,7 +491,7 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Pancho Pandesal", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Pancho Pandesal", "sameAs": [FB]}}
-write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang Pasko, Bagong Taon, Valentine's at birthday cards, phone wallpapers, wall art, 2027 calendar, planners at stickers mula kay Pancho Pandesal. May pangalan pa.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
+write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang greeting cards, good morning images, chat stickers, phone wallpapers, 2027 ipon challenge, calendar at planners mula kay Pancho Pandesal.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol kay Pancho", "Si Pancho Pandesal ay isang maliit na tinapay na may malalaking saloobin, sa Facebook.", "/img/og-cover.jpg", f'''<section class="section prose">

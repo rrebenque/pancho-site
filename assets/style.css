@@ -133,3 +133,8 @@ h2{font-size:clamp(26px,3.6vw,34px)}
 .line p{margin:0;font-family:Shadows,"Patrick Hand",cursive;font-size:23px;line-height:1.35}
 .line .copy{align-self:flex-start;min-height:40px;padding:0 16px;border:1px solid var(--line);background:transparent;border-radius:999px;font:800 13px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
 .line .copy:hover{background:var(--soft)}
+[hidden]{display:none!important}
+.today img{border:4px solid var(--crust)}.today .label::after{content:" · ngayong araw";color:var(--crust-d)}
+.stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px;padding:8px 0 32px}
+.stk{margin:0;display:flex;flex-direction:column;gap:8px}.stk img{width:100%;border-radius:16px}
+.stk .row{display:flex;flex-direction:column;gap:6px}.stk .btn{min-height:42px;font-size:14px;padding:0 10px}

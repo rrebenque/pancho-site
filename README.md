@@ -9,7 +9,7 @@ Adapted from the Hangad site (rrebenque/hangad-site). Everything is generated fr
 
 Build:
 
-    python3 tools/render.py all      # cards, wallpapers, calendar, wall art, printables, covers -> _build/
+    python3 tools/render.py all && python3 tools/render_extra.py all      # cards, wallpapers, calendar, wall art, printables, covers -> _build/
     python3 tools/mockups.py         # drawn mockups -> _build/mockups/ (put photoreal ones in _build/mockups/photo/<key>.jpg)
     python3 tools/build_site.py      # pages, previews, downloads, zips, sitemap
     python3 tools/prune.py           # remove files no page links to

@@ -14,6 +14,20 @@ def hol(m, d): return HOL.get(f"{m:02d}-{d:02d}")
 URL = "facebook.com/PanchoPandesalPH"
 CREAM = (251, 243, 230); INK = (58, 36, 22); BROWN = (154, 107, 63); ORANGE = (214, 122, 40); LINE = (232, 216, 194)
 
+# Our fonts have no peso sign, so draw it as "P" with two bars.
+_text, _tlen = ImageDraw.ImageDraw.text, ImageDraw.ImageDraw.textlength
+def _peso_text(self, xy, text, fill=None, font=None, anchor=None, **kw):
+    if "\u20b1" not in str(text): return _text(self, xy, text, fill=fill, font=font, anchor=anchor, **kw)
+    t = text.replace("\u20b1", "P"); a = font.getbbox(t, anchor=anchor or "la"); b = font.getbbox(t, anchor="ls")
+    ox, oy = xy[0] + a[0] - b[0], xy[1] + a[1] - b[1]
+    _text(self, (ox, oy), t, fill=fill, font=font, anchor="ls", **kw)
+    l, top, r, _ = font.getbbox("P", anchor="ls"); h = -top; wd = max(1, int(h * .075))
+    for i, ch in enumerate(text):
+        if ch == "\u20b1":
+            x = ox + _tlen(self, t[:i], font=font)
+            for k in (.78, .60): self.line((x + l - h * .12, oy - h * k, x + r + h * .06, oy - h * k), fill=fill, width=wd)
+def _peso_len(self, text, *a, **kw): return _tlen(self, str(text).replace("\u20b1", "P"), *a, **kw)
+ImageDraw.ImageDraw.text, ImageDraw.ImageDraw.textlength = _peso_text, _peso_len
 def hexc(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def font(name, size, var=None):
     f = ImageFont.truetype(S + "fonts/" + name, size)
@@ -358,5 +372,5 @@ def do_covers():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for k, fn in [("cards", do_cards), ("phone", do_phone), ("wallart", do_wallart), ("printables", do_printables), ("covers", do_covers)]:
+    for k, fn in [("cards", do_cards), ("phone", do_phone), ("wallart", do_wallart), ("printables", do_printables), ("covers", do_covers)]:  # ipon, pagbati, stickers, cast: see render_extra.py
         if what in (k, "all"): fn()

@@ -345,6 +345,272 @@
      "verse": "Congrats sa bagong bahay!\nBagong simula,\nbagong pader,\nbagong bayarin."
     }
    ]
+  },
+  "graduation": {
+   "title": "Graduation Cards",
+   "footer": "Congrats, graduate!",
+   "zip": "pancho-graduation-cards.zip",
+   "dir": "graduation",
+   "lead": "Mga graduation card ni Pancho para sa nakaraos sa puyat, thesis at group project. Lagyan ng pangalan bago ipadala.",
+   "desc": "Libreng nakakatawang graduation card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#DCE4F5",
+    "#F9E3B8",
+    "#D9EBD9"
+   ],
+   "cards": [
+    {
+     "id": "anak",
+     "label": "Para sa anak",
+     "scene": "celebrate",
+     "verse": "Anak, ang galing mo.\nNakapagtapos ka na.\nPuwede na ba akong\nmagpahinga sa baon?"
+    },
+    {
+     "id": "kapatid",
+     "label": "Para sa kapatid",
+     "scene": "study",
+     "verse": "Graduate ka na.\nIbig sabihin, ikaw na\nang manlilibre.\nWalang bawian."
+    },
+    {
+     "id": "kaibigan",
+     "label": "Para sa kaibigan",
+     "scene": "celebrate",
+     "verse": "Ang dami nating iniyakan.\nMay thesis, may recit,\nmay groupmate na multo.\nPero tignan mo tayo."
+    },
+    {
+     "id": "pamangkin",
+     "label": "Para sa pamangkin",
+     "scene": "study",
+     "verse": "Congrats! Proud kami.\nWala akong regalo,\npero may payo:\nmatulog ka muna."
+    },
+    {
+     "id": "sarili",
+     "label": "Para sa sarili",
+     "scene": "sleepy",
+     "verse": "Nakatapos ako.\nHindi ko alam paano,\npero nakatapos ako.\nTulog muna bago trabaho."
+    }
+   ]
+  },
+  "mothers-day": {
+   "title": "Mother's Day Cards",
+   "footer": "Happy Mother's Day!",
+   "zip": "pancho-mothers-day-cards.zip",
+   "dir": "mothers-day",
+   "lead": "Para kay Nanay, Mama, Lola at sa lahat ng nagpapakananay. Lagyan ng pangalan, tapos ipadala.",
+   "desc": "Libreng nakakatawang Mother's Day card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#F6D7D2",
+    "#E6DBF5",
+    "#FBE9D3"
+   ],
+   "cards": [
+    {
+     "id": "nanay",
+     "label": "Para kay Nanay",
+     "scene": "heart_kilig",
+     "verse": "Ma, salamat sa lahat.\nSa luto, sa alaga,\nat sa paghahanap ng gamit\nna nasa harap ko lang."
+    },
+    {
+     "id": "lola",
+     "label": "Para kay Lola",
+     "scene": "rice_bowl",
+     "verse": "Lola, kayo ang dahilan\nkung bakit hindi ako\nmarunong tumanggi\nsa pangalawang kanin."
+    },
+    {
+     "id": "tita",
+     "label": "Para kay Tita",
+     "scene": "wave_hi",
+     "verse": "Tita, salamat po\nsa pagiging pangalawang nanay.\nHuwag niyo na lang itanong\nkung kailan ako mag-aasawa."
+    },
+    {
+     "id": "asawa",
+     "label": "Para sa misis ko",
+     "scene": "heart_kilig",
+     "verse": "Ikaw ang reyna ng bahay.\nAko ang tagahanap\nng remote.\nHappy Mother's Day, mahal."
+    },
+    {
+     "id": "solo-parent",
+     "label": "Para sa solo parent",
+     "scene": "celebrate",
+     "verse": "Nanay ka na, tatay ka pa.\nIsang tao lang,\npero buong team.\nSaludo si Pancho."
+    }
+   ],
+   "confetti": "hearts"
+  },
+  "fathers-day": {
+   "title": "Father's Day Cards",
+   "footer": "Happy Father's Day!",
+   "zip": "pancho-fathers-day-cards.zip",
+   "dir": "fathers-day",
+   "lead": "Para kay Tatay, Papa, Lolo at sa lahat ng tumatayong ama. Lagyan ng pangalan, tapos ipadala.",
+   "desc": "Libreng nakakatawang Father's Day card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#DCE4F5",
+    "#D9EBD9",
+    "#F9E3B8"
+   ],
+   "cards": [
+    {
+     "id": "tatay",
+     "label": "Para kay Tatay",
+     "scene": "wave_hi",
+     "verse": "Tay, salamat sa sipag.\nAt sa mga joke mong\nlimang beses ko nang narinig.\nTatawa pa rin ako."
+    },
+    {
+     "id": "lolo",
+     "label": "Para kay Lolo",
+     "scene": "thinking",
+     "verse": "Lolo, ang dami mong kuwento.\nPaborito ko yung\nnaglakad ka nang sampung kilometro.\nNagiging dalawampu na."
+    },
+    {
+     "id": "asawa",
+     "label": "Para sa mister ko",
+     "scene": "heart_kilig",
+     "verse": "Salamat sa pagiging\nmabuting ama.\nAt sa pagkukunwaring\nhindi ka natutulog sa sofa."
+    },
+    {
+     "id": "ninong",
+     "label": "Para kay Ninong",
+     "scene": "xmas_gift",
+     "verse": "Ninong, hindi pa Pasko.\nBumabati lang ako.\nSeryoso.\nPero tandaan mo ako."
+    },
+    {
+     "id": "tumatayong-ama",
+     "label": "Para sa tumatayong ama",
+     "scene": "celebrate",
+     "verse": "Hindi mo man ako anak,\nhindi mo ako pinabayaan.\nIkaw ang tunay\nna padre de pamilya."
+    }
+   ]
+  },
+  "teachers-day": {
+   "title": "Teacher's Day Cards",
+   "footer": "Happy Teacher's Day!",
+   "zip": "pancho-teachers-day-cards.zip",
+   "dir": "teachers-day",
+   "lead": "Pasasalamat para sa mga guro, galing kay Pancho. Lagyan ng pangalan, tapos i-download o i-print.",
+   "desc": "Libreng Teacher's Day card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#D9EBD9",
+    "#F9E3B8",
+    "#FBE9D3"
+   ],
+   "cards": [
+    {
+     "id": "teacher",
+     "label": "Para kay Teacher",
+     "scene": "study",
+     "verse": "Teacher, salamat po\nsa mahabang pasensya.\nLalo na nung tinanong ko\nang kakasagot niyo lang."
+    },
+    {
+     "id": "adviser",
+     "label": "Para sa adviser",
+     "scene": "heart_kilig",
+     "verse": "Ma'am, Sir, kayo ang\npangalawang magulang namin.\nPasensya na po\nsa maingay niyong anak."
+    },
+    {
+     "id": "prof",
+     "label": "Para kay Prof",
+     "scene": "laptop_work",
+     "verse": "Prof, salamat sa aral.\nAt sa extension.\nLalo na sa extension.\nHindi namin makakalimutan."
+    },
+    {
+     "id": "retired",
+     "label": "Para sa dating guro",
+     "scene": "wave_hi",
+     "verse": "Matagal na po akong\nwala sa klase niyo,\npero dala ko pa rin\nang mga itinuro niyo."
+    },
+    {
+     "id": "nagtuturo",
+     "label": "Para sa nagtuturo sa akin",
+     "scene": "thinking",
+     "verse": "Hindi man kayo teacher,\nang dami kong natutunan.\nSalamat sa tiyaga.\nAt sa kape."
+    }
+   ]
+  },
+  "get-well": {
+   "title": "Get Well Cards",
+   "footer": "Pagaling ka!",
+   "zip": "pancho-get-well-cards.zip",
+   "dir": "get-well",
+   "lead": "Para sa may sakit na kailangang mapangiti. Lagyan ng pangalan, tapos ipadala sa Messenger.",
+   "desc": "Libreng nakakatawang get well soon card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#D9EBD9",
+    "#DCE4F5",
+    "#FBE9D3"
+   ],
+   "cards": [
+    {
+     "id": "kahit-sino",
+     "label": "Para sa may sakit",
+     "scene": "sleepy",
+     "verse": "Pagaling ka na.\nUminom ng tubig,\nmatulog nang marami,\nat huwag mag-reply sa GC."
+    },
+    {
+     "id": "kaibigan",
+     "label": "Para sa kaibigan",
+     "scene": "rice_bowl",
+     "verse": "Dadalaw sana ako,\nmay dalang lugaw.\nNaubos ko sa daan.\nPagaling ka, ha."
+    },
+    {
+     "id": "mahal",
+     "label": "Para sa mahal ko",
+     "scene": "heart_kilig",
+     "verse": "Kung puwede lang\nakin na ang sakit mo.\nKahit sipon lang.\nHuwag yung masyadong mahirap."
+    },
+    {
+     "id": "katrabaho",
+     "label": "Para sa katrabaho",
+     "scene": "laptop_work",
+     "verse": "Magpahinga ka lang.\nKaya namin dito.\nHindi totoo 'yun,\npero magpahinga ka pa rin."
+    },
+    {
+     "id": "nanay",
+     "label": "Para kay Nanay",
+     "scene": "heart_kilig",
+     "verse": "Ma, kami naman\nang mag-aalaga.\nHumiga ka lang diyan.\nPaano nga ulit ang sinaing?"
+    }
+   ]
+  },
+  "anniversary": {
+   "title": "Anniversary Cards",
+   "footer": "Happy Anniversary!",
+   "zip": "pancho-anniversary-cards.zip",
+   "dir": "anniversary",
+   "lead": "Para sa mag-jowa at mag-asawang matagal nang nagtitiisan nang may lambing. Lagyan ng pangalan.",
+   "desc": "Libreng nakakatawang anniversary card mula kay Pancho Pandesal. May pangalan pa.",
+   "bgs": [
+    "#F6D7D2",
+    "#E6DBF5",
+    "#F9E3B8"
+   ],
+   "cards": [
+    {
+     "id": "mahal",
+     "label": "Para sa mahal ko",
+     "scene": "heart_kilig",
+     "verse": "Ang tagal na natin.\nKilig pa rin ako,\nlalo na kapag\nikaw ang magbabayad."
+    },
+    {
+     "id": "asawa",
+     "label": "Para sa asawa ko",
+     "scene": "rice_bowl",
+     "verse": "Pipiliin pa rin kita\nkahit ilang ulit.\nKahit hindi ka pa rin\nmagaling pumili ng ulam."
+    },
+    {
+     "id": "ldr",
+     "label": "Para sa LDR",
+     "scene": "phone_scroll",
+     "verse": "Malayo tayo,\npero ikaw ang unang\nchat ko sa umaga\nat huli bago matulog."
+    },
+    {
+     "id": "magulang",
+     "label": "Para kina Mama at Papa",
+     "scene": "celebrate",
+     "verse": "Happy anniversary po.\nSalamat sa pagpapakita\nna puwedeng magtampuhan\nat magmahalan pa rin."
+    }
+   ],
+   "confetti": "hearts"
   }
  },
  "calendar": [

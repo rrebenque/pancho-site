@@ -81,6 +81,15 @@
     });
   });
 
+  // ---------- home feature follows the calendar (Manila date); greetings mark today's image
+  var now = new Date(Date.now() + 8 * 3600000), md = now.toISOString().slice(5, 10);
+  var feats = $$('.feature[data-from]');
+  if (feats.length) {
+    var pick = feats.filter(function (f) { var a = f.dataset.from, b = f.dataset.to; return a && (a <= b ? md >= a && md <= b : md >= a || md <= b); })[0] || feats[feats.length - 1];
+    feats.forEach(function (f) { f.hidden = f !== pick; });
+  }
+  $$('figure[data-day="' + now.getUTCDay() + '"]').forEach(function (f) { f.classList.add('today'); });
+
   // ---------- copy text with credit, page share / copy link
   async function copyText(t) {
     try { await navigator.clipboard.writeText(t); return true; } catch (e) {

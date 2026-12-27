@@ -390,7 +390,7 @@ for k in order:
     _, url, img, alt, t, desc, meta = by[k]
     grid.append(f'<a class="item" href="{url}">{"<span class=new>Bago</span>" if k in NEW else ""}{pic(img, alt, 720, 900)}<div class="in"><b>{E(t)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
 rng = random.Random(date.today().toordinal())
-pool = [m for m in POSTED["moods"] if len(m["text"]) < 80]; rng.shuffle(pool)
+pool = [m for m in moods if len(m["text"]) < 80]; rng.shuffle(pool)
 lines = "".join(f'<li class="line"><p>{E(m["text"].replace(chr(10), " "))}</p><button class="copy" type="button" data-copy="{E(m["text"].replace(chr(10), " "))}">Copy</button></li>' for m in pool[:6])
 _pb = Image.open(R + "/src/brand/pancho_base.png").convert("RGBA"); _bg = Image.new("RGBA", _pb.size, (251, 243, 230, 255)); _bg.alpha_composite(_pb)
 os.makedirs(B + "brand", exist_ok=True); _bg.convert("RGB").save(B + "brand/pancho-hero.jpg", quality=92)

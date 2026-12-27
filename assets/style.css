@@ -140,13 +140,6 @@ h2{font-size:clamp(26px,3.6vw,34px)}
 .stk .row{display:flex;flex-direction:column;gap:6px}.stk .btn{min-height:42px;font-size:14px;padding:0 10px}
 .item .new{color:#fff;font-size:11px}
 
-/* homepage card finder */
-.finder{display:flex;flex-wrap:wrap;gap:12px;padding:32px 0 8px}
-.finder select{flex:1 1 240px;max-width:340px;min-width:0;padding:14px 16px;border:1px solid #e8d8c2;border-radius:16px;background:#fffdf8;color:#3a2416;font:inherit;font-weight:700;cursor:pointer}
-.finder .btn{flex:0 0 auto;min-width:110px;justify-content:center;border:0;cursor:pointer}
-.finder .btn:disabled{opacity:.45;cursor:default}
-@media (max-width:600px){.finder select,.finder .btn{flex:1 1 100%;max-width:none}}
-
 /* download notice */
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:100;max-width:min(92vw,520px);width:max-content;padding:14px 20px;border-radius:14px;background:#3a2416;color:#fbf3e6;font-weight:700;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 12px 30px rgba(58,36,22,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}

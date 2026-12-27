@@ -57,6 +57,42 @@
     });
   });
 
+  // ---------- download: "Save as" window on computers that support it, a short notice everywhere else
+  var toastEl, toastT;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 7000);
+  }
+  var ua = navigator.userAgent;
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua);
+  var iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var phone = iOS || /Android/i.test(ua);
+  document.addEventListener('click', async function (ev) {
+    var link = ev.target.closest && ev.target.closest('a[download]');
+    if (!link || link.href.indexOf('blob:') === 0 || link.href.indexOf('data:') === 0) return;
+    var name = link.getAttribute('download') || decodeURIComponent(link.pathname.split('/').pop());
+    if (window.showSaveFilePicker && !phone && !inApp) {
+      ev.preventDefault(); ev.stopPropagation();
+      var handle;
+      try { handle = await window.showSaveFilePicker({ suggestedName: name }); }
+      catch (e) { if (e.name !== 'AbortError') { toast('Hindi mabuksan ang "Save as". Subukan ulit.'); } return; }
+      try {
+        toast('Sine-save...');
+        var fig = link.closest('figure.card[data-png]');
+        var p = fig ? await personalized(fig).catch(function () { return null; }) : null;
+        var blob = p ? p.blob : await (await fetch(link.href)).blob();
+        var w = await handle.createWritable(); await w.write(blob); await w.close();
+        toast('Na-save na: ' + handle.name);
+      } catch (e) { toast('Hindi na-save. Subukan ulit.'); }
+      return;
+    }
+    if (inApp) toast('Kung walang na-download, i-tap ang ⋯ sa itaas at piliin ang "Open in browser".');
+    else if (iOS) toast('Na-download na: nasa Files > Downloads. Para mapunta sa Photos, i-tap ang Share, tapos Save Image.');
+    else if (phone) toast('Na-download na. Tingnan sa Downloads o Gallery mo.');
+    else toast('Na-download na: ' + name + '. Nasa Downloads folder mo.');
+  }, true);
+
   // ---------- share a file (personalized when a name is set)
   $$('[data-share]').forEach(function (btn) {
     btn.addEventListener('click', async function () {

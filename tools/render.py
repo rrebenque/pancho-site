@@ -46,6 +46,19 @@ LOGO = rgba(S + "brand/logo.png")
 def logo(w):
     return LOGO.resize((w, int(LOGO.height * w / LOGO.width)), Image.LANCZOS)
 def paste(c, im, x, y): c.paste(im, (int(x), int(y)), im)
+def stamp(im, cx, bottom, width):
+    """logo on artwork: brown with a soft light glow on light spots, cream with a soft shadow on dark ones"""
+    from PIL import ImageFilter, ImageStat
+    lg = logo(int(width)); x, y = int(cx - lg.width / 2), int(bottom - lg.height); a = lg.getchannel("A"); pad = max(10, lg.width // 8)
+    dark = ImageStat.Stat(im.crop((x, y, x + lg.width, y + lg.height)).convert("L")).mean[0] < 125
+    if dark:
+        lg = Image.new("RGBA", lg.size, CREAM + (0,)); lg.putalpha(a)
+    halo = Image.new("L", (lg.width + 2 * pad, lg.height + 2 * pad), 0); halo.paste(a, (pad, pad))
+    halo = halo.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(pad / 3)).point(lambda v: int(v * .8))
+    g = Image.new("RGBA", halo.size, ((30, 16, 8) if dark else (255, 250, 240)) + (0,)); g.putalpha(halo)
+    for layer, at in ((g, (x - pad, y - pad)), (lg, (x, y))):
+        if im.mode == "RGBA": im.alpha_composite(layer, at)
+        else: im.paste(layer, at, layer)
 def confetti(d, box, seed, cols, n=40, r=(4, 9)):
     rnd = random.Random(seed); x0, y0, x1, y1 = box
     for _ in range(n):
@@ -237,6 +250,7 @@ def do_wallart():
             for sz, pw, ph in POSTER_SZ:
                 ch = round(w * ph / pw); y = max(0, h - ch - 30)  # keep the lower part, where Pancho is
                 im = src.crop((0, y, w, y + ch)).resize((pw, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 2))
+                stamp(im, pw * .87, ph * .975, pw * .15)
                 save_jpg(im, B + f"wallart/pancho-wallart-{k}-{sz}.jpg", 86)
     print("wallart done")
 
@@ -253,7 +267,7 @@ def around(k, w_frac, aspect, fy=None):
 def circle(k, size):
     im = around(k, .66, 1).resize((size, size), Image.LANCZOS).convert("RGBA")
     m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
-    im.putalpha(m.resize((size, size), Image.LANCZOS)); return im
+    im.putalpha(m.resize((size, size), Image.LANCZOS)); stamp(im, size / 2, size * .95, size * .27); return im
 def rounded(im, r):
     m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255); return m
 def pdf(pages, p):
@@ -350,7 +364,7 @@ def bookmark_pages():
         d.text((W / 2, 240), "i-print sa makapal na papel, gupitin sa guhit", font=hand(44), fill=BROWN, anchor="ma")
         for k, key in enumerate(ids[p:p + 3]):
             x = x0 + k * (bw + gap); art = around(key, .56, bw / bh, .60).resize((bw, bh), Image.LANCZOS)
-            cv.paste(art, (x, y0), rounded(art, 36))
+            stamp(art, bw / 2, bh - 40, 200); cv.paste(art, (x, y0), rounded(art, 36))
             d.ellipse((x + bw / 2 - 20, y0 + 40, x + bw / 2 + 20, y0 + 80), fill=(255, 255, 255), outline=(170, 150, 130), width=3)
         foot(cv, d, W, H); pages.append(cv)
     return pages
@@ -398,6 +412,7 @@ def do_scenes():
     for f in sorted(os.listdir(S + "wallpapers")):
         im = Image.open(S + "wallpapers/" + f).convert("RGB")
         im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
+        stamp(im, im.width / 2, im.height - 70, 200)
         save_jpg(im, B + "wallpapers/pancho-wallpaper-" + f, 92)
     print("wallpaper scenes done")
 COVER_Y = {}  # vertical crop position per cover, 0 = top, 1 = bottom (default 0.55)
@@ -406,7 +421,8 @@ def do_covers():
         im = Image.open(S + "covers/" + f).convert("RGB"); w, h = im.size
         ch = min(h, round(w * 624 / 1640)); cw = round(ch * 1640 / 624)
         y = round((h - ch) * COVER_Y.get(f[:-4], .55)); x = (w - cw) // 2
-        save_jpg(im.crop((x, y, x + cw, y + ch)).resize((1640, 624), Image.LANCZOS), B + "covers/pancho-fb-cover-" + f, 92)
+        out = im.crop((x, y, x + cw, y + ch)).resize((1640, 624), Image.LANCZOS); stamp(out, 1640 - 215, 624 - 22, 150)
+        save_jpg(out, B + "covers/pancho-fb-cover-" + f, 92)
     print("covers done")
 
 if __name__ == "__main__":

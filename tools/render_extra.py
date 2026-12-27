@@ -37,7 +37,7 @@ def do_ipon():
         d.text((W / 2, 560), name, font=title(80), fill=INK, anchor="ma")
         d.text((W / 2, 668), "2027 · i-screenshot at markahan kapag tapos na", font=sans(28, "SemiBold"), fill=BROWN, anchor="ma")
         rh = min(1300 // rows, 250); boxes(d, items, 80, 740, W - 160, cols, rh, 30 if rows > 8 else 48)
-        foot_url(d, W / 2, 2200)
+        foot_url(d, W / 2, 2200); stamp(cv, W / 2, 2185, 170)
         a = fit(rgba(S + f"scenes/{sc}.png"), 140, 140); paste(cv, a, W - a.width - 40, 2230)
         save_png(cv, B + f"ipon/pancho-ipon-2027-{key}-lockscreen.png")
     print("ipon done")

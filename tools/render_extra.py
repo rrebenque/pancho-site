@@ -95,9 +95,13 @@ def die(art, label, W=800):
 def png_a(im, p): ensure(p); im.save(p, optimize=True); return p
 def slugl(s): return "-".join("".join(c for c in s.lower() if c.isalnum() or c == " ").split())
 def do_stickers():
-    for i, (label, art) in enumerate(C["stickers"], 1):
-        src = S + f"scenes/{art}.png" if os.path.exists(S + f"scenes/{art}.png") else S + f"faces/{art}.png"
-        png_a(die(rgba(src), label), B + f"stickers/pancho-sticker-{i:02d}-{slugl(label)}.png")
+    from render import circle, TITLES
+    for i, (key, label) in enumerate(TITLES.items(), 1):
+        W = 800; out = Image.new("RGBA", (W, W), (255, 255, 255, 0))
+        m = Image.new("L", (W * 4, W * 4), 0); ImageDraw.Draw(m).ellipse((40, 40, W * 4 - 41, W * 4 - 41), fill=255)
+        out.paste((255, 255, 255, 255), (0, 0), m.resize((W, W), Image.LANCZOS))
+        out.alpha_composite(circle(key, W - 80), (40, 40))
+        png_a(out, B + f"stickers/pancho-sticker-{i:02d}-{key}.png")
     print("stickers done")
 
 # ---------------- Buhay Pancho cast (3D cut-outs): stickers, phone wallpapers, FB cover

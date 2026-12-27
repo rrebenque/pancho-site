@@ -190,8 +190,8 @@ def wall_art():
         slab(w + .9, h + .9, .16, .03, mat("fr", col, .4), (x, y + .32, z), (90, 0, 0), .04)
         slab(w + .62, h + .62, .06, .01, mat("mat", "#faf8f3", .8), (x, y + .165, z), (90, 0, 0), 0)
         sheet(img, w, (x, y + .09, z), (90, 0, 0))
-    f = g("wallart/*8x10.jpg")
-    frame(f[1], 3.1, -1.75, 5.5, "#6f4a2c"); frame(f[4], 3.1, 2.25, 6.2, "#2e2a28"); frame(f[7], 2.2, 1.0, 1.55, "#b08355", -.9)
+    f = [g(f"wallart/pancho-wallart-{k}-8x10.jpg")[0] for k in ("cozy-ulan", "clay-panaderya", "clay-dagat")]
+    frame(f[0], 3.1, -1.75, 5.5, "#6f4a2c"); frame(f[1], 3.1, 2.25, 6.2, "#2e2a28"); frame(f[2], 2.2, 1.0, 1.55, "#b08355", -.9)
     plant(-2.5, -.9, 0, 1.15); mug(3.4, -1.3, .8)
     lights((-8, -8, 12), 1500); camera((0, -24, 5.4), (0, 0, 3.9), 66, 1.6)
 def printables():
@@ -212,7 +212,7 @@ def facebook_covers():
     ui = slab(6.9, 4.2, .006, .02, mat("ui", "#f0f2f5", .3, emit=0), (0, 2.45, .013), bevel=0); ui.parent = lid
     um = ui.data.materials[0].node_tree.nodes["Principled BSDF"]; um.inputs["Base Color"].default_value = (0, 0, 0, 1)
     um.inputs["Emission Color"].default_value = lin("#f0f2f5"); um.inputs["Emission Strength"].default_value = 1
-    sheet(g("covers/*.png")[0], 6.9, (0, 3.27, .022), emit=1.0, parent=lid, rough=.2)
+    sheet(g("covers/pancho-fb-cover-clay-panaderya.jpg")[0], 6.9, (0, 3.27, .022), emit=1.0, parent=lid, rough=.2)
     av = g("cast/tiles/pancho.jpg")[0]; sheet(av, 1.25, (-2.55, 1.9, .03), emit=1.0, parent=lid)
     for w, x, y in [(2.4, -.4, 1.75), (1.7, -.75, 1.4)]:
         bar = slab(w, .17, .004, .08, mat("bar", "#b9bec7", .5), (x, y, .022), bevel=0); bar.parent = lid
@@ -232,8 +232,6 @@ def stickers():
     rnd = random.Random(3)
     for k, p in enumerate(pick):
         sticker(p, 2.3, (-2.3 + (k % 3) * 2.3 + rnd.uniform(-.08, .08), 2.8 - (k // 3) * 2.8, .06 + k * .001), rnd.uniform(-8, 8))
-    cs = g("cast/stickers/*monay-sticker-1.png") + g("cast/stickers/*hopia-sticker-1.png")
-    sticker(cs[0], 2.0, (-4.0, -4.6, .09), 14); sticker(cs[1], 2.0, (4.0, 4.4, .09), -14)
     pencil(3.0, -5.2, 32, "#c4515f")
     lights(e=800); flat(22, 28, (0, 0, 0))
 

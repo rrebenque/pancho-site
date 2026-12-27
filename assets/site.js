@@ -125,3 +125,7 @@
     });
   });
 })();
+
+// close the homepage dropdowns when tapping outside or pressing Escape
+document.addEventListener("click", e => document.querySelectorAll(".drop[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".drop[open]").forEach(d => d.open = false); });

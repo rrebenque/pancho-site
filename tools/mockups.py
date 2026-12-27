@@ -63,7 +63,7 @@ def printables():
     save(im, "printables")
 def covers():
     im = scene(wall=(232, 238, 246), table=(186, 142, 100), split=.66)
-    scr = sized(sorted(glob.glob(B + "covers/*.png"))[0], 760)
+    scr = sized(sorted(glob.glob(B + "covers/*.jpg"))[0], 760)
     lw, lh = scr.width + 40, scr.height + 160
     lap = Image.new("RGBA", (lw + 120, lh + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(lap)
     d.rounded_rectangle((60, 0, 60 + lw, lh), 24, fill=(36, 36, 40, 255))

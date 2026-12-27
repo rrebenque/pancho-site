@@ -228,15 +228,34 @@ def poster(j, bg, W, H):
     lg = logo(int(330 * k)); paste(cv, lg, (W - lg.width) / 2, H - int(560 * k))
     d.text((W / 2, H - int(250 * k)), URL, font=sans(int(56 * k), "SemiBold"), fill=BROWN, anchor="ma")
     return cv
+POSTER_SZ = [("8x10", 1600, 2000), ("a4", 1654, 2339)]  # 200 dpi
 def do_wallart():
-    for i, jid in enumerate(C["wallart"]):
-        j = JOKES[jid]; bg = C["wallart_bgs"][i % len(C["wallart_bgs"])]
-        for sz, w, h in WA_SZ:
-            save_jpg(poster(j, bg, w, h), B + f"wallart/pancho-wallart-{jid.lower()}-{sz}.jpg", 88)
+    from PIL import ImageFilter
+    for _, _, scenes in C["wallpaper_groups"]:
+        for k, _ in scenes:
+            src = Image.open(S + f"wallpapers/{k}.jpg").convert("RGB"); w, h = src.size
+            for sz, pw, ph in POSTER_SZ:
+                ch = round(w * ph / pw); y = max(0, h - ch - 30)  # keep the lower part, where Pancho is
+                im = src.crop((0, y, w, y + ch)).resize((pw, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 2))
+                save_jpg(im, B + f"wallart/pancho-wallart-{k}-{sz}.jpg", 86)
     print("wallart done")
 
 # ---------------- printables (A4 PDFs at 200 dpi)
 A4 = (1654, 2339); A4L = (2339, 1654)
+TITLES = {k: t for g in C["wallpaper_groups"] for k, t in g[2]}
+def scene(k): return Image.open(S + f"wallpapers/{k}.jpg").convert("RGB")
+def around(k, w_frac, aspect, fy=None):
+    """crop of a scene centred on Pancho; w_frac of the width, aspect = width / height"""
+    im = scene(k); W0, H0 = im.size; fx, py = C["focus"][k]; cw = W0 * w_frac; ch = cw / aspect
+    if ch > H0: ch = H0; cw = ch * aspect
+    x = min(max(fx * W0 - cw / 2, 0), W0 - cw); y = min(max((fy or py) * H0 - ch / 2, 0), H0 - ch)
+    return im.crop((round(x), round(y), round(x + cw), round(y + ch)))
+def circle(k, size):
+    im = around(k, .66, 1).resize((size, size), Image.LANCZOS).convert("RGBA")
+    m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    im.putalpha(m.resize((size, size), Image.LANCZOS)); return im
+def rounded(im, r):
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255); return m
 def pdf(pages, p):
     ensure(p); pages = [x.convert("RGB") for x in pages]
     pages[0].save(p, save_all=True, append_images=pages[1:], resolution=200, quality=88)
@@ -246,14 +265,13 @@ def foot(cv, d, W, H):
     d.text((90, H - 90), URL, font=sans(30, "SemiBold"), fill=BROWN, anchor="ls")
 SCENES_M = ["celebrate", "heart_kilig", "rain_umbrella", "sleepy", "rice_bowl", "study", "rain_umbrella", "broke_wallet", "xmas_lights", "money_happy", "receipt_shock", "xmas_gift"]
 BG_M = ["#F9E3B8", "#F6D7D2", "#FBE9D3", "#D9EBD9", "#F9E3B8", "#DCE4F5", "#DCE4F5", "#E6DBF5", "#FBE9D3", "#F6D7D2", "#E6DBF5", "#D9EBD9"]
-def wall_month(i, name, text):
+def wall_month(i, name):
     W, H = A4; cv = Image.new("RGB", A4, CREAM); d = ImageDraw.Draw(cv)
-    d.rectangle((0, 0, W, 1010), fill=hexc(BG_M[i]))
-    confetti(d, (60, 60, W - 60, 900), i * 7, [(255, 255, 255), (240, 190, 90)], 30, (5, 12))
-    sc = fit(rgba(S + f"scenes/{SCENES_M[i]}.png"), 640, 640); paste(cv, sc, W - sc.width - 90, 1010 - sc.height + 40)
-    d.text((110, 170), name, font=title(170), fill=INK)
-    d.text((114, 380), "2027", font=title(90), fill=BROWN)
-    block(d, text.split("|"), hand(62), 62, 110 + 380, 560, INK, 1.3)
+    art = Image.open(S + f"covers/{C['month_art'][i]}.jpg").convert("RGB"); AH = 800
+    cw = round(art.height * W / AH); x = min(round(art.width * .56 - cw / 2), art.width - cw)
+    cv.paste(art.crop((x, 0, x + cw, art.height)).resize((W, AH), Image.LANCZOS), (0, 0))
+    d.text((90, 835), name, font=title(170), fill=INK)
+    d.text((W - 90, 900), "2027", font=title(110), fill=BROWN, anchor="ra")
     weeks = calendar.Calendar(firstweekday=6).monthdayscalendar(2027, i + 1)
     gx, gy, cw, rh = 90, 1110, (W - 180) / 7, 168
     for c, wd in enumerate(["Linggo", "Lunes", "Martes", "Miy", "Huwebes", "Biyernes", "Sabado"]):
@@ -272,12 +290,12 @@ def wall_month(i, name, text):
     d.text((90, H - 150), "May kulay: holiday at special non-working day (Proclamation No. 1427).", font=sans(24, "SemiBold"), fill=BROWN)
     foot(cv, d, W, H); return cv
 def wall_cover():
-    W, H = A4; cv = Image.new("RGB", A4, CREAM); d = ImageDraw.Draw(cv)
-    d.text((W / 2, 300), "2027", font=title(300), fill=INK, anchor="ma")
-    d.text((W / 2, 640), "kalendaryo ni Pancho", font=hand(110), fill=BROWN, anchor="ma")
-    pb = fit(rgba(S + "brand/pancho_base.png"), 900, 900); paste(cv, pb, (W - pb.width) / 2, 900)
-    d.text((W / 2, 1900), "isang taon na naman. kaya natin 'to.", font=hand(70), fill=ORANGE, anchor="ma")
-    foot(cv, d, W, H); return cv
+    W, H = A4; im = scene("clay-ulap"); ch = round(im.width * H / W); y = im.height - ch
+    cv = im.crop((0, y, im.width, im.height)).resize(A4, Image.LANCZOS); d = ImageDraw.Draw(cv)
+    d.text((W / 2 - 160, 90), "2027", font=title(270), fill=INK, anchor="ma")
+    d.text((W / 2 - 160, 410), "kalendaryo ni Pancho", font=hand(90), fill=BROWN, anchor="ma")
+    lg = logo(150); paste(cv, lg, W - lg.width - 60, H - lg.height - 50)
+    return cv
 def budget():
     W, H = A4; cv = Image.new("RGB", A4, CREAM); d = ImageDraw.Draw(cv)
     d.text((110, 120), "Budget Planner", font=title(130), fill=INK)
@@ -325,46 +343,35 @@ def ulam():
 MOODS = {m["id"]: m for m in POSTED["moods"]}
 def bookmark_pages():
     W, H = A4; ids = C["bookmarks"]; pages = []
-    bw, bh, gap = 340, 1500, 48; x0 = (W - 4 * bw - 3 * gap) // 2; y0 = 330
-    for p in range(0, len(ids), 4):
+    bw, bh, gap = 460, 1500, 60; x0 = (W - 3 * bw - 2 * gap) // 2; y0 = 350
+    for p in range(0, len(ids), 3):
         cv = Image.new("RGB", A4, (255, 255, 255)); d = ImageDraw.Draw(cv)
         d.text((W / 2, 120), "Bookmarks ni Pancho", font=title(96), fill=INK, anchor="ma")
         d.text((W / 2, 240), "i-print sa makapal na papel, gupitin sa guhit", font=hand(44), fill=BROWN, anchor="ma")
-        for k, mid in enumerate(ids[p:p + 4]):
-            m = MOODS[mid]; x = x0 + k * (bw + gap); bg = hexc(THEME_BG.get(m["theme"], "#FBE9D3"))
-            d.rounded_rectangle((x, y0, x + bw, y0 + bh), 30, fill=bg, outline=(200, 190, 175), width=2)
-            d.ellipse((x + bw / 2 - 18, y0 + 40, x + bw / 2 + 18, y0 + 76), outline=(170, 150, 130), width=3)
-            f, ls, sz = fit_text(d, m["text"].replace("\n", " "), hand, 62, bw - 60, 620, 1.2, 9, 36)
-            block(d, ls, f, sz, x + bw / 2, y0 + 140, INK, 1.2)
-            arts = THEME_ART.get(m["theme"], ["smile"]); sc = arts[int(mid[3:]) % len(arts)]
-            a = fit(rgba(S + f"scenes/{sc}.png"), bw - 40, bw - 40); paste(cv, a, x + (bw - a.width) / 2, y0 + bh - a.height - 150)
-            lg = logo(130); paste(cv, lg, x + (bw - lg.width) / 2, y0 + bh - lg.height - 70)
-            d.text((x + bw / 2, y0 + bh - 40), "fb.com/PanchoPandesalPH", font=sans(20, "SemiBold"), fill=BROWN, anchor="ma")
+        for k, key in enumerate(ids[p:p + 3]):
+            x = x0 + k * (bw + gap); art = around(key, .56, bw / bh, .60).resize((bw, bh), Image.LANCZOS)
+            cv.paste(art, (x, y0), rounded(art, 36))
+            d.ellipse((x + bw / 2 - 20, y0 + 40, x + bw / 2 + 20, y0 + 80), fill=(255, 255, 255), outline=(170, 150, 130), width=3)
         foot(cv, d, W, H); pages.append(cv)
     return pages
 def sticker_pages():
-    W, H = A4; items = C["stickers"]; pages = []; cols, rows, cell = 3, 4, 470
-    gx = (W - cols * cell) // 2; gy = 300
-    for p in range(0, len(items), cols * rows):
+    W, H = A4; keys = [k for k in TITLES if k not in ("cozy-tindahan", "clay-jeep")]; pages = []; cols, rows, cell = 3, 4, 470
+    gx = (W - cols * cell) // 2; gy = 300; n = cols * rows
+    for p in range(0, len(keys) - len(keys) % n, n):
         cv = Image.new("RGB", A4, (255, 255, 255)); d = ImageDraw.Draw(cv)
         d.text((W / 2, 110), "Stickers ni Pancho", font=title(96), fill=INK, anchor="ma")
         d.text((W / 2, 220), "i-print sa sticker paper o bond paper, gupitin sa guhit", font=hand(44), fill=BROWN, anchor="ma")
-        for k, (label, art) in enumerate(items[p:p + cols * rows]):
-            cx, cy = gx + (k % cols) * cell + cell / 2, gy + (k // cols) * cell + cell / 2
-            r = cell / 2 - 18
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=hexc(["#F9E3B8", "#F6D7D2", "#D9EBD9", "#DCE4F5", "#E6DBF5", "#FBE9D3"][k % 6]), outline=(190, 180, 165), width=3)
-            src = S + f"scenes/{art}.png" if os.path.exists(S + f"scenes/{art}.png") else S + f"faces/{art}.png"
-            a = fit(rgba(src), int(r * 1.0), int(r * 1.0)); paste(cv, a, cx - a.width / 2, cy + r * .38 - a.height)
-            f = hand(48)
-            while d.textlength(label, font=f) > r * 1.7: f = hand(f.size - 2)
-            d.rounded_rectangle((cx - r * .9, cy + r * .42, cx + r * .9, cy + r * .78), 30, fill=(255, 255, 255))
-            d.text((cx, cy + r * .6), label, font=f, fill=INK, anchor="mm")
+        for k, key in enumerate(keys[p:p + n]):
+            cx, cy = gx + (k % cols) * cell + cell // 2, gy + (k // cols) * cell + cell // 2
+            r = cell // 2 - 18
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(190, 180, 165), width=3)
+            paste(cv, circle(key, 2 * r - 32), cx - r + 16, cy - r + 16)
         foot(cv, d, W, H); pages.append(cv)
     return pages
 def thumb(page, p, w=480):
     im = page.convert("RGB"); im.thumbnail((w, w * 2)); return save_jpg(im, p, 88)
 def do_printables():
-    pages = [wall_cover()] + [wall_month(i, n, t) for i, (n, t, _) in enumerate(C["calendar"])]
+    pages = [wall_cover()] + [wall_month(i, n) for i, (n, _, _) in enumerate(C["calendar"])]
     pdf(pages, B + "printables/pancho-2027-wall-calendar.pdf"); thumb(pages[1], B + "printables/thumbs/calendar.jpg")
     b = budget(); pdf([b], B + "printables/pancho-budget-planner.pdf"); thumb(b, B + "printables/thumbs/budget.jpg")
     u = ulam(); pdf([u], B + "printables/pancho-ulam-planner.pdf"); thumb(u, B + "printables/thumbs/ulam.jpg", 679)
@@ -393,9 +400,13 @@ def do_scenes():
         im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
         save_jpg(im, B + "wallpapers/pancho-wallpaper-" + f, 92)
     print("wallpaper scenes done")
+COVER_Y = {}  # vertical crop position per cover, 0 = top, 1 = bottom (default 0.55)
 def do_covers():
-    for i, (t, sc, bg) in enumerate(C["covers"], 1):
-        save_png(cover(i, t, sc, bg), B + f"covers/pancho-fb-cover-{i:02d}.png")
+    for f in sorted(os.listdir(S + "covers")):
+        im = Image.open(S + "covers/" + f).convert("RGB"); w, h = im.size
+        ch = min(h, round(w * 624 / 1640)); cw = round(ch * 1640 / 624)
+        y = round((h - ch) * COVER_Y.get(f[:-4], .55)); x = (w - cw) // 2
+        save_jpg(im.crop((x, y, x + cw, y + ch)).resize((1640, 624), Image.LANCZOS), B + "covers/pancho-fb-cover-" + f, 92)
     print("covers done")
 
 if __name__ == "__main__":

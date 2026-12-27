@@ -810,7 +810,7 @@
     ],
     [
      "cozy-buwan",
-     "Bilog na buwan"
+     "Gabi sa balcony"
     ],
     [
      "cozy-ref",
@@ -911,100 +911,18 @@
  },
  "holidays_note": "Holidays and special non-working days under Proclamation No. 1427 (s. 2026). Eid'l Fitr and Eid'l Adha are set by separate proclamation.",
  "bookmarks": [
-  "PM-0011",
-  "PM-0025",
-  "PM-0034",
-  "PM-0044",
-  "PM-0064",
-  "PM-0079",
-  "PM-0081",
-  "PM-0091",
-  "PM-0118",
-  "PM-0120",
-  "PM-0136",
-  "PM-0140"
- ],
- "stickers": [
-  [
-   "lunes na naman",
-   "tired"
-  ],
-  [
-   "busog",
-   "laughing"
-  ],
-  [
-   "sweldo!",
-   "money_happy"
-  ],
-  [
-   "pahinga muna",
-   "sleeping"
-  ],
-  [
-   "kape muna",
-   "coffee_scared"
-  ],
-  [
-   "kilig",
-   "kilig"
-  ],
-  [
-   "ayoko na",
-   "inis"
-  ],
-  [
-   "g ako!",
-   "celebrate"
-  ],
-  [
-   "ok lang ako",
-   "awkward"
-  ],
-  [
-   "seen lang",
-   "side_eye"
-  ],
-  [
-   "anong ulam?",
-   "rice_bowl"
-  ],
-  [
-   "salamat!",
-   "wave_hi"
-  ],
-  [
-   "walang pasok?",
-   "rain_umbrella"
-  ],
-  [
-   "isang episode lang",
-   "phone_scroll"
-  ],
-  [
-   "hala",
-   "shocked"
-  ],
-  [
-   "sana all",
-   "smirk"
-  ],
-  [
-   "deadline",
-   "laptop_work"
-  ],
-  [
-   "ingat ka",
-   "heart_kilig"
-  ],
-  [
-   "petsa de peligro",
-   "broke_wallet"
-  ],
-  [
-   "pasko na!",
-   "xmas_lights"
-  ]
+  "cozy-ulan",
+  "cozy-bubong",
+  "cozy-dagat",
+  "cozy-libro",
+  "cozy-bukid",
+  "cozy-kape",
+  "clay-panaderya",
+  "clay-dagat",
+  "clay-palayan",
+  "clay-piknik",
+  "clay-duyan",
+  "clay-ulap"
  ],
  "palettes": {
   "pasko": [
@@ -1196,5 +1114,139 @@
     "#E7B97C"
    ]
   ]
- }
+ },
+ "cover_names": {
+  "cozy-ulan": "Ulan sa bintana",
+  "cozy-bubong": "Dapithapon sa bubong",
+  "cozy-bukid": "Mga alitaptap",
+  "cozy-dagat": "Bonfire sa dagat",
+  "cozy-mesa": "Puyat sa study desk",
+  "cozy-libro": "Tambay sa bookshop",
+  "clay-panaderya": "Umaga sa panaderya",
+  "clay-dagat": "Araw sa dagat",
+  "clay-jeep": "Road trip sa jeep",
+  "clay-palayan": "Hagdan-palayan",
+  "clay-piknik": "Piknik sa ilalim ng mangga",
+  "clay-palengke": "Sa palengke"
+ },
+ "focus": {
+  "cozy-ulan": [
+   0.42,
+   0.66
+  ],
+  "cozy-mesa": [
+   0.44,
+   0.62
+  ],
+  "cozy-tulog": [
+   0.46,
+   0.62
+  ],
+  "cozy-bubong": [
+   0.41,
+   0.66
+  ],
+  "cozy-lugaw": [
+   0.45,
+   0.66
+  ],
+  "cozy-jeep": [
+   0.36,
+   0.68
+  ],
+  "cozy-libro": [
+   0.5,
+   0.66
+  ],
+  "cozy-dagat": [
+   0.36,
+   0.68
+  ],
+  "cozy-buwan": [
+   0.42,
+   0.66
+  ],
+  "cozy-ref": [
+   0.41,
+   0.69
+  ],
+  "cozy-bukid": [
+   0.36,
+   0.7
+  ],
+  "cozy-tindahan": [
+   0.39,
+   0.7
+  ],
+  "cozy-kape": [
+   0.39,
+   0.68
+  ],
+  "clay-panaderya": [
+   0.48,
+   0.74
+  ],
+  "clay-dagat": [
+   0.39,
+   0.7
+  ],
+  "clay-jeep": [
+   0.55,
+   0.68
+  ],
+  "clay-palayan": [
+   0.43,
+   0.7
+  ],
+  "clay-sweldo": [
+   0.4,
+   0.69
+  ],
+  "clay-opisina": [
+   0.41,
+   0.69
+  ],
+  "clay-piknik": [
+   0.4,
+   0.69
+  ],
+  "clay-payong": [
+   0.39,
+   0.7
+  ],
+  "clay-luto": [
+   0.43,
+   0.71
+  ],
+  "clay-palengke": [
+   0.37,
+   0.72
+  ],
+  "clay-bangka": [
+   0.43,
+   0.72
+  ],
+  "clay-duyan": [
+   0.42,
+   0.71
+  ],
+  "clay-ulap": [
+   0.39,
+   0.75
+  ]
+ },
+ "month_art": [
+  "clay-panaderya",
+  "cozy-bubong",
+  "cozy-mesa",
+  "clay-dagat",
+  "clay-jeep",
+  "cozy-ulan",
+  "cozy-libro",
+  "clay-palayan",
+  "clay-palengke",
+  "clay-piknik",
+  "cozy-bukid",
+  "cozy-dagat"
+ ]
 }

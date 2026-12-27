@@ -52,7 +52,7 @@ def make_zip(files, rel):
 
 DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
 TOP_AD = f'<div class="ad-top">May bagong mood at joke si Pancho araw-araw. <a href="{FB}" rel="noopener">Bisitahin si Pancho sa Facebook</a></div>'
-NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/pagbati/", "Good Morning"), ("/ipon/", "Ipon"), ("/buhay-pancho/", "Buhay Pancho"), ("/para-kanino/", "Para kanino?")]
+NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/pagbati/", "Good Morning"), ("/ipon/", "Ipon"), ("/para-kanino/", "Para kanino?")]
 
 def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
@@ -125,7 +125,7 @@ BANNER = f'''<a class="ad-banner" href="{FB}" rel="noopener">
 </a>'''
 
 ITEMS = []  # (key, url, img_rel, alt, title, desc, meta)
-NEW = {"cards", "ipon", "pagbati", "stickers", "buhay-pancho"}
+NEW = {"cards", "ipon", "pagbati", "stickers"}
 
 # ---------------- seasonal content moves to the front while in season and to the back afterwards (site.js repeats this by Manila date)
 SEASON = {"pasko": "11-01:12-25", "bagong-taon": "11-15:01-05", "valentines": "01-20:02-14"}
@@ -384,30 +384,6 @@ write("/stickers/", page("/stickers/", "Chat Stickers", f"{len(st)} libreng Panc
 <section class="how"><h2>Paano gamitin?</h2><p>I-tap ang "Share" at piliin ang chat. Puwede ring i-download muna, tapos i-attach mula sa Gallery o Photos. Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Printables</a> ang sticker sheet.</p></section>'''))
 ITEMS.append(("stickers", "/stickers/", "/img/stickers/" + os.path.basename(st[1])[:-4], "Chat stickers ni Pancho", "Chat Stickers", "Para sa Messenger at Viber.", f"{len(st)} stickers · PNG"))
 
-# ---------------- Buhay Pancho cast
-from render_extra import CAST
-REELS = FB + "reels/"
-secs, chips, allc = [], "", []
-for k, name, bio, *_ in CAST:
-    sts = sorted(glob.glob(B + f"cast/stickers/pancho-{k}-sticker-*.png")); wps = sorted(glob.glob(B + f"cast/wallpapers/pancho-buhay-{k}-*.jpg")); allc += sts + wps
-    ph = "".join(phone_fig(name, f"Phone wallpaper ni {name}", w, "buhay-pancho", os.path.basename(w)[:-4]) for w in wps)
-    sk = "".join(stick(f, "buhay-pancho/stickers", f"Sticker ni {name}") for f in sts)
-    chips += f'<a class="chip" href="#{k}">{E(name)}</a>'
-    secs.append(f'<section class="section" id="{k}" style="padding-bottom:0"><h2>{E(name)}</h2><p class="note">{E(bio)}</p></section><section class="stks">{sk}</section><section class="phones">{ph}</section>')
-gw = B + "cast/wallpapers/pancho-buhay-barkada.jpg"; cv_ = B + "cast/pancho-buhay-fb-cover.png"; allc += [gw, cv_]
-zb = make_zip(allc, "downloads/buhay-pancho/pancho-buhay-pancho-pack.zip")
-gph = phone_fig("Ang barkada", "Phone wallpaper ng barkada ni Pancho", gw, "buhay-pancho", "pancho-buhay-barkada")
-cov = dl(cv_, "buhay-pancho/pancho-buhay-fb-cover.png"); covp = preview(cv_, "img/buhay-pancho/cover", (820, 312))
-write("/buhay-pancho/", page("/buhay-pancho/", "Buhay Pancho", "Kilalanin ang barkada ni Pancho Pandesal: Mama Monay, Kape, Ensay at Sir Hopia. Libreng stickers at wallpapers.", covp + ".jpg",
-    f'''<section class="section" style="padding-bottom:8px"><h1>Buhay Pancho</h1><p class="lead">Ang 3D cartoon series ni Pancho sa Facebook, kasama ang barkada. Kilalanin sila at iuwi ang stickers at wallpapers.</p>
-{pic(covp, "Ang cast ng Buhay Pancho", 820, 312)}
-<div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{REELS}" rel="noopener">Panoorin ang Buhay Pancho</a><a class="btn ghost" href="{zb}" download>{DL}Buong pack (ZIP)</a><a class="btn ghost" href="{cov}" download>FB cover</a></div>
-<div class="chips">{chips}</div></section>{"".join(secs)}
-<section class="section" style="padding-bottom:0"><h2>Buong barkada</h2></section><section class="phones">{gph}</section>'''))
-ITEMS.append(("buhay-pancho", "/buhay-pancho/", "/img/buhay-pancho/tile", "Buhay Pancho stickers at wallpapers", "Buhay Pancho", "Si Pancho at ang barkada, mula sa reels.", f"{len(CAST)} characters · stickers at wallpapers"))
-_t = Image.new("RGB", (720, 900), (249, 227, 184)); _c = Image.open(B + "cast/tiles/pancho.jpg").resize((720, 720), Image.LANCZOS); _t.paste(_c, (0, 130))
-os.makedirs(B + "cast/tiles", exist_ok=True); _t.save(B + "cast/tiles/home.jpg", quality=92); preview(B + "cast/tiles/home.jpg", "img/buhay-pancho/tile", (720, 900))
-
 # ---------------- para kanino
 WHO = [("Nanay", ["nanay", "solo-parent"]), ("Tatay", ["tatay", "tumatayong-ama"]), ("Asawa o mahal", ["mahal", "asawa", "ldr"]), ("Crush", ["crush"]), ("Kaibigan", ["kaibigan"]), ("Kapatid", ["kapatid"]),
        ("Lolo at Lola", ["lolo-lola", "lolo", "lola"]), ("Inaanak", ["inaanak"]), ("Katrabaho", ["katrabaho"]), ("Teacher", ["teacher", "adviser", "prof", "retired", "nagtuturo"]), ("Graduate", ["graduate", "pumasa", "anak", "pamangkin"]),
@@ -446,7 +422,7 @@ ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Card
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
 by = {i[0]: i for i in ITEMS}
-order = ["cards", "ipon", "pagbati", "buhay-pancho", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers"]
+order = ["cards", "ipon", "pagbati", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers"]
 grid = []
 for k in order:
     _, url, img, alt, t, desc, meta = by[k]
@@ -545,7 +521,7 @@ PAGES.remove("/404.html"); open(os.path.join(R, "404.html"), "w").write(nf)
 # ---------------- headers, redirects, manifest, robots, sitemap
 open(os.path.join(R, "_headers"), "w").write("/downloads/*\n  Content-Disposition: attachment\n  Cache-Control: public, max-age=3600\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027/ /wallpapers/kalendaryo-2027/ 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
+    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027/ /wallpapers/kalendaryo-2027/ 301\n/buhay-pancho/ / 301\n/buhay-pancho / 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
 open(os.path.join(R, "manifest.webmanifest"), "w").write(json.dumps({
     "name": "Pancho Pandesal: Libreng Downloads", "short_name": "Pancho", "start_url": "/", "display": "standalone",
     "background_color": "#FBF3E6", "theme_color": "#FBF3E6", "lang": "tl",

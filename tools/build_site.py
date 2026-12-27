@@ -168,7 +168,7 @@ for k, s in sets.items():
         png = copy(src, f"downloads/{d}/pancho-{k}-{c['id']}.png"); files.append(src)
         prev = preview(src, f"img/{k}/{c['id']}", (720, 900))
         v = c["verse"].replace("\n", " ")
-        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="pancho-{k}-{c['id']}">
+        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="pancho-{k}-{c['id']}" data-accent="{C["palettes"][k][len(figs) % len(C["palettes"][k])][2]}">
 <p class="label">{E(c['label'])}</p>
 {pic(prev, f"{s['title']}, {c['label']}: {v}", 720, 900)}
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>

@@ -20,14 +20,14 @@
     var x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     var s = c.width / 1080;
-    x.fillStyle = '#FBF3E6';
-    x.fillRect(80 * s, 742 * s, 920 * s, 50 * s);
+    // cover the old label with plain background from just above it, then write the new one
+    x.drawImage(img, 80 * s, 40 * s, 920 * s, 46 * s, 80 * s, 100 * s, 920 * s, 46 * s);
     try { await document.fonts.load('800 26px Nunito'); } catch (e) {}
     var label = /^para\s/i.test(name) ? name : ((/,|\sat\s/i.test(name) ? 'Para kina ' : 'Para kay ') + name);
     x.font = '800 ' + Math.round(26 * s) + 'px Nunito, sans-serif';
-    x.fillStyle = '#9A6B3F';
+    x.fillStyle = fig.dataset.accent;
     x.textBaseline = 'alphabetic';
-    x.fillText(label.toUpperCase(), 96 * s, 778 * s);
+    x.fillText(label.toUpperCase(), 90 * s, 130 * s, 900 * s);
     var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
     var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + '.png' };
     cache[key] = out;

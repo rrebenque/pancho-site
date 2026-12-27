@@ -2,8 +2,8 @@
 Usage: python3 tools/render.py [cards|phone|wallart|printables|covers|mockups|all]
 Every file carries facebook.com/PanchoPandesalPH.
 """
-import calendar, json, os, sys, random
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
+import calendar, json, os, re, sys, random
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = R + "/src/"; B = R + "/_build/"
@@ -82,31 +82,57 @@ def block(d, lines, f, size, cx, top, fill, lh=1.25, colors=None):
 def save_jpg(im, p, q=90): ensure(p); im.convert("RGB").save(p, quality=q, optimize=True, progressive=True); return p
 def save_png(im, p): ensure(p); im.convert("RGB").save(p, optimize=True); return p
 
-# ---------------- greeting cards (1080x1350). Label line sits at a fixed spot so site.js can redraw it with a name.
-LABEL_Y = 778  # baseline; site.js clears y 744..792 and redraws
+# ---------------- greeting cards (1080x1350), bold editorial layout. The label line sits at a fixed spot so site.js can redraw it with a name.
+LABEL_Y = 130  # baseline; site.js clears y 100..146 with a strip of background taken from y 44
+def serif(size): return font("fraunces-latin-600-normal.woff2", size)
+def serif_it(size): return font("fraunces-latin-400-italic.woff2", size)
+def tint(im, col):
+    o = Image.new("RGBA", im.size, col + (255,)); o.putalpha(im.getchannel("A")); return o
+def grain(im, seed, a=.16):
+    n = Image.frombytes("L", im.size, random.Random(seed).randbytes(im.width * im.height)).point(lambda v: 100 + v * 56 // 255)
+    return Image.blend(im, ImageChops.overlay(im, Image.merge("RGB", (n, n, n))), a)
+def split_greeting(s, c):
+    """(headline, body lines): the card's own greeting line if it has one, otherwise the set's greeting."""
+    ls = c["verse"].split("\n")
+    key = s["footer"].lower().rstrip("!.")[:7]  # "congrat" also has to match "Congrats"
+    if key.startswith("congrat"): key = "congrat"
+    for n, l in enumerate(ls):
+        if l.lower().startswith(key) or (key == "pagalin" and n == 0 and l.startswith("Pagaling")):
+            m = re.match(r"(.+?[!.])\s+(.+)", l)
+            head, rest = (m.group(1), [m.group(2)]) if m else (l, [])
+            return head, ls[:n] + rest + ls[n + 1:]
+    return s["footer"], ls
 def card(setk, s, c, i):
-    W, H, TOP = 1080, 1350, 700
-    cv = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(cv)
-    bg = hexc(s["bgs"][i % len(s["bgs"])])
-    d.rectangle((0, 0, W, TOP), fill=bg)
-    light = tuple(min(255, v + 18) for v in bg)
-    for k in range(0, W + 120, 120):  # soft scallop where art meets paper
-        d.ellipse((k - 70, TOP - 40, k + 70, TOP + 40), fill=CREAM)
+    W, H = 1080, 1350
+    pal = C["palettes"][setk]; bg, fg, accent = (hexc(v) for v in pal[i % len(pal)])
     seed = sum(map(ord, setk + c["id"]))
-    style = s.get("confetti", "dots")
-    if style == "hearts": hearts(d, (40, 40, W - 40, TOP - 90), seed, [(255, 255, 255), (232, 120, 130), (245, 170, 180)], 22)
-    else: confetti(d, (40, 40, W - 40, TOP - 90), seed,
-             [(255, 255, 255), light, (240, 190, 90), (225, 120, 100) if setk in ("pasko", "bagong-taon") else (150, 190, 230)], 34)
-    art = fit(rgba(S + f"scenes/{c['scene']}.png"), 600, 600)
-    paste(cv, art, (W - art.width) / 2, TOP - art.height + 30)
-    d.text((96, LABEL_Y), c["label"].upper(), font=sans(26, "ExtraBold"), fill=BROWN, anchor="ls")
-    f = hand(56); y = 812
-    for l in c["verse"].split("\n"):
-        d.text((96, y), l, font=f, fill=INK); y += 74
-    d.text((96, y + 14), s["footer"], font=hand(46), fill=ORANGE)
-    lg = logo(170); paste(cv, lg, W - lg.width - 56, H - lg.height - 40)
-    d.line((96, H - 118, W - lg.width - 90, H - 118), fill=LINE, width=2)
-    d.text((96, H - 70), URL, font=sans(26, "SemiBold"), fill=BROWN, anchor="ls")
+    cv = grain(Image.new("RGB", (W, H), bg), seed); d = ImageDraw.Draw(cv)
+    d.text((90, LABEL_Y), c["label"].upper(), font=sans(26, "ExtraBold"), fill=accent, anchor="ls")
+    head, body = split_greeting(s, c)
+    size = 176
+    while True:
+        f = serif(size); hl = wrap(d, head, f, W - 170)
+        head_end = 180 + len(hl) * int(size * 1.06)
+        end = head_end + 84 + len(body) * 62
+        fits = end <= H - 370 and len(hl) <= 4 and all(d.textlength(l, font=f) <= W - 160 for l in hl)
+        if fits or size <= 72: break
+        size -= 4
+    y = 180
+    for l in hl:
+        d.text((86, y), l, font=f, fill=fg); y += int(size * 1.06)
+    ry = max(head_end + 30, y - int(size * 1.06) + f.getbbox(hl[-1])[3] + 28)  # stay clear of descenders
+    d.line((90, ry, 190, ry), fill=accent, width=3)
+    y = ry + 42
+    for l in body:
+        d.text((90, y), l, font=serif_it(43), fill=fg); y += 62
+    full = rgba(S + f"scenes/{c['scene']}.png"); ref = rgba(S + "scenes/heart_kilig.png").getbbox()
+    art = full.crop(full.getbbox())
+    k = min(330 / (ref[2] - ref[0]), 440 / art.width, 330 / art.height)
+    art = art.resize((int(art.width * k), int(art.height * k)), Image.LANCZOS)
+    paste(cv, art, W - art.width - 60, H - art.height - 60)
+    lg = tint(logo(140), fg); paste(cv, lg, 90, H - lg.height - 118)
+    d = ImageDraw.Draw(cv)
+    d.text((90, H - 68), URL, font=sans(24, "SemiBold"), fill=accent, anchor="ls")
     return cv
 
 def do_cards():

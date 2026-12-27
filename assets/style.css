@@ -73,7 +73,7 @@ h2{font-size:clamp(26px,3.6vw,34px)}
 
 .phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:28px 20px;padding:8px 0 40px}
 .phone{display:flex;flex-direction:column;gap:10px;margin:0}
-.phone img{width:100%;aspect-ratio:9/20;object-fit:cover;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.phone img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
 .phone .label{font-size:13px;color:var(--muted);margin:0;line-height:1.35}
 .phone .row{display:flex;flex-direction:column;gap:8px}
 .phone .btn{min-height:44px;font-size:14px;padding:0 10px}

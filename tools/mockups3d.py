@@ -172,8 +172,14 @@ def cards():
     sheet(c[5], 4.3, (-1.5, .5, .02), (0, 0, 9)); sheet(c[1], 4.3, (1.3, -.7, .06), (0, 0, -7), curl=.22)
     mug(-2.6, 3.6, 1.1); bread((2.05, 3.6, 1.1, 3), (3.0, 3.05, .95, 5)); pencil(-2.3, -3.9, 18)
     lights(); flat(32, 27, (0, .2, 0))
+def tall(k):
+    """9:20 centre crop of a wallpaper, to fit the mockup phone screen (cropped by the system Python, which has PIL)."""
+    import subprocess
+    src, out = g(f"wallpapers/pancho-wallpaper-{k}.jpg")[0], f"/tmp/mock-{k}.jpg"
+    subprocess.run(["python3", "-c", "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');w=round(im.height*9/20);x=(im.width-w)//2;im.crop((x,0,x+w,im.height)).save(sys.argv[2],quality=94)", src, out], check=True)
+    return out
 def wallpapers():
-    table(wood("#8a6248", "#6b4630")); phone(g("wallpapers/*.jpg")[140], -1.55, -.1, 7); phone(g("wallpapers/pancho-wallpaper-pm-0160.jpg")[0], 1.6, .2, -8)
+    table(wood("#8a6248", "#6b4630")); phone(tall("cozy-ulan"), -1.55, -.1, 7); phone(tall("clay-panaderya"), 1.6, .2, -8)
     mug(2.7, 4.9, 1.0, "#cfd8ee"); bread((-2.6, 4.7, 1.05, 8))
     lights(e=700); flat(30, 27, (0, .1, 0))
 def wall_art():

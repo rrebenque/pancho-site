@@ -194,12 +194,12 @@ for k, s in sets.items():
     CARD_SETS.append((k, n))
     ITEMS.append((k, f"/cards/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} cards · lagyan ng pangalan"))
 
-# ---------------- phone wallpapers: posted mood lines with their art, grouped by theme
+# ---------------- phone wallpapers: illustrated scenes of Pancho (art in src/wallpapers)
 def phone_fig(label, alt, src, rel_dir, name):
     f = copy(src, f"downloads/{rel_dir}/{name}{os.path.splitext(src)[1]}")
-    prev = preview(src, f"img/{rel_dir}/{name}", (432, 960))
+    prev = preview(src, f"img/{rel_dir}/{name}", (540, 960))
     return f'''<figure class="phone">
-{pic(prev, alt, 432, 960)}
+{pic(prev, alt, 540, 960)}
 <p class="label">{E(label)}</p>
 <div class="row"><a class="btn" href="{f}" download>I-download</a><button class="btn ghost" type="button" data-share="{f}">Share</button></div>
 </figure>'''
@@ -210,41 +210,39 @@ HOWTO = '''<section class="how">
 XMAS = re.compile(r"\b(pasko|christmas|xmas|disyembre|december|noche buena|simbang|puto bumbong|aguinaldo|ninong|ninang|regalo|santa|parol)\b", re.I)
 moods = [m for m in POSTED["moods"] if m["theme"] not in ("december", "holiday") and not XMAS.search(m["text"])]
 hub, nw = [], 0
-for g, lead, themes in C["wallpaper_groups"]:
-    ms = [m for m in moods if m["theme"] in themes]
-    if not ms: continue
+for g, lead, scenes in C["wallpaper_groups"]:
+    scenes = [(k, t) for k, t in scenes if os.path.exists(R + f"/src/wallpapers/{k}.jpg")]
+    if not scenes: continue
     sg = slug(g); figs, files = [], []
-    for m in ms:
-        name = f"pancho-wallpaper-{m['id'].lower()}"; src = B + f"wallpapers/{name}.jpg"
-        txt = m["text"].replace("\n", " ")
-        figs.append(phone_fig(txt, "Phone wallpaper ni Pancho: " + txt, src, "wallpapers", name)); files.append(src)
-    nw += len(ms)
+    for k, t in scenes:
+        name = f"pancho-wallpaper-{k}"; src = B + f"wallpapers/{name}.jpg"
+        figs.append(phone_fig(t, "Phone wallpaper ni Pancho: " + t, src, "wallpapers", name)); files.append(src)
+    nw += len(scenes); first = f"/img/wallpapers/pancho-wallpaper-{scenes[0][0]}.jpg"
     z = make_zip(files, f"downloads/pancho-wallpapers-{sg}.zip")
     others = "".join(f'<a class="chip" href="/wallpapers/{slug(o)}/">{E(o)}</a>' for o, *_ in C["wallpaper_groups"] if o != g)
     body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Wallpapers: {E(g)}</h1>
-<p class="lead">{len(ms)} phone wallpapers mula sa mga mood post ni Pancho. {E(lead)}</p>
-<p class="dlall"><a class="btn" href="{z}" download>{DL}I-download lahat ({len(ms)}, ZIP)</a></p>
+<p class="lead">{len(scenes)} phone wallpapers ni Pancho. {E(lead)}</p>
+<p class="dlall"><a class="btn" href="{z}" download>{DL}I-download lahat ({len(scenes)}, ZIP)</a></p>
 </section>
 <section class="phones">{"".join(figs)}</section>
 <section class="section"><h2>Iba pang wallpapers</h2><div class="chips">{others}</div></section>
 {HOWTO}'''
-    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ms)} libreng phone wallpaper ni Pancho Pandesal: {g.lower()}. {lead}", f"/img/wallpapers/pancho-wallpaper-{ms[0]['id'].lower()}.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-    sr = "11-01:12-31" if g == "Pasko at Disyembre" else ""
-    hub.append((sr, f'''<section class="section wgroup"{season_attr(sr)}><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ms)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
+    write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(scenes)} libreng phone wallpaper ni Pancho Pandesal. {lead}", first, body, parent=("/wallpapers/", "Phone Wallpapers")))
+    hub.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(scenes)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(lead)}</p>
-<section class="phones">{"".join(figs[:4])}</section></section>'''))
-chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/"{season_attr("11-01:12-31" if g == "Pasko at Disyembre" else "")}>{E(g)}</a>' for g, *_ in by_season(C["wallpaper_groups"], lambda w: "11-01:12-31" if w[0] == "Pasko at Disyembre" else ""))
+<section class="phones">{"".join(figs[:4])}</section></section>''')
+chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g, *_ in C["wallpaper_groups"])
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} wallpapers mula sa mga mood post ni Pancho. Para sa mga araw na gusto mo lang ng kasamang pandesal.</p>
+<p class="lead">{nw} wallpapers ni Pancho: mga gabing cozy at isang maliwanag na clay world. Walang text, si Pancho lang at ang mundo niya.</p>
 {MOCKHERO["wallpapers"]}
 <div class="chips">{chips}</div>
 </section>
-<div>{"".join(h for _, h in by_season(hub, lambda h: h[0]))}</div>
+<div>{"".join(hub)}</div>
 {HOWTO}'''
-write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng phone wallpapers ni Pancho Pandesal: {nw} mood wallpapers.", MOCKTILE["wallpapers"] + ".jpg", body))
-ITEMS.append(("wallpapers", "/wallpapers/", "", "Phone Wallpapers ni Pancho", "Phone Wallpapers", "Mood ni Pancho sa lock screen mo.", f"{nw} wallpapers"))
+write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"{nw} libreng phone wallpapers ni Pancho Pandesal.", MOCKTILE["wallpapers"] + ".jpg", body))
+ITEMS.append(("wallpapers", "/wallpapers/", "", "Phone Wallpapers ni Pancho", "Phone Wallpapers", "Si Pancho sa lock screen mo.", f"{nw} wallpapers"))
 
 # ---------------- wall art (posted jokes as posters)
 JOKES = {j["id"]: j for j in POSTED["jokes"]}
@@ -440,7 +438,7 @@ body = f'''<section class="hero">
 <div class="grid">{"".join(grid)}</div>
 </section>
 <section class="section" aria-labelledby="linya">
-<div class="subhead"><h2 id="linya">Mga linya ni Pancho ngayong araw</h2><a class="more" href="/wallpapers/">Gawing wallpaper →</a></div>
+<div class="subhead"><h2 id="linya">Mga linya ni Pancho ngayong araw</h2><a class="more" href="/wallpapers/">Tingnan ang wallpapers →</a></div>
 <p class="note" style="margin-top:0">Mula sa mga mood post ni Pancho. I-copy para sa caption o My Day.</p>
 <ul class="lines">{lines}</ul>
 </section>'''
@@ -483,7 +481,7 @@ PAGES.remove("/404.html"); open(os.path.join(R, "404.html"), "w").write(nf)
 # ---------------- headers, redirects, manifest, robots, sitemap
 open(os.path.join(R, "_headers"), "w").write("/downloads/*\n  Content-Disposition: attachment\n  Cache-Control: public, max-age=3600\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /printables/ 301\n/kalendaryo-2027/ /printables/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/pasko-at-disyembre/ /wallpapers/ 301\n/buhay-pancho/ / 301\n/buhay-pancho / 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
+    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /printables/ 301\n/kalendaryo-2027/ /printables/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/pasko-at-disyembre/ /wallpapers/ 301\n/wallpapers/umaga-at-trabaho/ /wallpapers/ 301\n/wallpapers/pagkain/ /wallpapers/ 301\n/wallpapers/weekend-at-pahinga/ /wallpapers/ 301\n/wallpapers/gabi-at-tulog/ /wallpapers/ 301\n/wallpapers/barkada-at-pamilya/ /wallpapers/ 301\n/wallpapers/pera-at-sweldo/ /wallpapers/ 301\n/wallpapers/buhay-pandesal/ /wallpapers/ 301\n/buhay-pancho/ / 301\n/buhay-pancho / 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
 open(os.path.join(R, "manifest.webmanifest"), "w").write(json.dumps({
     "name": "Pancho Pandesal: Libreng Downloads", "short_name": "Pancho", "start_url": "/", "display": "standalone",
     "background_color": "#FBF3E6", "theme_color": "#FBF3E6", "lang": "tl",

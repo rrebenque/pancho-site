@@ -773,76 +773,119 @@
  ],
  "wallpaper_groups": [
   [
-   "Umaga at Trabaho",
-   "Para sa kape, commute, at sa trabahong hindi pa tapos.",
+   "Cozy Gabi",
+   "Ulan, mainit na ilaw at konting katahimikan.",
    [
-    "morning",
-    "work",
-    "commute",
-    "coffee",
-    "afternoon",
-    "uwian",
-    "thursday",
-    "procrastination",
-    "work/food",
-    "school"
+    [
+     "cozy-ulan",
+     "Ulan sa bintana"
+    ],
+    [
+     "cozy-mesa",
+     "Puyat sa study desk"
+    ],
+    [
+     "cozy-tulog",
+     "Tulog na si Pancho"
+    ],
+    [
+     "cozy-bubong",
+     "Dapithapon sa bubong"
+    ],
+    [
+     "cozy-lugaw",
+     "Lugaw habang umuulan"
+    ],
+    [
+     "cozy-jeep",
+     "Biyahe pauwi"
+    ],
+    [
+     "cozy-libro",
+     "Tambay sa bookshop"
+    ],
+    [
+     "cozy-dagat",
+     "Bonfire sa dagat"
+    ],
+    [
+     "cozy-buwan",
+     "Bilog na buwan"
+    ],
+    [
+     "cozy-ref",
+     "Midnight snack"
+    ],
+    [
+     "cozy-bukid",
+     "Mga alitaptap"
+    ],
+    [
+     "cozy-tindahan",
+     "Sa tapat ng tindahan"
+    ],
+    [
+     "cozy-kape",
+     "Kape pagkatapos ng ulan"
+    ]
    ]
   ],
   [
-   "Pagkain",
-   "Kanin, ulam, at ang tiyan na laging may space.",
+   "Clay World",
+   "Maliwanag na mundo ni Pancho na parang gawa sa clay.",
    [
-    "food",
-    "dinner",
-    "shopping"
-   ]
-  ],
-  [
-   "Weekend at Pahinga",
-   "Biyernes, Sabado, Linggo, at ang sining ng paghiga.",
-   [
-    "weekend",
-    "friday",
-    "sunday",
-    "rest",
-    "nap",
-    "chores",
-    "health",
-    "warm"
-   ]
-  ],
-  [
-   "Gabi at Tulog",
-   "Para sa mga gising pa kahit dapat tulog na.",
-   [
-    "bedtime"
-   ]
-  ],
-  [
-   "Barkada at Pamilya",
-   "Para sa tropa, kay Mama, at sa buong bahay.",
-   [
-    "barkada",
-    "family",
-    "friends"
-   ]
-  ],
-  [
-   "Pera at Sweldo",
-   "Sweldo, petsa de peligro, at add to cart.",
-   [
-    "money"
-   ]
-  ],
-  [
-   "Buhay Pandesal",
-   "Mga saloobin ni Pancho tungkol sa buhay, panahon, at pagiging tinapay.",
-   [
-    "pancho lore",
-    "feelings",
-    "love",
-    "weather",
-    "daily life"
+    [
+     "clay-panaderya",
+     "Umaga sa panaderya"
+    ],
+    [
+     "clay-dagat",
+     "Araw sa dagat"
+    ],
+    [
+     "clay-jeep",
+     "Road trip sa jeep"
+    ],
+    [
+     "clay-palayan",
+     "Akyat sa hagdan-palayan"
+    ],
+    [
+     "clay-sweldo",
+     "Araw ng sweldo"
+    ],
+    [
+     "clay-opisina",
+     "Sa opisina"
+    ],
+    [
+     "clay-piknik",
+     "Piknik sa ilalim ng mangga"
+    ],
+    [
+     "clay-payong",
+     "Talon sa ulan"
+    ],
+    [
+     "clay-luto",
+     "Nagsasaing"
+    ],
+    [
+     "clay-palengke",
+     "Sa palengke"
+    ],
+    [
+     "clay-bangka",
+     "Island hopping"
+    ],
+    [
+     "clay-duyan",
+     "Idlip sa duyan"
+    ],
+    [
+     "clay-ulap",
+     "Saranggola sa ulap"
+    ]
    ]
   ]
  ],

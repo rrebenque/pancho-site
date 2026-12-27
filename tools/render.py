@@ -203,10 +203,6 @@ def month_page(year, mi, name, text, face):
     d.text((W // 2, 2160), URL, font=sans(28, "SemiBold"), fill=BROWN, anchor="ma")
     return cv
 def do_phone():
-    for m in moods_with_art():
-        save_jpg(wallpaper(m), B + f"wallpapers/pancho-wallpaper-{m['id'].lower()}.jpg", 90)
-    for m in POSTED["moods"]:
-        if not m.get("art"): save_jpg(wallpaper_v1(m), B + f"wallpapers/pancho-wallpaper-{m['id'].lower()}.jpg", 88)
     for i, (name, text, face) in enumerate(C["calendar"], 1):
         save_png(month_page(2027, i, name, text, face), B + f"calendar/pancho-2027-{i:02d}-{name.lower()}.png")
     print("phone done")
@@ -391,6 +387,12 @@ def cover(i, text, scene, bg):
     block(d, lines, f, sz, 700, H / 2 - len(lines) * sz * 1.25 / 2 - 20, INK, 1.25)
     d.text((700, H - 70), URL, font=sans(24, "SemiBold"), fill=BROWN, anchor="ma")
     return cv
+def do_scenes():
+    for f in sorted(os.listdir(S + "wallpapers")):
+        im = Image.open(S + "wallpapers/" + f).convert("RGB")
+        im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
+        save_jpg(im, B + "wallpapers/pancho-wallpaper-" + f, 92)
+    print("wallpaper scenes done")
 def do_covers():
     for i, (t, sc, bg) in enumerate(C["covers"], 1):
         save_png(cover(i, t, sc, bg), B + f"covers/pancho-fb-cover-{i:02d}.png")
@@ -398,5 +400,5 @@ def do_covers():
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for k, fn in [("cards", do_cards), ("phone", do_phone), ("wallart", do_wallart), ("printables", do_printables), ("covers", do_covers)]:  # ipon, pagbati, stickers, cast: see render_extra.py
+    for k, fn in [("cards", do_cards), ("phone", do_phone), ("scenes", do_scenes), ("wallart", do_wallart), ("printables", do_printables), ("covers", do_covers)]:  # ipon, pagbati, stickers, cast: see render_extra.py
         if what in (k, "all"): fn()

@@ -126,6 +126,26 @@
   });
 })();
 
-// close the homepage dropdowns when tapping outside or pressing Escape
-document.addEventListener("click", e => document.querySelectorAll(".drop[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".drop[open]").forEach(d => d.open = false); });
+// homepage card finder: choose one or both, then Go
+(function () {
+  var form = document.querySelector('.finder'); if (!form) return;
+  var occ = form.querySelector('#f-okasyon'), who = form.querySelector('#f-kanino'), go = form.querySelector('button');
+  function cards(o) { return o && o.dataset.cards ? JSON.parse(o.dataset.cards) : null; }
+  function sync() {
+    var o = occ.value, map = cards(who.options[who.selectedIndex]);
+    // only offer pairs that have a card
+    Array.prototype.forEach.call(who.options, function (x) { var m = cards(x); x.disabled = !!(o && m && !m[o]); });
+    Array.prototype.forEach.call(occ.options, function (x) { x.disabled = !!(x.value && map && !map[x.value]); });
+    go.disabled = !(occ.value || who.value);
+  }
+  form.addEventListener('change', sync);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var o = occ.value, w = who.value, map = cards(who.options[who.selectedIndex]);
+    if (o && w) location.href = '/cards/' + o + '/#' + o + '-' + map[o];
+    else if (o) location.href = '/cards/' + o + '/';
+    else if (w) location.href = '/para-kanino/#' + w;
+  });
+  window.addEventListener('pageshow', sync);
+  sync();
+})();

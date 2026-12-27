@@ -396,7 +396,11 @@ os.makedirs(B + "brand", exist_ok=True); _bg.convert("RGB").save(B + "brand/panc
 pb = preview(B + "brand/pancho-hero.jpg", "img/pancho", (300, 300))
 hero_src = B + "cards/pasko/pancho-pasko-nanay.png"
 hero = preview(hero_src, "img/pasko/hero", (1080, 1350))
-who_chips = "".join(f'<a class="chip" href="/para-kanino/#{slug(w)}">{E(w)}</a>' for w, _ in WHO[:9])
+occ_opts = "".join(f'<option value="{k}"{season_attr(SEASON.get(k))}>{E(sets[k]["title"].replace(" Cards", ""))}</option>' for k in by_season(sets, SEASON.get))
+who_opts = ""
+for w, ids in WHO:  # data-cards: occasion -> first card in that occasion for this person
+    m = {k: next(c["id"] for c in sets[k]["cards"] if c["id"] in ids) for k in sets if any(c["id"] in ids for c in sets[k]["cards"])}
+    if m: who_opts += f'<option value="{slug(w)}" data-cards="{E(json.dumps(m))}">{E(w)}</option>'
 # Home feature follows the calendar: (from MM-DD, to MM-DD, tag, heading, text, button, url, image)
 def ci(k, c): return f"/img/{k}/{c}"
 FEATURES = [
@@ -426,10 +430,11 @@ body = f'''<section class="hero">
 </div>
 {features}
 </section>
-<section class="section drops" aria-label="Maghanap ng card">
-<details class="drop" name="drop"><summary>Cards para sa bawat okasyon</summary><div class="menu">{set_chips("short")}</div></details>
-<details class="drop" name="drop"><summary>Para kanino?</summary><div class="menu">{who_chips}<a class="chip" href="/para-kanino/">Iba pa →</a></div></details>
-</section>
+<form class="finder" action="/cards/" aria-label="Maghanap ng card">
+<select id="f-okasyon" aria-label="Okasyon"><option value="">Pumili ng okasyon</option><optgroup label="Cards para sa bawat okasyon">{occ_opts}</optgroup></select>
+<select id="f-kanino" aria-label="Para kanino"><option value="">Para kanino?</option><optgroup label="Para kanino?">{who_opts}</optgroup></select>
+<button class="btn" type="submit">Go</button>
+</form>
 <section class="section" aria-labelledby="lahat">
 <h2 id="lahat">Lahat ng libreng downloads</h2>
 <div class="grid">{"".join(grid)}</div>

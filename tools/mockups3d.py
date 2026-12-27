@@ -173,7 +173,7 @@ def cards():
     mug(-2.6, 3.6, 1.1); bread((2.05, 3.6, 1.1, 3), (3.0, 3.05, .95, 5)); pencil(-2.3, -3.9, 18)
     lights(); flat(32, 27, (0, .2, 0))
 def wallpapers():
-    table(wood("#8a6248", "#6b4630")); phone(g("wallpapers/*.jpg")[140], -1.55, -.1, 7); phone(g("calendar/*.png")[0], 1.6, .2, -8)
+    table(wood("#8a6248", "#6b4630")); phone(g("wallpapers/*.jpg")[140], -1.55, -.1, 7); phone(g("wallpapers/pancho-wallpaper-pm-0160.jpg")[0], 1.6, .2, -8)
     mug(2.7, 4.9, 1.0, "#cfd8ee"); bread((-2.6, 4.7, 1.05, 8))
     lights(e=700); flat(30, 27, (0, .1, 0))
 def wall_art():

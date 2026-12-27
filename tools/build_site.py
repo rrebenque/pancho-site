@@ -142,7 +142,7 @@ def mock_src(k):
     p = B + f"mockups/photo/{k}.jpg"
     return p if os.path.exists(p) else B + f"mockups/{k}.jpg"
 MOCKALT = {"cards": "Halimbawa: birthday cards ni Pancho Pandesal na naka-print, nakapatong sa mesa",
-           "wallpapers": "Halimbawa: phone wallpaper at lock screen calendar ni Pancho sa phone",
+           "wallpapers": "Halimbawa: phone wallpapers ni Pancho sa dalawang phone",
            "wall-art": "Halimbawa: wall art ni Pancho na naka-frame sa pader",
            "printables": "Halimbawa: 2027 wall calendar at budget planner ni Pancho",
            "facebook-covers": "Halimbawa: Facebook cover ni Pancho sa laptop",
@@ -194,7 +194,7 @@ for k, s in sets.items():
     CARD_SETS.append((k, n))
     ITEMS.append((k, f"/cards/{k}/", f"/img/{k}/{s['cards'][0]['id']}", s["title"], s["title"], s["lead"].split(".")[0] + ".", f"{n} cards · lagyan ng pangalan"))
 
-# ---------------- phone wallpapers: posted mood lines with their art, grouped by theme + 2027 lock-screen calendar
+# ---------------- phone wallpapers: posted mood lines with their art, grouped by theme
 def phone_fig(label, alt, src, rel_dir, name):
     f = copy(src, f"downloads/{rel_dir}/{name}{os.path.splitext(src)[1]}")
     prev = preview(src, f"img/{rel_dir}/{name}", (432, 960))
@@ -207,23 +207,8 @@ HOWTO = '''<section class="how">
 <h2>Paano gawing wallpaper?</h2>
 <p>I-download ang image. Sa Android: buksan sa Gallery, i-tap ang three dots, tapos "Set as wallpaper" at piliin ang Lock screen. Sa iPhone: buksan sa Photos, pindutin ang Share, tapos "Use as Wallpaper".</p>
 </section>'''
-cal_figs, cal_files = [], []
-for i, (name, text, _) in enumerate(C["calendar"], 1):
-    n = f"pancho-2027-{i:02d}-{name.lower()}"; src = B + f"calendar/{n}.png"
-    cal_figs.append(phone_fig(name, f"{name} 2027 lock screen calendar ni Pancho: {text.replace('|', ' ')}", src, "kalendaryo-2027", n)); cal_files.append(src)
-zc = make_zip(cal_files, "downloads/pancho-kalendaryo-2027.zip")
-body = f'''<section class="section" style="padding-bottom:16px">
-<h1>2027 Lock Screen Calendar</h1>
-<p class="lead">Isang kalendaryo bawat buwan para sa lock screen mo, kasama si Pancho at ang hugot niya para sa buwang iyon.</p>
-<p class="note">May bilog ang mga holiday at special non-working day ayon sa Proclamation No. 1427 (s. 2026). Hiwalay pang ipoproklama ang Eid'l Fitr at Eid'l Adha.</p>
-<p class="note">Gusto mo ng naka-print? Nasa <a href="/printables/">Calendars at Planners</a> ang A4 wall calendar.</p>
-<p class="dlall"><a class="btn" href="{zc}" download>{DL}I-download lahat (12 buwan, ZIP)</a></p>
-</section>
-<section class="phones">{"".join(cal_figs)}</section>
-{HOWTO}'''
-write("/wallpapers/kalendaryo-2027/", page("/wallpapers/kalendaryo-2027/", "2027 Lock Screen Calendar", "Libreng 2027 lock screen calendar ni Pancho Pandesal: 12 buwan, may nakakatawang linya bawat buwan.", "/img/kalendaryo-2027/pancho-2027-01-enero.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-
-moods = POSTED["moods"]
+XMAS = re.compile(r"\b(pasko|christmas|xmas|disyembre|december|noche buena|simbang|puto bumbong|aguinaldo|ninong|ninang|regalo|santa|parol)\b", re.I)
+moods = [m for m in POSTED["moods"] if m["theme"] not in ("december", "holiday") and not XMAS.search(m["text"])]
 hub, nw = [], 0
 for g, lead, themes in C["wallpaper_groups"]:
     ms = [m for m in moods if m["theme"] in themes]
@@ -242,7 +227,7 @@ for g, lead, themes in C["wallpaper_groups"]:
 <p class="dlall"><a class="btn" href="{z}" download>{DL}I-download lahat ({len(ms)}, ZIP)</a></p>
 </section>
 <section class="phones">{"".join(figs)}</section>
-<section class="section"><h2>Iba pang wallpapers</h2><div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{others}</div></section>
+<section class="section"><h2>Iba pang wallpapers</h2><div class="chips">{others}</div></section>
 {HOWTO}'''
     write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ms)} libreng phone wallpaper ni Pancho Pandesal: {g.lower()}. {lead}", f"/img/wallpapers/pancho-wallpaper-{ms[0]['id'].lower()}.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
     sr = "11-01:12-31" if g == "Pasko at Disyembre" else ""
@@ -252,17 +237,14 @@ for g, lead, themes in C["wallpaper_groups"]:
 chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/"{season_attr("11-01:12-31" if g == "Pasko at Disyembre" else "")}>{E(g)}</a>' for g, *_ in by_season(C["wallpaper_groups"], lambda w: "11-01:12-31" if w[0] == "Pasko at Disyembre" else ""))
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
-<p class="lead">{nw} wallpapers mula sa mga mood post ni Pancho, at 2027 lock screen calendar. Para sa mga araw na gusto mo lang ng kasamang pandesal.</p>
+<p class="lead">{nw} wallpapers mula sa mga mood post ni Pancho. Para sa mga araw na gusto mo lang ng kasamang pandesal.</p>
 {MOCKHERO["wallpapers"]}
-<div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{chips}</div>
+<div class="chips">{chips}</div>
 </section>
-<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
-<p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, kasama si Pancho.</p>
-<section class="phones">{"".join(cal_figs[:4])}</section></section>
 <div>{"".join(h for _, h in by_season(hub, lambda h: h[0]))}</div>
 {HOWTO}'''
-write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng phone wallpapers ni Pancho Pandesal: {nw} mood wallpapers at 2027 lock screen calendar.", MOCKTILE["wallpapers"] + ".jpg", body))
-ITEMS.append(("wallpapers", "/wallpapers/", "", "Phone Wallpapers ni Pancho", "Phone Wallpapers", "Mood ni Pancho sa lock screen mo, plus 2027 calendar.", f"{nw} wallpapers · 12-month calendar"))
+write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng phone wallpapers ni Pancho Pandesal: {nw} mood wallpapers.", MOCKTILE["wallpapers"] + ".jpg", body))
+ITEMS.append(("wallpapers", "/wallpapers/", "", "Phone Wallpapers ni Pancho", "Phone Wallpapers", "Mood ni Pancho sa lock screen mo.", f"{nw} wallpapers"))
 
 # ---------------- wall art (posted jokes as posters)
 JOKES = {j["id"]: j for j in POSTED["jokes"]}
@@ -302,8 +284,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <p class="lead">2027 wall calendar (may holidays na), budget planner, ulam planner, bookmarks at sticker sheets ni Pancho. Libre lahat, PDF na handang i-print.</p>
 {MOCKHERO["printables"]}
 </section>
-<section class="cards">{"".join(pc)}</section>
-<p class="note">Gusto mo ng calendar sa phone? Nasa <a href="/wallpapers/kalendaryo-2027/">Phone Wallpapers</a> ang 2027 lock screen calendar.</p>'''
+<section class="cards">{"".join(pc)}</section>'''
 write("/printables/", page("/printables/", "Calendars at Planners", "Libreng 2027 wall calendar na may PH holidays, budget planner (kinsenas at katapusan), ulam planner, bookmarks at sticker sheets mula kay Pancho Pandesal. PDF, A4.", "/img/printables/calendar.jpg", body))
 ITEMS.append(("printables", "/printables/", "", "Calendars, planners at printables ni Pancho", "Calendars at Printables", "2027 calendar, planners, bookmarks at stickers.", f"{len(pc)} downloads · PDF"))
 
@@ -403,7 +384,7 @@ ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Card
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
 by = {i[0]: i for i in ITEMS}
-order = ["cards", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers", "ipon"]
+order = ["cards", "wallpapers", "wall-art", "printables", "facebook-covers", "ipon", "stickers"]
 grid = []
 for k in order:
     _, url, img, alt, t, desc, meta = by[k]
@@ -502,7 +483,7 @@ PAGES.remove("/404.html"); open(os.path.join(R, "404.html"), "w").write(nf)
 # ---------------- headers, redirects, manifest, robots, sitemap
 open(os.path.join(R, "_headers"), "w").write("/downloads/*\n  Content-Disposition: attachment\n  Cache-Control: public, max-age=3600\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 open(os.path.join(R, "_redirects"), "w").write("".join(f"/{k}/ /cards/{k}/ 301\n/{k} /cards/{k}/ 301\n" for k, _ in CARD_SETS)
-    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /wallpapers/kalendaryo-2027/ 301\n/kalendaryo-2027/ /wallpapers/kalendaryo-2027/ 301\n/buhay-pancho/ / 301\n/buhay-pancho / 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
+    + "/birthday/ /cards/kaarawan/ 301\n/birthday /cards/kaarawan/ 301\n/kalendaryo-2027 /printables/ 301\n/kalendaryo-2027/ /printables/ 301\n/wallpapers/kalendaryo-2027/ /wallpapers/ 301\n/wallpapers/pasko-at-disyembre/ /wallpapers/ 301\n/buhay-pancho/ / 301\n/buhay-pancho / 301\n/calendar /printables/ 301\n/planners /printables/ 301\n")
 open(os.path.join(R, "manifest.webmanifest"), "w").write(json.dumps({
     "name": "Pancho Pandesal: Libreng Downloads", "short_name": "Pancho", "start_url": "/", "display": "standalone",
     "background_color": "#FBF3E6", "theme_color": "#FBF3E6", "lang": "tl",

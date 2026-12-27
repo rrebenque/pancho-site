@@ -773,14 +773,6 @@
  ],
  "wallpaper_groups": [
   [
-   "Pasko at Disyembre",
-   "Para sa ber months, handaan, at 13th month na ang bilis umalis.",
-   [
-    "december",
-    "holiday"
-   ]
-  ],
-  [
    "Umaga at Trabaho",
    "Para sa kape, commute, at sa trabahong hindi pa tapos.",
    [
@@ -971,5 +963,195 @@
    "xmas_lights"
   ]
  ],
- "palettes": {"pasko": [["#1F4A3A", "#FBEEDB", "#E2B866"], ["#8E2B2F", "#FBEEDB", "#EFC57A"], ["#1E2B4F", "#FBEEDB", "#E2B866"]], "bagong-taon": [["#17203A", "#F6EBD2", "#D9B25F"], ["#3B2147", "#F6EBD2", "#E3B968"], ["#1C1C1E", "#F6EBD2", "#D4AF5A"]], "valentines": [["#7A1F35", "#FCEBE6", "#F2B0A8"], ["#A33B57", "#FFF0EC", "#FFD0C4"], ["#F3D9D3", "#5C1A2B", "#A33B4C"]], "kaarawan": [["#96402C", "#FBEEDB", "#F0BE78"], ["#14565C", "#F4F0E1", "#F2C078"], ["#E3A93F", "#2E1D10", "#6E3B12"]], "salamat": [["#56622F", "#F7F1DC", "#E6C57A"], ["#2F4F44", "#F3EEDD", "#D9C08A"], ["#EADDC3", "#3A2A18", "#8A5A22"]], "congrats": [["#1F3F8C", "#F4F1E8", "#F1C45C"], ["#0F5B46", "#F4F1E8", "#E9C46A"], ["#C4532D", "#FFF1DE", "#FFD58A"]], "graduation": [["#14284B", "#F5EEDC", "#D8B25C"], ["#6B1F2A", "#F7ECDD", "#E0B96A"]], "mothers-day": [["#7C3F62", "#FBEAF0", "#F4BFCB"], ["#EBCFC6", "#4A2230", "#94435A"], ["#5E4B7D", "#F5EEF8", "#E2C6F0"]], "fathers-day": [["#2F4858", "#F1EDE3", "#D9A566"], ["#35332F", "#F1EDE3", "#C99A5B"], ["#4A6079", "#F4F1E8", "#F0C987"]], "teachers-day": [["#24463B", "#F3F0E4", "#E9CF86"], ["#8C3B2E", "#FBEEDB", "#F2C27E"]], "get-well": [["#C9D8C5", "#21372A", "#4D6B50"], ["#C8DAE3", "#1D3440", "#41677A"], ["#F1E0B8", "#43321A", "#8A6424"]], "anniversary": [["#4A1F3D", "#F8E9EC", "#E3A9B5"], ["#6E2233", "#F9EBDD", "#E7B97C"]]}
+ "palettes": {
+  "pasko": [
+   [
+    "#1F4A3A",
+    "#FBEEDB",
+    "#E2B866"
+   ],
+   [
+    "#8E2B2F",
+    "#FBEEDB",
+    "#EFC57A"
+   ],
+   [
+    "#1E2B4F",
+    "#FBEEDB",
+    "#E2B866"
+   ]
+  ],
+  "bagong-taon": [
+   [
+    "#17203A",
+    "#F6EBD2",
+    "#D9B25F"
+   ],
+   [
+    "#3B2147",
+    "#F6EBD2",
+    "#E3B968"
+   ],
+   [
+    "#1C1C1E",
+    "#F6EBD2",
+    "#D4AF5A"
+   ]
+  ],
+  "valentines": [
+   [
+    "#7A1F35",
+    "#FCEBE6",
+    "#F2B0A8"
+   ],
+   [
+    "#A33B57",
+    "#FFF0EC",
+    "#FFD0C4"
+   ],
+   [
+    "#F3D9D3",
+    "#5C1A2B",
+    "#A33B4C"
+   ]
+  ],
+  "kaarawan": [
+   [
+    "#96402C",
+    "#FBEEDB",
+    "#F0BE78"
+   ],
+   [
+    "#14565C",
+    "#F4F0E1",
+    "#F2C078"
+   ],
+   [
+    "#E3A93F",
+    "#2E1D10",
+    "#6E3B12"
+   ]
+  ],
+  "salamat": [
+   [
+    "#56622F",
+    "#F7F1DC",
+    "#E6C57A"
+   ],
+   [
+    "#2F4F44",
+    "#F3EEDD",
+    "#D9C08A"
+   ],
+   [
+    "#EADDC3",
+    "#3A2A18",
+    "#8A5A22"
+   ]
+  ],
+  "congrats": [
+   [
+    "#1F3F8C",
+    "#F4F1E8",
+    "#F1C45C"
+   ],
+   [
+    "#0F5B46",
+    "#F4F1E8",
+    "#E9C46A"
+   ],
+   [
+    "#C4532D",
+    "#FFF1DE",
+    "#FFD58A"
+   ]
+  ],
+  "graduation": [
+   [
+    "#14284B",
+    "#F5EEDC",
+    "#D8B25C"
+   ],
+   [
+    "#6B1F2A",
+    "#F7ECDD",
+    "#E0B96A"
+   ]
+  ],
+  "mothers-day": [
+   [
+    "#7C3F62",
+    "#FBEAF0",
+    "#F4BFCB"
+   ],
+   [
+    "#EBCFC6",
+    "#4A2230",
+    "#94435A"
+   ],
+   [
+    "#5E4B7D",
+    "#F5EEF8",
+    "#E2C6F0"
+   ]
+  ],
+  "fathers-day": [
+   [
+    "#2F4858",
+    "#F1EDE3",
+    "#D9A566"
+   ],
+   [
+    "#35332F",
+    "#F1EDE3",
+    "#C99A5B"
+   ],
+   [
+    "#4A6079",
+    "#F4F1E8",
+    "#F0C987"
+   ]
+  ],
+  "teachers-day": [
+   [
+    "#24463B",
+    "#F3F0E4",
+    "#E9CF86"
+   ],
+   [
+    "#8C3B2E",
+    "#FBEEDB",
+    "#F2C27E"
+   ]
+  ],
+  "get-well": [
+   [
+    "#C9D8C5",
+    "#21372A",
+    "#4D6B50"
+   ],
+   [
+    "#C8DAE3",
+    "#1D3440",
+    "#41677A"
+   ],
+   [
+    "#F1E0B8",
+    "#43321A",
+    "#8A6424"
+   ]
+  ],
+  "anniversary": [
+   [
+    "#4A1F3D",
+    "#F8E9EC",
+    "#E3A9B5"
+   ],
+   [
+    "#6E2233",
+    "#F9EBDD",
+    "#E7B97C"
+   ]
+  ]
+ }
 }

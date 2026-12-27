@@ -88,6 +88,14 @@
     var pick = feats.filter(function (f) { var a = f.dataset.from, b = f.dataset.to; return a && (a <= b ? md >= a && md <= b : md >= a || md <= b); })[0] || feats[feats.length - 1];
     feats.forEach(function (f) { f.hidden = f !== pick; });
   }
+  // seasonal items: in season they lead their list, after it they go to the end
+  var moves = [];
+  $$('[data-season]').forEach(function (el) {
+    var r = el.dataset.season.split(':'), a = r[0], b = r[1];
+    moves.push({ el: el, on: a <= b ? md >= a && md <= b : md >= a || md <= b });
+  });
+  moves.filter(function (m) { return !m.on; }).forEach(function (m) { m.el.parentNode.appendChild(m.el); });
+  moves.filter(function (m) { return m.on; }).reverse().forEach(function (m) { m.el.parentNode.insertBefore(m.el, m.el.parentNode.firstChild); });
   $$('figure[data-day="' + now.getUTCDay() + '"]').forEach(function (f) { f.classList.add('today'); });
 
   // ---------- copy text with credit, page share / copy link

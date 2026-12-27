@@ -127,11 +127,21 @@ BANNER = f'''<a class="ad-banner" href="{FB}" rel="noopener">
 ITEMS = []  # (key, url, img_rel, alt, title, desc, meta)
 NEW = {"cards", "ipon", "pagbati", "stickers", "buhay-pancho"}
 
+# ---------------- seasonal content moves to the front while in season and to the back afterwards (site.js repeats this by Manila date)
+SEASON = {"pasko": "11-01:12-25", "bagong-taon": "11-15:01-05", "valentines": "01-20:02-14"}
+def season_rank(r):
+    if not r: return 0
+    a, b = r.split(":"); md = TODAY[5:]
+    return -1 if ((a <= md <= b) if a <= b else (md >= a or md <= b)) else 1
+def by_season(seq, key): return sorted(seq, key=lambda x: season_rank(key(x)))
+def season_attr(r): return f' data-season="{r}"' if r else ""
+def set_chips(tail=""): return "".join(f'<a class="chip" href="/cards/{k}/"{season_attr(SEASON.get(k))}>{E(sets[k]["title"].replace(" Cards", "") if tail else sets[k]["title"])}</a>' for k in by_season(sets, SEASON.get))
+
 # ---------------- mockups: photoreal composite if present (_build/mockups/photo/<k>.jpg), else the drawn one
 def mock_src(k):
     p = B + f"mockups/photo/{k}.jpg"
     return p if os.path.exists(p) else B + f"mockups/{k}.jpg"
-MOCKALT = {"cards": "Halimbawa: Pasko card ni Pancho Pandesal na naka-print, nakapatong sa mesa",
+MOCKALT = {"cards": "Halimbawa: birthday cards ni Pancho Pandesal na naka-print, nakapatong sa mesa",
            "wallpapers": "Halimbawa: phone wallpaper at lock screen calendar ni Pancho sa phone",
            "wall-art": "Halimbawa: wall art ni Pancho na naka-frame sa pader",
            "printables": "Halimbawa: 2027 wall calendar at budget planner ni Pancho",
@@ -236,10 +246,11 @@ for g, lead, themes in C["wallpaper_groups"]:
 <section class="section"><h2>Iba pang wallpapers</h2><div class="chips"><a class="chip" href="/wallpapers/kalendaryo-2027/">2027 Calendar</a>{others}</div></section>
 {HOWTO}'''
     write(f"/wallpapers/{sg}/", page(f"/wallpapers/{sg}/", f"Wallpapers: {g}", f"{len(ms)} libreng phone wallpaper ni Pancho Pandesal: {g.lower()}. {lead}", f"/img/wallpapers/pancho-wallpaper-{ms[0]['id'].lower()}.jpg", body, parent=("/wallpapers/", "Phone Wallpapers")))
-    hub.append(f'''<section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ms)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
+    sr = "11-01:12-31" if g == "Pasko at Disyembre" else ""
+    hub.append((sr, f'''<section class="section wgroup"{season_attr(sr)}><div class="subhead"><h2><a href="/wallpapers/{sg}/">{E(g)}</a> <span class="sub-count">{len(ms)}</span></h2><a href="/wallpapers/{sg}/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">{E(lead)}</p>
-<section class="phones">{"".join(figs[:4])}</section></section>''')
-chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/">{E(g)}</a>' for g, *_ in C["wallpaper_groups"])
+<section class="phones">{"".join(figs[:4])}</section></section>'''))
+chips = "".join(f'<a class="chip" href="/wallpapers/{slug(g)}/"{season_attr("11-01:12-31" if g == "Pasko at Disyembre" else "")}>{E(g)}</a>' for g, *_ in by_season(C["wallpaper_groups"], lambda w: "11-01:12-31" if w[0] == "Pasko at Disyembre" else ""))
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Phone Wallpapers</h1>
 <p class="lead">{nw} wallpapers mula sa mga mood post ni Pancho, at 2027 lock screen calendar. Para sa mga araw na gusto mo lang ng kasamang pandesal.</p>
@@ -249,7 +260,7 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <section class="section wgroup"><div class="subhead"><h2><a href="/wallpapers/kalendaryo-2027/">2027 Lock Screen Calendar</a> <span class="sub-count">12</span></h2><a href="/wallpapers/kalendaryo-2027/" class="more">See more →</a></div>
 <p class="note" style="margin-top:0">Isang kalendaryo bawat buwan, kasama si Pancho.</p>
 <section class="phones">{"".join(cal_figs[:4])}</section></section>
-{"".join(hub)}
+<div>{"".join(h for _, h in by_season(hub, lambda h: h[0]))}</div>
 {HOWTO}'''
 write("/wallpapers/", page("/wallpapers/", "Phone Wallpapers", f"Libreng phone wallpapers ni Pancho Pandesal: {nw} mood wallpapers at 2027 lock screen calendar.", MOCKTILE["wallpapers"] + ".jpg", body))
 ITEMS.append(("wallpapers", "/wallpapers/", "", "Phone Wallpapers ni Pancho", "Phone Wallpapers", "Mood ni Pancho sa lock screen mo, plus 2027 calendar.", f"{nw} wallpapers · 12-month calendar"))
@@ -303,7 +314,8 @@ for i, p in enumerate(covers):
     nm = os.path.basename(p)[:-4]; png = copy(p, f"downloads/facebook-covers/{nm}.png")
     prev = preview(p, f"img/facebook-covers/{nm}", (820, 312))
     txt = C["covers"][i][0].replace("|", " ")
-    cf.append(f'<figure class="cover">{pic(prev, "Facebook cover ni Pancho: " + txt, 820, 312)}<div class="row"><a class="btn" href="{png}" download>I-download</a></div></figure>')
+    sr = "11-01:12-25" if txt.startswith("Pasko") else "12-15:01-05" if txt.startswith("Bagong taon") else ""
+    cf.append((sr, f'<figure class="cover"{season_attr(sr)}>{pic(prev, "Facebook cover ni Pancho: " + txt, 820, 312)}<div class="row"><a class="btn" href="{png}" download>I-download</a></div></figure>'))
 zc = make_zip(covers, "downloads/pancho-facebook-covers.zip")
 body = f'''<section class="section" style="padding-bottom:16px">
 <h1>Facebook Cover Photos</h1>
@@ -311,7 +323,7 @@ body = f'''<section class="section" style="padding-bottom:16px">
 {MOCKHERO["facebook-covers"]}
 <a class="btn" href="{zc}" download style="align-self:flex-start">{DL}I-download lahat ({len(covers)}, ZIP)</a>
 </section>
-<section class="covers">{"".join(cf)}</section>
+<section class="covers">{"".join(f for _, f in by_season(cf, lambda f: f[0]))}</section>
 <section class="how"><h2>Paano gawing cover photo?</h2><p>I-download ang image. Sa Facebook, pumunta sa profile mo, i-tap ang camera icon sa cover photo, tapos "Upload photo" at piliin ang na-download mo.</p></section>'''
 write("/facebook-covers/", page("/facebook-covers/", "Facebook Cover Photos", "Libreng Facebook cover photos ni Pancho Pandesal.", f"/img/facebook-covers/{os.path.basename(covers[0])[:-4]}.jpg", body))
 ITEMS.append(("facebook-covers", "/facebook-covers/", "", "Facebook Cover Photos ni Pancho", "Facebook Covers", "Si Pancho sa cover photo mo.", f"{len(covers)} covers · PNG"))
@@ -405,7 +417,7 @@ for who, ids in WHO:
     hits = [(k, c) for k in sets for c in sets[k]["cards"] if c["id"] in ids]
     if not hits: continue
     sid = slug(who); wchips.append(f'<a class="chip" href="#{sid}">{E(who)}</a>')
-    tiles = "".join(f'<a class="tile" href="/cards/{k}/#{k}-{c["id"]}">{pic(f"/img/{k}/{c["id"]}", c["label"], 720, 900)}<span>{E(sets[k]["title"])}</span></a>' for k, c in hits)
+    tiles = "".join(f'<a class="tile" href="/cards/{k}/#{k}-{c["id"]}"{season_attr(SEASON.get(k))}>{pic(f"/img/{k}/{c["id"]}", c["label"], 720, 900)}<span>{E(sets[k]["title"])}</span></a>' for k, c in by_season(hits, lambda h: SEASON.get(h[0])))
     groups.append(f'<section class="who" id="{sid}"><h2>Para kay/sa {E(who)}</h2><div class="tiles">{tiles}</div></section>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Para kanino?</h1>
@@ -413,23 +425,23 @@ body = f'''<section class="section" style="padding-bottom:8px">
 <div class="chips">{"".join(wchips)}</div>
 </section>
 {"".join(groups)}'''
-write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card ni Pancho para kay Nanay, Tatay, mahal, kaibigan, kapatid, inaanak, katrabaho, at iba pa.", "/img/pasko/nanay.jpg", body))
+write("/para-kanino/", page("/para-kanino/", "Para kanino?", "Hanapin ang libreng card ni Pancho para kay Nanay, Tatay, mahal, kaibigan, kapatid, inaanak, katrabaho, at iba pa.", "/img/kaarawan/nanay.jpg", body))
 
 # ---------------- cards hub
 total = sum(n for _, n in CARD_SETS); by0 = {i[0]: i for i in ITEMS}; ctiles = []
-for k, _ in CARD_SETS:
+for k, _ in by_season(CARD_SETS, lambda c: SEASON.get(c[0])):
     _, url, img, alt, t, desc, meta = by0[k]
-    ctiles.append(f'<a class="item" href="{url}">{pic(img, alt, 720, 900)}<div class="in"><b>{E(t)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
+    ctiles.append(f'<a class="item" href="{url}"{season_attr(SEASON.get(k))}>{pic(img, alt, 720, 900)}<div class="in"><b>{E(t)}</b><span>{E(desc)}</span><small>{E(meta)}</small></div></a>')
 body = f'''<section class="section" style="padding-bottom:8px">
 <h1>Greeting Cards</h1>
 <p class="lead">Mga card ni Pancho na may konting kilig at maraming tawa. Pumili ng okasyon, lagyan ng pangalan kung gusto mo, tapos i-download o i-share.</p>
 {MOCKHERO["cards"]}
-<div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"])}</a>' for k, _ in CARD_SETS)}</div>
+<div class="chips">{set_chips()}</div>
 </section>
 <section class="section" aria-label="Mga okasyon"><div class="grid">{"".join(ctiles)}</div></section>
 <p class="note">Hanapin ayon sa tao: <a href="/para-kanino/">Para kanino?</a></p>'''
-write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng nakakatawang card ni Pancho Pandesal: Pasko, Bagong Taon, Valentine's, birthday, thank you at congrats. May pangalan pa.", f"/img/pasko/{sets['pasko']['cards'][0]['id']}.jpg", body))
-ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Cards", "Pasko, Bagong Taon, Valentine's, birthday, salamat at congrats.", f"{len(CARD_SETS)} okasyon · {total} cards"))
+write("/cards/", page("/cards/", "Greeting Cards", f"{total} libreng nakakatawang card ni Pancho Pandesal: birthday, salamat, congrats, Bagong Taon, Valentine's at iba pa. May pangalan pa.", f"/img/kaarawan/{sets['kaarawan']['cards'][0]['id']}.jpg", body))
+ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Cards", "Birthday, salamat, congrats, Bagong Taon, Valentine's at iba pa.", f"{len(CARD_SETS)} okasyon · {total} cards"))
 
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
@@ -479,7 +491,7 @@ body = f'''<section class="hero">
 </section>
 <section class="section" aria-labelledby="okasyon" style="padding-bottom:0">
 <h2 id="okasyon">Cards para sa bawat okasyon</h2>
-<div class="chips">{"".join(f'<a class="chip" href="/cards/{k}/">{E(sets[k]["title"].replace(" Cards", ""))}</a>' for k in sets)}</div>
+<div class="chips">{set_chips("short")}</div>
 </section>
 <section class="section" aria-labelledby="kanino" style="padding-bottom:8px">
 <h2 id="kanino">Para kanino?</h2>
@@ -526,7 +538,7 @@ write("/terms/", page("/terms/", "Terms", "Mga patakaran sa paggamit ng libreng 
 nf = page("/404.html", "Hindi mahanap", "Hindi mahanap ang page.", "/img/og-cover.jpg", '''<section class="section">
 <h1>Naku, wala dito ang page na ito.</h1>
 <p class="lead">Baka naubos na, parang pandesal sa umaga. Narito ang mga pinakabinibisita:</p>
-<div class="chips"><a class="chip" href="/cards/pasko/">Pasko cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/wall-art/">Wall Art</a><a class="chip" href="/printables/">Calendars at Printables</a></div>
+<div class="chips"><a class="chip" href="/cards/">Greeting Cards</a><a class="chip" href="/cards/kaarawan/">Birthday cards</a><a class="chip" href="/wallpapers/">Wallpapers</a><a class="chip" href="/wall-art/">Wall Art</a><a class="chip" href="/printables/">Calendars at Printables</a></div>
 </section>''', crumbs=False)
 PAGES.remove("/404.html"); open(os.path.join(R, "404.html"), "w").write(nf)
 

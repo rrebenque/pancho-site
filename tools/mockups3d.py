@@ -155,8 +155,8 @@ def flat(tilt=38, dist=20, look=(0, 0, 0), lens=70):
     camera((look[0], look[1] - dist * math.sin(a), dist * math.cos(a)), look, lens, 1.2)
 
 def cards():
-    table(wood("#d2a06a", "#b47c48")); c = g("cards/pasko/*.png")
-    sheet(c[6], 4.3, (-1.5, .5, .02), (0, 0, 9)); sheet(c[0], 4.3, (1.3, -.7, .06), (0, 0, -7), curl=.22)
+    table(wood("#d2a06a", "#b47c48")); c = g("cards/kaarawan/*.png")
+    sheet(c[5], 4.3, (-1.5, .5, .02), (0, 0, 9)); sheet(c[1], 4.3, (1.3, -.7, .06), (0, 0, -7), curl=.22)
     mug(-2.6, 3.6, 1.1); pandesal(2.3, 3.5, 1.2, seed=3); pandesal(3.4, 2.7, 1.0, seed=5); pencil(-2.3, -3.9, 18)
     lights(); flat(32, 27, (0, .2, 0))
 def wallpapers():

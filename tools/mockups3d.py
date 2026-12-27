@@ -103,6 +103,19 @@ def pandesal(x, y, s=1.0, z=0.0, seed=1):
     n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 28
     bs = nt.nodes["Principled BSDF"]; nt.links.new(nz.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
     nt.links.new(n2.outputs["Fac"], bm.inputs["Height"]); nt.links.new(bm.outputs["Normal"], bs.inputs["Normal"]); o.data.materials.append(m)
+    cm = mat("crumbs", "#f3d39a", .85); rz = o.rotation_euler.z; ca, sa = math.cos(rz), math.sin(rz)
+    cb = bmesh.new(); bmesh.ops.create_icosphere(cb, subdivisions=1, radius=1); me = bpy.data.meshes.new("cr"); cb.to_mesh(me); cb.free(); me.materials.append(cm)
+    for i in range(420):
+        u, a = rnd.uniform(.3, 1), rnd.uniform(0, 6.283); h = math.sqrt(1 - u * u)
+        px, py = h * math.cos(a) * .62 * s, h * math.sin(a) * .48 * s
+        c = link(bpy.data.objects.new("cr", me)); c.location = (x + px * ca - py * sa, y + px * sa + py * ca, z + .33 * s + u * .36 * s + .012 * s)
+        c.scale = (rnd.uniform(.005, .011) * s,) * 2 + (rnd.uniform(.008, .016) * s,)
+def bread(*items):
+    """Pandesal (x, y, size, seed) served on a small ceramic saucer."""
+    cx = sum(i[0] for i in items) / len(items); cy = sum(i[1] for i in items) / len(items)
+    r = max(math.hypot(i[0] - cx, i[1] - cy) + .66 * i[2] for i in items) + .16
+    lathe([(.001, 0), (r * .66, 0), (r * .72, .05), (r * .98, .17), (r, .2), (r * .97, .215), (r * .74, .12), (r * .66, .1), (.001, .1)], mat("ceramic", "#f6f2ea", .16), (cx, cy, 0), 72)
+    for x, y, s, seed in items: pandesal(x, y, s, .09, seed)
 def pencil(x, y, rz, color="#d67a28"):
     bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=.085, depth=3.0, location=(x, y, .1), rotation=(0, math.pi / 2, math.radians(rz)))
     bpy.context.object.data.materials.append(mat("pencil", color, .35))
@@ -157,11 +170,11 @@ def flat(tilt=38, dist=20, look=(0, 0, 0), lens=70):
 def cards():
     table(wood("#d2a06a", "#b47c48")); c = g("cards/kaarawan/*.png")
     sheet(c[5], 4.3, (-1.5, .5, .02), (0, 0, 9)); sheet(c[1], 4.3, (1.3, -.7, .06), (0, 0, -7), curl=.22)
-    mug(-2.6, 3.6, 1.1); pandesal(2.3, 3.5, 1.2, seed=3); pandesal(3.4, 2.7, 1.0, seed=5); pencil(-2.3, -3.9, 18)
+    mug(-2.6, 3.6, 1.1); bread((2.05, 3.6, 1.1, 3), (3.0, 3.05, .95, 5)); pencil(-2.3, -3.9, 18)
     lights(); flat(32, 27, (0, .2, 0))
 def wallpapers():
     table(wood("#8a6248", "#6b4630")); phone(g("wallpapers/*.jpg")[140], -1.55, -.1, 7); phone(g("calendar/*.png")[0], 1.6, .2, -8)
-    mug(2.7, 4.9, 1.0, "#cfd8ee"); pandesal(-2.6, 4.7, 1.1, seed=8)
+    mug(2.7, 4.9, 1.0, "#cfd8ee"); bread((-2.6, 4.7, 1.05, 8))
     lights(e=700); flat(30, 27, (0, .1, 0))
 def wall_art():
     slab(40, 40, .4, .1, plaster("#e9dfd0"), (0, 1.0, 8), (90, 0, 0), 0)
@@ -178,7 +191,7 @@ def wall_art():
 def printables():
     table(wood("#cfa679", "#ad8052")); sheet(B + "printables/thumbs/calendar.jpg", 4.4, (.5, .9, .03), (0, 0, -2)); clip(.6, 3.95, .03)
     sheet(B + "printables/thumbs/budget.jpg", 3.8, (-1.7, -1.9, .09), (0, 0, 11), curl=.15); sheet(B + "printables/thumbs/bookmarks.jpg", 2.9, (2.5, -2.4, .06), (0, 0, -13))
-    pencil(.9, -3.9, 24); mug(-3.1, 3.0, 1.0); pandesal(3.3, 3.5, 1.0, seed=11)
+    pencil(.9, -3.9, 24); mug(-3.1, 3.0, 1.0); bread((3.1, 3.5, 1.0, 11))
     lights(); flat(30, 29, (0, -.1, 0))
 def facebook_covers():
     table(wood("#b98a61", "#936541")); slab(30, .5, 16, .1, plaster("#dfe7ee"), (0, 7.2, 0), bevel=0)
@@ -197,7 +210,7 @@ def facebook_covers():
     av = g("cast/tiles/pancho.jpg")[0]; sheet(av, 1.25, (-2.55, 1.9, .03), emit=1.0, parent=lid)
     for w, x, y in [(2.4, -.4, 1.75), (1.7, -.75, 1.4)]:
         bar = slab(w, .17, .004, .08, mat("bar", "#b9bec7", .5), (x, y, .022), bevel=0); bar.parent = lid
-    mug(-4.5, -1.4, .95); pandesal(4.4, -2.2, .9, seed=2)
+    mug(-4.5, -1.4, .95); bread((4.4, -2.2, .9, 2))
     lights((-8, -5, 10), 1000); camera((0, -18.5, 9.4), (0, .7, 1.8), 47, 1.6)
 def ipon():
     table(wood("#c7955f", "#a4713f")); sheet(B + "ipon/thumbs/52-linggo.jpg", 5.0, (.2, .2, .03), (0, 0, -4), curl=.18)
@@ -205,13 +218,8 @@ def ipon():
     for x, y, n in [(-3.2, -2.9, 7), (-2.5, -3.9, 4), (-3.7, -4.0, 2), (3.3, 2.6, 5)]:
         for i in range(n): lathe([(.001, 0), (.42, 0), (.43, .03), (.42, .09), (.001, .085)], coin if x < 0 else silver, (x + rnd.uniform(-.06, .06), y + rnd.uniform(-.06, .06), i * .095))
     lathe([(.001, 0), (.42, 0), (.43, .03), (.42, .09), (.001, .085)], coin, (2.4, -3.4, 0))
-    pencil(2.9, -1.6, 74, "#4f7d5a"); mug(-2.9, 3.4, 1.0, "#cfe3d3"); pandesal(2.6, 4.0, 1.0, seed=4)
+    pencil(2.9, -1.6, 74, "#4f7d5a"); mug(-2.9, 3.4, 1.0, "#cfe3d3"); bread((2.6, 4.0, 1.0, 4))
     lights(); flat(30, 27, (0, 0, 0))
-def pagbati():
-    table(wood("#a77856", "#80563a")); f = g("pagbati/pancho-good-morning-*.jpg")
-    sheet(g("pagbati/pancho-good-night-*.jpg")[0], 3.6, (1.7, -1.9, .03), (0, 0, -9)); sheet(f[4], 3.9, (-1.35, 1.1, .08), (0, 0, 8), curl=.2)
-    mug(2.2, 3.3, 1.15); pandesal(-2.6, -3.2, 1.15, seed=6); pandesal(-3.4, -2.2, .95, seed=7)
-    lights((-8, 6, 8), 1100, (1, .84, .62)); flat(32, 25, (0, .1, 0))
 def stickers():
     table(mat("paper", "#e9ded0", .85)); slab(7.4, 9.6, .04, .3, mat("sheet", "#fbfaf7", .5), (0, 0, 0), (0, 0, -3), 0)
     st = g("stickers/*.png"); pick = [st[i] for i in (0, 2, 4, 5, 7, 10, 11, 15, 19)] if len(st) >= 20 else st[:9]
@@ -223,7 +231,7 @@ def stickers():
     pencil(3.0, -5.2, 32, "#c4515f")
     lights(e=800); flat(22, 28, (0, 0, 0))
 
-SCENES = {"cards": cards, "wallpapers": wallpapers, "wall-art": wall_art, "printables": printables, "facebook-covers": facebook_covers, "ipon": ipon, "pagbati": pagbati, "stickers": stickers}
+SCENES = {"cards": cards, "wallpapers": wallpapers, "wall-art": wall_art, "printables": printables, "facebook-covers": facebook_covers, "ipon": ipon, "stickers": stickers}
 if __name__ == "__main__":
     for k in (sys.argv[1:] or SCENES):
         reset(); SCENES[k](); render(k, int(os.environ.get("SPP", 80)))

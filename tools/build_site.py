@@ -52,7 +52,7 @@ def make_zip(files, rel):
 
 DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
 TOP_AD = f'<div class="ad-top">May bagong mood at joke si Pancho araw-araw. <a href="{FB}" rel="noopener">Bisitahin si Pancho sa Facebook</a></div>'
-NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/pagbati/", "Good Morning"), ("/ipon/", "Ipon"), ("/para-kanino/", "Para kanino?")]
+NAV = [("/", "Downloads"), ("/cards/", "Cards"), ("/wallpapers/", "Wallpapers"), ("/para-kanino/", "Para kanino?"), ("/ipon/", "Ipon")]
 
 def page(path, title, desc, og, body, crumbs=True, jsonld=None, full_title=None, parent=None):
     PAGES.append(path)
@@ -125,7 +125,7 @@ BANNER = f'''<a class="ad-banner" href="{FB}" rel="noopener">
 </a>'''
 
 ITEMS = []  # (key, url, img_rel, alt, title, desc, meta)
-NEW = {"cards", "ipon", "pagbati", "stickers"}
+NEW = {"cards", "ipon", "stickers"}
 
 # ---------------- seasonal content moves to the front while in season and to the back afterwards (site.js repeats this by Manila date)
 SEASON = {"pasko": "11-01:12-25", "bagong-taon": "11-15:01-05", "valentines": "01-20:02-14"}
@@ -147,7 +147,6 @@ MOCKALT = {"cards": "Halimbawa: birthday cards ni Pancho Pandesal na naka-print,
            "printables": "Halimbawa: 2027 wall calendar at budget planner ni Pancho",
            "facebook-covers": "Halimbawa: Facebook cover ni Pancho sa laptop",
            "ipon": "Halimbawa: Ipon Challenge tracker ni Pancho na may mga barya",
-           "pagbati": "Halimbawa: good morning at good night images ni Pancho",
            "stickers": "Halimbawa: mga sticker ni Pancho"}
 MOCKHERO, MOCKTILE = {}, {}
 for k in MOCKALT:
@@ -349,24 +348,6 @@ write("/ipon/", page("/ipon/", "2027 Ipon Challenge", "Libreng 2027 Ipon Challen
 <section class="how"><h2>Paano gamitin?</h2><p>Kada naitabi mo ang halaga sa kahon, kulayan o ekisan ito. Kung may nalaktawan, ituloy lang sa susunod. Puwede mong simulan kahit anong buwan.</p></section>'''))
 ITEMS.append(("ipon", "/ipon/", "/img/ipon/52-linggo", "2027 Ipon Challenge ni Pancho", "2027 Ipon Challenge", "52-week, ₱20 a day at pang-sweldo.", "3 trackers · PDF at lock screen"))
 
-# ---------------- good morning / good night
-def tile_fig(src, rel_dir, alt, label, size=(720, 900), attr="", cls="card"):
-    name = os.path.splitext(os.path.basename(src))[0]; ext = os.path.splitext(src)[1]
-    f = dl(src, f"{rel_dir}/{name}{ext}"); prev = preview(src, f"img/{rel_dir}/{name}", size)
-    lab = f'<p class="label">{E(label)}</p>' if label else ""
-    return f'<figure class="{cls}"{attr}>{lab}{pic(prev, alt)}<div class="row"><a class="btn" href="{f}" download>I-download</a><button class="btn ghost" type="button" data-share="{f}">Share</button></div></figure>'
-DAYN = ["Lunes", "Martes", "Miyerkules", "Huwebes", "Biyernes", "Sabado", "Linggo"]
-secs = []
-for key, head in [("morning", "Good morning"), ("night", "Good night")]:
-    fs = sorted(glob.glob(B + f"pagbati/pancho-good-{key}-*.jpg"), key=lambda p: int(p.split(f"-{key}-")[1].split("-")[0]))
-    figs = "".join(tile_fig(f, "pagbati", f"{head} mula kay Pancho, {DAYN[i]}", DAYN[i], attr=f' data-day="{(i + 1) % 7}"') for i, f in enumerate(fs))
-    z = make_zip(fs, f"downloads/pagbati/pancho-good-{key}.zip")
-    secs.append(f'<section class="section" id="{key}" style="padding-bottom:0"><h2>{head}</h2><a class="btn ghost" href="{z}" download style="align-self:flex-start">{DL}Buong linggo (ZIP)</a></section><section class="cards">{figs}</section>')
-pb_og = "/img/pagbati/" + os.path.basename(sorted(glob.glob(B + "pagbati/*morning-5*"))[0])[:-4]
-write("/pagbati/", page("/pagbati/", "Good Morning at Good Night", "Libreng good morning at good night images ni Pancho Pandesal, isa bawat araw. Ipadala sa family GC.", pb_og + ".jpg",
-    f'<section class="section" style="padding-bottom:0"><h1>Good Morning at Good Night</h1><p class="lead">Isa bawat araw ng linggo, para sa family GC. May marka ang para sa araw na ito.</p>{MOCKHERO["pagbati"]}<div class="chips"><a class="chip" href="#morning">Good morning</a><a class="chip" href="#night">Good night</a></div></section>{"".join(secs)}'))
-ITEMS.append(("pagbati", "/pagbati/", pb_og, "Good morning at good night ni Pancho", "Good Morning at Good Night", "Para sa family GC, isa bawat araw.", "14 images"))
-
 # ---------------- chat stickers
 def stick(src, rel_dir, alt):
     name = os.path.basename(src)[:-4]; f = dl(src, f"{rel_dir}/{name}.png")
@@ -422,7 +403,7 @@ ITEMS.append(("cards", "/cards/", "", "Greeting Cards ni Pancho", "Greeting Card
 # ---------------- home
 ITEMS = [(it[0], it[1], MOCKTILE.get(it[0], it[2]) or it[2]) + tuple(it[3:]) for it in ITEMS]
 by = {i[0]: i for i in ITEMS}
-order = ["cards", "ipon", "pagbati", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers"]
+order = ["cards", "stickers", "wallpapers", "wall-art", "printables", "facebook-covers", "ipon"]
 grid = []
 for k in order:
     _, url, img, alt, t, desc, meta = by[k]
@@ -447,7 +428,7 @@ FEATURES = [
     ("04-21", "05-10", "Ngayong Mayo", "Mother's Day Cards", "Para kay Nanay, Lola, Tita at sa lahat ng nagpapakananay.", "Batiin si Nanay", "/cards/mothers-day/", ci("mothers-day", "nanay")),
     ("06-01", "06-21", "Ngayong Hunyo", "Father's Day Cards", "Para kay Tatay, Lolo at sa mga tumatayong ama.", "Batiin si Tatay", "/cards/fathers-day/", ci("fathers-day", "tatay")),
     ("09-15", "10-06", "Ngayong Oktubre", "Teacher's Day Cards", "Pasasalamat para sa mga guro.", "Batiin si Teacher", "/cards/teachers-day/", ci("teachers-day", "teacher")),
-    ("", "", "Araw-araw", "Good Morning at Good Night", "Isang larawan bawat araw para sa family GC.", "Tingnan", "/pagbati/", pb_og),
+    ("", "", "Para sa may birthday", "Birthday Cards", "May birthday ngayon? Pumili ng card, lagyan ng pangalan, at ipadala.", "Tingnan ang mga card", "/cards/kaarawan/", ci("kaarawan", sets["kaarawan"]["cards"][0]["id"])),
 ]
 def in_range(md, a, b): return bool(a) and ((a <= md <= b) if a <= b else (md >= a or md <= b))
 _md = TODAY[5:]
@@ -484,7 +465,7 @@ body = f'''<section class="hero">
 </section>'''
 ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Pancho Pandesal", "url": SITE + "/", "inLanguage": "tl",
       "publisher": {"@type": "Organization", "name": "Pancho Pandesal", "sameAs": [FB]}}
-write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang greeting cards, good morning images, chat stickers, phone wallpapers, 2027 ipon challenge, calendar at planners mula kay Pancho Pandesal.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
+write("/", page("/", "Pancho Pandesal: Libreng Downloads", "Libreng nakakatawang greeting cards, chat stickers, phone wallpapers, 2027 ipon challenge, calendar at planners mula kay Pancho Pandesal.", "/img/og-cover.jpg", body, jsonld=ld, full_title="Pancho Pandesal: libreng cards, wallpapers at printables"))
 
 # ---------------- about / privacy / terms / 404
 write("/tungkol/", page("/tungkol/", "Tungkol kay Pancho", "Si Pancho Pandesal ay isang maliit na tinapay na may malalaking saloobin, sa Facebook.", "/img/og-cover.jpg", f'''<section class="section prose">

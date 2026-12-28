@@ -20,16 +20,23 @@
     var x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     var s = c.width / 1080;
-    // cover the old label with plain background from just above it, then write the new one
-    x.drawImage(img, 80 * s, 40 * s, 920 * s, 46 * s, 80 * s, 100 * s, 920 * s, 46 * s);
+    // redraw the recipient pill (x centre, top, width, fill, text colour) with the typed name
+    var p = fig.dataset.pill.split(',');
     try { await document.fonts.load('800 26px Nunito'); } catch (e) {}
-    var label = /^para\s/i.test(name) ? name : ((/,|\sat\s/i.test(name) ? 'Para kina ' : 'Para kay ') + name);
+    var label = (/^para\s/i.test(name) ? name : ((/,|\sat\s/i.test(name) ? 'Para kina ' : 'Para kay ') + name)).toUpperCase();
     x.font = '800 ' + Math.round(26 * s) + 'px Nunito, sans-serif';
-    x.fillStyle = fig.dataset.accent;
-    x.textBaseline = 'alphabetic';
-    x.fillText(label.toUpperCase(), 90 * s, 130 * s, 900 * s);
-    var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
-    var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + '.png' };
+    var w = Math.min(Math.max(+p[2] * s, x.measureText(label).width + 60 * s), 960 * s);
+    var mid = +p[0] * s, top = +p[1] * s, h = 53 * s, r = h / 2;
+    x.fillStyle = p[3];
+    x.beginPath();
+    x.arc(mid - w / 2 + r, top + r, r, Math.PI / 2, Math.PI * 1.5);
+    x.arc(mid + w / 2 - r, top + r, r, -Math.PI / 2, Math.PI / 2);
+    x.closePath(); x.fill();
+    x.fillStyle = p[4];
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(label, mid, top + 27 * s, w - 40 * s);
+    var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.92); });
+    var out = { blob: blob, url: URL.createObjectURL(blob), name: fig.dataset.file + '-' + slug(name) + '.jpg' };
     cache[key] = out;
     return out;
   }
@@ -103,7 +110,7 @@
       try {
         var blob;
         var p = fig ? await personalized(fig) : null;
-        if (p) { blob = p.blob; name = p.name; type = 'image/png'; } else { blob = await (await fetch(url)).blob(); }
+        if (p) { blob = p.blob; name = p.name; type = 'image/jpeg'; } else { blob = await (await fetch(url)).blob(); }
         var file = new File([blob], name, { type: type });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], text: CREDIT });

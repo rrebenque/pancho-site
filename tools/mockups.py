@@ -27,7 +27,7 @@ def save(im, k): os.makedirs(B + "mockups", exist_ok=True); im.save(B + f"mockup
 
 def cards():
     im = scene(split=.48)
-    fs = sorted(glob.glob(B + "cards/pasko/*.png"))
+    fs = sorted(glob.glob(B + "cards/pasko/*.jpg"))
     a, b = rot(sized(fs[0], 500), 6), rot(sized(fs[3], 500), -5)
     shadow(im, a, 40, 420); shadow(im, b, 430, 470)
     save(im, "cards")

@@ -115,44 +115,81 @@ def split_greeting(s, c):
             head, rest = (m.group(1), [m.group(2)]) if m else (l, [])
             return head, ls[:n] + rest + ls[n + 1:]
     return s["footer"], ls
+# Hallmark-style cards (Dec 28): text-free art in src/cards/, lettering added here. One style per occasion.
+CARD_ART = {  # set: (style, art keys, main colour)
+    "pasko": ("cozy", "pk1 pk2 pk3", None), "bagong-taon": ("gold", "ny1 ny2 ny3", None),
+    "valentines": ("water", "va1 va2 va3", (178, 50, 74)), "kaarawan": ("layer", "layered kb1 kb2", None),
+    "salamat": ("water", "watercolor sa1 sa2", (176, 100, 28)), "congrats": ("layer", "cg1 cg2 cg3", None),
+    "graduation": ("gold", "gr1 gr2 gr3", None), "mothers-day": ("water", "md1 md2 md3", (176, 82, 96)),
+    "fathers-day": ("cozy", "fd1 fd2 fd3", None), "teachers-day": ("cozy", "td1 td2 td3", None),
+    "get-well": ("water", "gw1 gw2", (58, 100, 150)), "anniversary": ("gold", "gold an1 an2", None),
+}
+# where the lettering goes when the art needs it: (top, bottom, centre x, max width)
+BOX = {"pk3": (100, 585, 440, 660), "fd1": (90, 540, 640, 720), "fd2": (330, 735, 500, 560), "td2": (240, 680, 540, 820),
+       "kb1": (70, 525, 480, 780), "kb2": (80, 575, 540, 820), "layered": (115, 570, 540, 800),
+       "cg1": (80, 545, 540, 860), "cg2": (80, 560, 540, 860), "cg3": (80, 565, 540, 860), "gr3": (190, 590, 540, 820)}
+STYLE = {  # headline font, verse font, headline size, verse size, line step
+    "water": ("great-vibes-latin-400-normal", "playfair-display-latin-400-normal", 156, 40, .98),
+    "gold": ("great-vibes-latin-400-normal", "playfair-display-latin-400-normal", 156, 38, .98),
+    "layer": ("baloo-2-latin-800-normal", "baloo-2-latin-700-normal", 108, 42, 1.04),
+    "cozy": ("dancing-script-latin-700-normal", "playfair-display-latin-400-normal", 124, 40, 1.05),
+}
 def card(setk, s, c, i):
     W, H = 1080, 1350
-    pal = C["palettes"][setk]; bg, fg, accent = (hexc(v) for v in pal[i % len(pal)])
-    seed = sum(map(ord, setk + c["id"]))
-    cv = grain(Image.new("RGB", (W, H), bg), seed); d = ImageDraw.Draw(cv)
-    d.text((90, LABEL_Y), c["label"].upper(), font=sans(26, "ExtraBold"), fill=accent, anchor="ls")
+    style, keys, col = CARD_ART[setk]; keys = keys.split(); key = keys[i % len(keys)]
+    cv = Image.open(S + f"cards/{key}.jpg").convert("RGB"); d = ImageDraw.Draw(cv)
+    top, bottom, cx, maxw = BOX.get(key, (190 if style == "gold" else 90, 620, 540, 840))
+    if style == "water": head_c, verse_c, pill_c, pill_t, sh = col, (92, 52, 48), col, (255, 255, 255), None
+    elif style == "gold": head_c, verse_c, pill_c, pill_t, sh = (142, 100, 34), (70, 55, 35), (142, 100, 34), (255, 248, 232), None
+    elif style == "layer": head_c, verse_c, pill_c, pill_t, sh = [(196, 62, 82), (98, 70, 150)][i % 2], (80, 55, 50), (98, 70, 150), (255, 255, 255), (255, 255, 255)
+    else: head_c, verse_c, pill_c, pill_t, sh = (255, 205, 120), (255, 242, 222), (255, 240, 215), (40, 28, 62), (8, 8, 28)
+    hfn, vfn, hs, vs, step = STYLE[style]
     head, body = split_greeting(s, c)
-    size = 176
+    # the logo sits on top for the gold frame (Pancho and ribbons fill the bottom)
+    if style == "gold": stamp(cv, W / 2, 168, 130); d = ImageDraw.Draw(cv)
     while True:
-        f = serif(size); hl = wrap(d, head, f, W - 170)
-        head_end = 180 + len(hl) * int(size * 1.06)
-        end = head_end + 84 + len(body) * 62
-        fits = end <= H - 370 and len(hl) <= 4 and all(d.textlength(l, font=f) <= W - 160 for l in hl)
-        if fits or size <= 72: break
-        size -= 4
-    y = 180
+        hf, vf = font(hfn + ".woff2", hs), font(vfn + ".woff2", vs)
+        hl = wrap(d, head, hf, maxw); bl = [x for l in body for x in wrap(d, l, vf, maxw)]
+        total = 52 + 22 + len(hl) * int(hs * step) + 34 + len(bl) * int(vs * 1.3)
+        if total <= bottom - top and len(hl) <= 3 and all(d.textlength(l, font=hf) <= maxw for l in hl): break
+        floor = 36 if style == "layer" else 33
+        if hs > 92: hs -= 4
+        elif vs > floor: vs -= 1
+        elif hs > 68: hs -= 4
+        elif vs > 28: vs -= 1
+        else: break
+    # recipient tag: site.js redraws this pill with the typed name
+    lf = sans(26, "ExtraBold"); label = c["label"].upper(); pw = int(d.textlength(label, font=lf)) + 60
+    y = top
+    d.rounded_rectangle((cx - pw / 2, y, cx + pw / 2, y + 52), radius=26, fill=pill_c)
+    d.text((cx, y + 27), label, font=lf, fill=pill_t, anchor="mm")
+    c["_pill"] = f"{cx},{y},{pw},#{pill_c[0]:02x}{pill_c[1]:02x}{pill_c[2]:02x},#{pill_t[0]:02x}{pill_t[1]:02x}{pill_t[2]:02x}"
+    y += 52 + 22
     for l in hl:
-        d.text((86, y), l, font=f, fill=fg); y += int(size * 1.06)
-    ry = max(head_end + 30, y - int(size * 1.06) + f.getbbox(hl[-1])[3] + 28)  # stay clear of descenders
-    d.line((90, ry, 190, ry), fill=accent, width=3)
-    y = ry + 42
-    for l in body:
-        d.text((90, y), l, font=serif_it(43), fill=fg); y += 62
-    full = rgba(S + f"scenes/{c['scene']}.png"); ref = rgba(S + "scenes/heart_kilig.png").getbbox()
-    art = full.crop(full.getbbox())
-    k = min(330 / (ref[2] - ref[0]), 440 / art.width, 330 / art.height)
-    art = art.resize((int(art.width * k), int(art.height * k)), Image.LANCZOS)
-    paste(cv, art, W - art.width - 60, H - art.height - 60)
-    lg = tint(logo(140), fg); paste(cv, lg, 90, H - lg.height - 118)
-    d = ImageDraw.Draw(cv)
-    d.text((90, H - 68), URL, font=sans(24, "SemiBold"), fill=accent, anchor="ls")
+        if sh: d.text((cx + 2, y + 3), l, font=hf, fill=sh, anchor="ma")
+        d.text((cx, y), l, font=hf, fill=head_c, anchor="ma"); y += int(hs * step)
+    y += 34
+    for l in bl:
+        if style == "cozy": d.text((cx + 1, y + 2), l, font=vf, fill=sh, anchor="ma")
+        d.text((cx, y), l, font=vf, fill=verse_c, anchor="ma"); y += int(vs * 1.3)
+    if style != "gold": stamp(cv, W - 130, H - 40, 156); d = ImageDraw.Draw(cv)
+    uf = sans(20, "SemiBold")
+    if style == "gold": d.text((W / 2, H - 62), URL, font=uf, fill=(142, 100, 34), anchor="ms")
+    else:
+        light = style == "cozy"
+        d.text((40, H - 26), URL, font=uf, fill=(255, 242, 222) if light else (80, 55, 50), anchor="ls",
+               stroke_width=3, stroke_fill=(30, 16, 10) if light else (255, 248, 236))
     return cv
 
 def do_cards():
+    pills = {}
     for k, s in C["sets"].items():
         for i, c in enumerate(s["cards"]):
-            save_png(card(k, s, c, i), B + f"cards/{k}/pancho-{k}-{c['id']}.png")
+            p = B + f"cards/{k}/pancho-{k}-{c['id']}.jpg"; ensure(p)
+            card(k, s, c, i).save(p, quality=92, optimize=True)
+            pills[f"{k}/{c['id']}"] = c.pop("_pill")
         print("cards", k, len(s["cards"]))
+    json.dump(pills, open(B + "cards/pills.json", "w"))
 
 # ---------------- phone: mood wallpapers (posted lines + their art) and 2027 lock-screen calendar (1080x2400)
 def moods_with_art(): return [m for m in POSTED["moods"] if m.get("art")]

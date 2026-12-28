@@ -135,6 +135,7 @@ def season_rank(r):
     return -1 if ((a <= md <= b) if a <= b else (md >= a or md <= b)) else 1
 def by_season(seq, key): return sorted(seq, key=lambda x: season_rank(key(x)))
 def season_attr(r): return f' data-season="{r}"' if r else ""
+PILLS = json.load(open(B + "cards/pills.json"))
 def set_chips(tail=""): return "".join(f'<a class="chip" href="/cards/{k}/"{season_attr(SEASON.get(k))}>{E(sets[k]["title"].replace(" Cards", "") if tail else sets[k]["title"])}</a>' for k in by_season(sets, SEASON.get))
 
 # ---------------- mockups: photoreal composite if present (_build/mockups/photo/<k>.jpg), else the drawn one
@@ -163,11 +164,11 @@ CARD_SETS = []
 for k, s in sets.items():
     d = s.get("dir", k); files, figs = [], []
     for c in s["cards"]:
-        src = B + f"cards/{k}/pancho-{k}-{c['id']}.png"
-        png = copy(src, f"downloads/{d}/pancho-{k}-{c['id']}.png"); files.append(src)
+        src = B + f"cards/{k}/pancho-{k}-{c['id']}.jpg"
+        png = copy(src, f"downloads/{d}/pancho-{k}-{c['id']}.jpg"); files.append(src)
         prev = preview(src, f"img/{k}/{c['id']}", (720, 900))
         v = c["verse"].replace("\n", " ")
-        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="pancho-{k}-{c['id']}" data-accent="{C["palettes"][k][len(figs) % len(C["palettes"][k])][2]}">
+        figs.append(f'''<figure class="card" id="{k}-{c['id']}" data-png="{png}" data-file="pancho-{k}-{c['id']}" data-pill="{PILLS[f'{k}/{c["id"]}']}">
 <p class="label">{E(c['label'])}</p>
 {pic(prev, f"{s['title']}, {c['label']}: {v}", 720, 900)}
 <label class="pname"><span>Lagyan ng pangalan (optional)</span><input type="text" maxlength="28" placeholder="hal. Mama Lorna" autocomplete="off"></label>
@@ -394,7 +395,7 @@ lines = "".join(f'<li class="line"><p>{E(m["text"].replace(chr(10), " "))}</p><b
 _pb = Image.open(R + "/src/brand/pancho_base.png").convert("RGBA"); _bg = Image.new("RGBA", _pb.size, (251, 243, 230, 255)); _bg.alpha_composite(_pb)
 os.makedirs(B + "brand", exist_ok=True); _bg.convert("RGB").save(B + "brand/pancho-hero.jpg", quality=92)
 pb = preview(B + "brand/pancho-hero.jpg", "img/pancho", (300, 300))
-hero_src = B + "cards/pasko/pancho-pasko-nanay.png"
+hero_src = B + "cards/pasko/pancho-pasko-nanay.jpg"
 hero = preview(hero_src, "img/pasko/hero", (1080, 1350))
 # Home feature follows the calendar: (from MM-DD, to MM-DD, tag, heading, text, button, url, image)
 def ci(k, c): return f"/img/{k}/{c}"

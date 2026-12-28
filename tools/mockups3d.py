@@ -168,7 +168,7 @@ def flat(tilt=38, dist=20, look=(0, 0, 0), lens=70):
     camera((look[0], look[1] - dist * math.sin(a), dist * math.cos(a)), look, lens, 1.2)
 
 def cards():
-    table(wood("#d2a06a", "#b47c48")); c = g("cards/kaarawan/*.png")
+    table(wood("#d2a06a", "#b47c48")); c = g("cards/kaarawan/*.jpg")
     sheet(c[5], 4.3, (-1.5, .5, .02), (0, 0, 9)); sheet(c[1], 4.3, (1.3, -.7, .06), (0, 0, -7), curl=.22)
     mug(-2.6, 3.6, 1.1); bread((2.05, 3.6, 1.1, 3), (3.0, 3.05, .95, 5)); pencil(-2.3, -3.9, 18)
     lights(); flat(32, 27, (0, .2, 0))
